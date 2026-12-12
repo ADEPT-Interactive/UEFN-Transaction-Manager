@@ -33,9 +33,9 @@ export function fingerprint(source: string) {
 // Hash all other bytes, including the manifest, every public signature and its order.
 // A second full-output digest pins the reviewed changes inside those bodies too.
 export function unchangedOutput(source: string) {
-  const changingBody = /^    (?:OnPlayerAdded|OnPlayerRemoved|OnEntitlementsChanged|TryAcquireMarketplaceUI|ExecutePurchase|ExecuteStorefront|ExecuteDynamicPurchase\w+|AutoConsume\w+|ReconcilePlayerEntitlements|(?:Queue|Remove|Record|Confirm|Hold|Clear|Expire|Check|Consume)\w*Consume(?:Intent|Intents|Delta)|Consume\w+<public>)\(/;
+  const changingBody = /^    (?:OnEnd<override>|Emit\w+Consumed|OnPlayerAdded|OnPlayerRemoved|OnEntitlementsChanged|TryAcquireMarketplaceUI|ExecutePurchase|ExecuteStorefront|ExecuteDynamicPurchase\w+|AutoConsume\w+|ReconcilePlayerEntitlements|(?:Queue|Remove|Record|Confirm|Hold|Clear|Expire|Check|Consume)\w*Consume(?:Intent|Intents|Delta)|Consume\w+<public>)\(/;
   const changingState = /^    (?:var (?:TransactionSequence|TransactionVisits|\w+_NextConsumeRequestIds):|# Visits and debit requests)/;
-  const addedHelper = /^    (?:CurrentVisit|IsCurrentVisit|ChangeVersion)\(/;
+  const addedHelper = /^    (?:CurrentVisit|IsCurrentVisit|ChangeVersion|WarnPendingDebit)\(/;
   let skipBody = false;
   return source
     .replace('Options.CoinPackQuantity > 20):', 'Options.CoinPackQuantity > 25):') // mixed fixture reserves five

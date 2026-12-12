@@ -873,6 +873,10 @@ export function generateVerseCode(
     '',
   );
   push(
+    '    WarnPendingDebit(Item:string, Reason:string, Request:tuple(int, int, logic, int)):void =',
+    '        NativeState := if (Request(2)?) then "confirmed" else "waiting"',
+    '        LogWarning("{Item} unsettled at {Reason} request={Request(0)} native={NativeState} remaining={Request(1)} buffered={Request(3)}. Do not replay.")',
+    '',
     '    LogDebug(Message:string):void =',
     '        if (EnableDebugLogging?):',
     '            UEMLogger.Print("[UEM][Debug] " + Message, ?Level := log_level.Debug)',
@@ -935,6 +939,13 @@ export function generateVerseCode(
     '    OnEnd<override>():void =',
     '        set TransactionCallbacksEnded = true',
     '        TransactionCallbacksEndSignal.Signal()',
+    ...entitlements.filter(item => item.itemType === 'consumable').flatMap(item => {
+      const stem = derivePublicIdentity(item, config, 'entitlement').apiStem;
+      return [
+        `        for (${stem}Pending : ${stem}_PendingConsumeIntents, ${stem}Request : ${stem}Pending):`,
+        `            WarnPendingDebit("${stem}", "device end", ${stem}Request)`,
+      ];
+    }),
     '        LogDebug("Device lifecycle ended.")',
     '        if (Subscription := PlayerJoinSubscription?):',
     '            Subscription.Cancel()',
@@ -1134,6 +1145,8 @@ export function generateVerseCode(
         `            if (set ${pascal}_PendingConsumeIntents[Player] = Updated):`,
         '                if (Delivery > 0):',
         `                    Emit${pascal}Consumed(Player, Delivery, RequestId)`,
+        '            else:',
+        `                LogError("${pascal} settlement write failed request={RequestId}. Review required.")`,
         '',
         `    Confirm${pascal}ConsumeIntent(Player:player, RequestId:int):void =`,
         '        Visit := CurrentVisit(Player)',
@@ -1152,12 +1165,14 @@ export function generateVerseCode(
         `            if (set ${pascal}_PendingConsumeIntents[Player] = Updated):`,
         '                if (Delivery > 0):',
         `                    Emit${pascal}Consumed(Player, Delivery, RequestId)`,
+        '            else:',
+        `                LogError("${pascal} settlement write failed request={RequestId}. Review required.")`,
         '',
         `    Hold${pascal}ConsumeIntents(Player:player):void =`,
         `        if (Pending := ${pascal}_PendingConsumeIntents[Player]):`,
         '            if (Pending.Length > 0):',
         '                for (Request : Pending):',
-        `                    LogWarning("${pascal} unsettled on leave request={Request(0)} remaining={Request(1)} buffered={Request(3)}.")`,
+        `                    WarnPendingDebit("${pascal}", "leave", Request)`,
         '                return',
         '            var Kept:[player][]tuple(int, int, logic, int) = map{}',
         `            for (Other -> Requests : ${pascal}_PendingConsumeIntents, Other <> Player):`,
@@ -1168,7 +1183,7 @@ export function generateVerseCode(
         '        Sleep(30.0)',
         `        if (Pending := ${pascal}_PendingConsumeIntents[Player]):`,
         '            for (Request : Pending, Request(0) = RequestId):',
-        `                LogWarning("${pascal} pending at 30s request={RequestId} remaining={Request(1)} buffered={Request(3)}. Do not replay.")`,
+        `                WarnPendingDebit("${pascal}", "30s", Request)`,
         '',
       );
       push(
@@ -1180,18 +1195,18 @@ export function generateVerseCode(
         `            spawn{Check${pascal}ConsumeIntent(Player, RequestId)}`,
         ...(item.autoConsume
           ? [`            LogDebug("[AUTO-CONSUME] consume requested key=${item.verseKey} quantity={Quantity} request={RequestId}.")`]
-          : []),
+          : [`            LogDebug("${pascal} consume requested quantity={Quantity} request={RequestId}.")`]),
         `            Result := ConsumeEntitlement(Player, ${entModule}.${identity.entitlementStem}_entitlement, ?Count := Quantity)`,
         '            if (not Result?):',
         ...(item.autoConsume
           ? [`                LogDebug("[AUTO-CONSUME] native consume result=false key=${item.verseKey} request={RequestId}.")`]
           : []),
         `                Remove${pascal}ConsumeIntent(Player, RequestId)`,
-        `                LogError("Consume${pascal} returned false for ${printableName}; no Consumed event will be emitted.")`,
+        `                LogError("Consume${pascal} returned false for ${printableName}; no Consumed event will be emitted. request={RequestId} quantity={Quantity}.")`,
         '            else:',
         ...(item.autoConsume
           ? [`                LogDebug("[AUTO-CONSUME] native consume result=true key=${item.verseKey} request={RequestId}.")`]
-          : []),
+          : [`                LogDebug("${pascal} native consume result=true request={RequestId}.")`]),
         `                Confirm${pascal}ConsumeIntent(Player, RequestId)`,
         '            return Result',
         `        LogWarning("Consume${pascal} called with a non-positive quantity.")`,
@@ -1223,7 +1238,7 @@ export function generateVerseCode(
         `    Emit${pascal}Consumed(Player:player, Quantity:int, RequestId:int):void =`,
         ...(item.autoConsume
           ? [`        LogDebug("[AUTO-CONSUME] consumed outcome emitted key=${item.verseKey} quantity={Quantity} request={RequestId}.")`]
-          : []),
+          : [`        LogDebug("${pascal} consumed outcome emitted quantity={Quantity} request={RequestId}.")`]),
         `        ${pascal}_ConsumedSignal.Signal((Player, Quantity))`,
         ...successfulConsumeTriggerLines,
         '',

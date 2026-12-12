@@ -217,7 +217,7 @@ test('runtime logging policy separates routine debug noise from always-visible f
   assert.match(grant, /LogWarning\("GrantVipPass called with a non-positive quantity\."\)/);
   assert.match(grant, /LogError\("GrantVipPass returned false for VIP \\"Pass\\"\."\)/);
   assert.match(consume, /LogWarning\("ConsumeMysteryCrate called with a non-positive quantity\."\)/);
-  assert.match(consume, /LogError\("ConsumeMysteryCrate returned false for Mystery Crate; no Consumed event will be emitted\."\)/);
+  assert.match(consume, /LogError\("ConsumeMysteryCrate returned false for Mystery Crate; no Consumed event will be emitted\. request=\{RequestId\} quantity=\{Quantity\}\."\)/);
   assert.doesNotMatch(grant, /EnableDebugLogging/);
   assert.doesNotMatch(consume, /EnableDebugLogging/);
 
@@ -1153,10 +1153,10 @@ test('late debit observations survive the alarm and cannot settle into another v
     const source = generateVerseCode([{ ...items[1], autoConsume }], [], config);
     const block = (name: string) => generatedFunctionBlock(source, name + '(Player:player');
     const alarm = block('CheckMysteryCrateConsumeIntent');
-    assert.match(alarm, /Sleep\(30\.0\)[\s\S]*Request\(0\) = RequestId[\s\S]*LogWarning/);
+    assert.match(alarm, /Sleep\(30\.0\)[\s\S]*Request\(0\) = RequestId[\s\S]*WarnPendingDebit/);
     assert.doesNotMatch(alarm, /Remove|set |Emit/);
     assert.match(block('OnPlayerRemoved'), /HoldMysteryCrateConsumeIntents\(Player\)/);
-    assert.match(block('HoldMysteryCrateConsumeIntents'), /LogWarning/);
+    assert.match(block('HoldMysteryCrateConsumeIntents'), /WarnPendingDebit/);
     assert.doesNotMatch(source, /ClearMysteryCrateConsumeIntents|NextConsumeRequestIds/);
     assert.match(block('QueueMysteryCrateConsumeIntent'), /First\(0\) < Visit[\s\S]*return 0[\s\S]*set TransactionSequence \+= 1/);
     assert.match(block('RecordMysteryCrateConsumeDelta'), /RequestId <= Visit/);
@@ -1170,20 +1170,20 @@ test('project output is byte-stable outside the reviewed generator changes', () 
   // SHA-256 from release add0f1f and the complete reviewed output, respectively.
   const goldens = {
     adopted: {
-      releaseOutsideChanges: '270fa3aa507d3dc45679bd2ccd39297761d0499cb69f733d2220c2688572577e',
-      reviewedOutput: '69ab82ef2a34873aee79d6526178f3b4ccda40d2c101ccab9b2da84c90c4173a',
+      releaseOutsideChanges: '0f8e95cb1222b4ab342bdf486b97b423d6de33e3f8ffbccbcf5bc1a18a3932ed',
+      reviewedOutput: 'c4b89a8948a2c9d938fce756f7aeb11a4dcd2445236e9705ddf506e228c5de63',
     },
     complex: {
-      releaseOutsideChanges: '74da37e0adecfb86eb0f0f9b6a893ef77dbfb83e6f088abf5cbded66c9aa254e',
-      reviewedOutput: '9722c2aa47faae5244e91f84d9282b101ca504676e6577a8cdf6d97846a3442b',
+      releaseOutsideChanges: '0cb937d2fb5c6a1f93af9d56018ab7862b71095365f8a1e913b36422146bbd72',
+      reviewedOutput: '0225ade0c510a5635ffdd8753e60d85a002140620b33cdd27ae860117540e530',
     },
     mixed: {
-      releaseOutsideChanges: 'a95eedfe2f39d1724f2dc082d34591b6cbe6dd0f45cec408671102b2539ccb88',
-      reviewedOutput: '3b88849ba1a93d95f979930d9a113c889c318eef46efc7ddc2586a9ea3c8ad0b',
+      releaseOutsideChanges: '1ccaf4152eaaabbb057cfc2174f3de42d2b0ecc50ea9834323d4deb2211d58ce',
+      reviewedOutput: 'f6804e44e0c281439cf93397ff86c91ca744d3c0fbdb699b57fe29aead53004c',
     },
     publicApi: {
-      releaseOutsideChanges: 'a89977734f1081ff24282f22a6e2ab92c2ee98742ca0594f23f8e230569bea84',
-      reviewedOutput: '680941acd972e5e7bd25bd259c25f6564f4f792c6ecc510d42bbfbd3a64012f6',
+      releaseOutsideChanges: '495d031a4febeeb05a22402c696177d9d61b6709487c5c0f1748e64532997e42',
+      reviewedOutput: '3e3e155360b00a629d825683fddc261f12a176df8a6452b2d64ba6b5fb389b09',
     },
   };
   const sources = goldenSources();
@@ -1238,5 +1238,29 @@ test('visit-bound inventory and UI ignore stale callbacks, reads and closes', ()
   for (const name of ['ExecutePurchase', 'ExecuteStorefront']) {
     assert.doesNotMatch(block(name), /Sleep\(|race:/);
     assert.match(block(name), /if \(IsCurrentVisit\[Player, Visit\]\):\n            ReleaseMarketplaceUI\(Player\)/);
+  }
+});
+
+test('unsettled debits report both observations with debug off, without player identity', () => {
+  for (const autoConsume of [true, false]) {
+    const source = generateVerseCode([{ ...items[1], autoConsume }], [], config);
+    const warning = generatedFunctionBlock(source, 'WarnPendingDebit(Item:string');
+    assert.match(warning, /if \(Request\(2\)\?\) then "confirmed" else "waiting"/);
+    assert.match(warning, /LogWarning\("[^"]*request=\{Request\(0\)\} native=\{NativeState\} remaining=\{Request\(1\)\} buffered=\{Request\(3\)\}/);
+    assert.doesNotMatch(warning, /EnableDebugLogging|Player/);
+    for (const [fn, reason] of [
+      ['OnEnd<override>', 'device end'],
+      ['HoldMysteryCrateConsumeIntents(Player:player', 'leave'],
+      ['CheckMysteryCrateConsumeIntent(Player:player', '30s'],
+    ]) {
+      const request = reason === 'device end' ? 'MysteryCrateRequest' : 'Request';
+      assert.ok(generatedFunctionBlock(source, fn).includes(`WarnPendingDebit("MysteryCrate", "${reason}", ${request})`));
+    }
+    for (const fn of ['RecordMysteryCrateConsumeDelta', 'ConfirmMysteryCrateConsumeIntent']) {
+      assert.match(generatedFunctionBlock(source, fn + '(Player:player'), /else:\n                LogError\("MysteryCrate settlement write failed request=\{RequestId\}/);
+    }
+    const emit = generatedFunctionBlock(source, 'EmitMysteryCrateConsumed(Player:player');
+    assert.match(emit, /LogDebug\("[^"]*quantity=\{Quantity\} request=\{RequestId\}/);
+    assert.match(generatedFunctionBlock(source, 'ConsumeMysteryCrate<public>'), /LogError\("[^"]*returned false[^"]*request=\{RequestId\}/);
   }
 });
