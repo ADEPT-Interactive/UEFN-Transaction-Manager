@@ -1223,9 +1223,10 @@ test('visit-bound inventory and UI ignore stale callbacks, reads and closes', ()
   const fill: BundleOffer = { ...bundles[0], dynamicRemaining: true, items: [{ entitlementId: 'crate', quantity: 1 }] };
   const source = generateVerseCode(items, [fill], config);
   const block = (name: string) => generatedFunctionBlock(source, name + '(Player:player');
-  assert.throws(() => generateVerseCode(items, [], {
-    ...config, infoModuleName: config.deviceClassName + '_inventory_listener',
-  }), /conflicts/);
+  const colliding = { ...config, infoModuleName: config.deviceClassName + '_inventory_listener' };
+  assert.ok(validateEntireProject(items, [], colliding).some(issue =>
+    issue.ruleName === 'generated_symbol_unique' && issue.message.includes(colliding.infoModuleName)));
+  assert.throws(() => generateVerseCode(items, [], colliding), /conflicts/);
   assert.match(block('OnPlayerAdded'), /ListenerVisit := TransactionSequence[\s\S]*Subscribe\(Listener.OnChange\)/);
   assert.match(source, /OwnerDevice\.OnEntitlementsChanged\(Player, Changes, ListenerVisit\)/);
   assert.match(block('OnEntitlementsChanged'), /not IsCurrentVisit\[Player, Visit\][\s\S]*ChangeVersion\(Player\) \+ 1[\s\S]*for \(EntitlementChange/);

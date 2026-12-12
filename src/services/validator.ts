@@ -731,7 +731,10 @@ export function validateEntireProject(
     ['assetFolderName', config?.assetFolderName], ['deviceClassName', config?.deviceClassName], ['infoModuleName', config?.infoModuleName],
     ['entitlementsModuleName', config?.entitlementsModuleName], ['pricesModuleName', config?.pricesModuleName], ['offersModuleName', config?.offersModuleName],
   ] as Array<[string, string | undefined]>) if (value) registerGeneratedSymbol(value, `config.${field}`);
-  if (config) registerGeneratedSymbol(`${config.deviceClassName}_event_subscription`, 'generated callback subscription');
+  if (config) {
+    registerGeneratedSymbol(`${config.deviceClassName}_event_subscription`, 'generated callback subscription');
+    registerGeneratedSymbol(`${config.deviceClassName}_inventory_listener`, 'generated inventory listener');
+  }
   entitlements.forEach(item => {
     registerGeneratedSymbol(config ? derivePublicIdentity(item, config, 'entitlement').apiStem : toPascalCase(item.verseKey), `entitlement.${item.id}`);
     (item.alternateOffers ?? []).forEach((offer, index) => registerGeneratedSymbol(config ? derivePublicIdentity(offer, config, 'alternate_offer', item).apiStem : toPascalCase(offer.verseKey), `alternate.${item.id}.${index}`));
