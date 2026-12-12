@@ -249,6 +249,7 @@ test('consumption signals are correlated to authoritative negative deltas', () =
   assert.doesNotMatch(consume, /_ConsumedSignal\.Signal/);
   assert.match(source, /RecordMysteryCrateConsumeDelta\(Player, 0 - EntitlementChange\.Change, Cutoff\)/);
   assert.match(source, /ConfirmMysteryCrateConsumeIntent\(Player:player, RequestId:int\):void/);
+  assert.match(source, /var RequestedRemaining:int = Request\(1\)[\s\S]*set RequestedRemaining -= MatchedNow/);
   assert.match(source, /OperationSucceeded := Request\(2\)/);
   assert.match(source, /var BufferedMatched:int = Request\(3\)/);
   assert.match(source, /if \(OperationSucceeded\?, BufferedMatched > 0\):/);
@@ -1171,19 +1172,19 @@ test('project output is byte-stable outside the reviewed generator changes', () 
   const goldens = {
     adopted: {
       releaseOutsideChanges: '0f8e95cb1222b4ab342bdf486b97b423d6de33e3f8ffbccbcf5bc1a18a3932ed',
-      reviewedOutput: 'c4b89a8948a2c9d938fce756f7aeb11a4dcd2445236e9705ddf506e228c5de63',
+      reviewedOutput: '5f45704d95e60fd1d203d0c30a3d580ac9f166a93a4ad0cbe165b82bcdc3da6c',
     },
     complex: {
       releaseOutsideChanges: '0cb937d2fb5c6a1f93af9d56018ab7862b71095365f8a1e913b36422146bbd72',
-      reviewedOutput: '0225ade0c510a5635ffdd8753e60d85a002140620b33cdd27ae860117540e530',
+      reviewedOutput: 'c96a6686fbc6d2600090868e29550d069dc6b19254c5aa8fefe89725cffce41b',
     },
     mixed: {
       releaseOutsideChanges: '1ccaf4152eaaabbb057cfc2174f3de42d2b0ecc50ea9834323d4deb2211d58ce',
-      reviewedOutput: 'f6804e44e0c281439cf93397ff86c91ca744d3c0fbdb699b57fe29aead53004c',
+      reviewedOutput: '15f2e5d89da32d6f2b26f04bd14b2fd5ee21a96a9bdec02f9ca188b9770d4374',
     },
     publicApi: {
       releaseOutsideChanges: '495d031a4febeeb05a22402c696177d9d61b6709487c5c0f1748e64532997e42',
-      reviewedOutput: '3e3e155360b00a629d825683fddc261f12a176df8a6452b2d64ba6b5fb389b09',
+      reviewedOutput: 'fddd678a6319996ce52d097271b5143621f79504d2afa87f024b6096d709641f',
     },
   };
   const sources = goldenSources();
