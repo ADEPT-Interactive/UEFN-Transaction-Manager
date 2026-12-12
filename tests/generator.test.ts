@@ -383,8 +383,8 @@ test('Marketplace UI execution is unified and acquired before spawning', () => {
     assert.match(block, new RegExp(`${helper}<public>\\(Player:player\\):void =[\\s\\S]*?        Acquired := TryAcquireMarketplaceUI\\(Player\\)\\n        if \\(Acquired\\?\\):\\n            spawn\\{`));
   }
 
-  assert.match(source, /ExecutePurchase\(Player:player, OfferToBuy:offer, OfferLabel:string\)<suspends>:void =\n        LogDebug\("Opening purchase for \{OfferLabel\}\."\)\n        LogDebug\("\[UTM-PROMPT-TRACE\] P6 generated purchase entered product=\{OfferLabel\}\."\)\n        LogDebug\("\[UTM-PROMPT-TRACE\] P7 Marketplace invoked product=\{OfferLabel\}\."\)\n        WasPurchased := BuyOffer\(Player, OfferToBuy\)\n        if \(WasPurchased\?\):\n            LogDebug\("\[UTM-PROMPT-TRACE\] P8 returned\/accepted product=\{OfferLabel\}\."\)\n        else:\n            LogDebug\("\[UTM-PROMPT-TRACE\] P8 returned\/rejected product=\{OfferLabel\}\."\)\n            LogDebug\("Purchase was not completed for \{OfferLabel\}\."\)\n        ReleaseMarketplaceUI\(Player\)/);
-  assert.match(source, /ExecuteStorefront\(Player:player, OffersToShow:\[\]offer, Title:message\)<suspends>:void =\n        LogDebug\("Opening storefront\."\)\n        ShowOffersDialog\(Player, OffersToShow, \?Title := Title\)\n        LogDebug\("Storefront closed\."\)\n        ReleaseMarketplaceUI\(Player\)/);
+  assert.match(source, /ExecutePurchase\(Player:player, OfferToBuy:offer, OfferLabel:string\)<suspends>:void =\n        Visit := CurrentVisit\(Player\)\n        LogDebug\("Opening purchase for \{OfferLabel\}\."\)\n        LogDebug\("\[UTM-PROMPT-TRACE\] P6 generated purchase entered product=\{OfferLabel\}\."\)\n        LogDebug\("\[UTM-PROMPT-TRACE\] P7 Marketplace invoked product=\{OfferLabel\}\."\)\n        WasPurchased := BuyOffer\(Player, OfferToBuy\)\n        if \(WasPurchased\?\):\n            LogDebug\("\[UTM-PROMPT-TRACE\] P8 returned\/accepted product=\{OfferLabel\}\."\)\n        else:\n            LogDebug\("\[UTM-PROMPT-TRACE\] P8 returned\/rejected product=\{OfferLabel\}\."\)\n            LogDebug\("Purchase was not completed for \{OfferLabel\}\."\)\n        if \(IsCurrentVisit\[Player, Visit\]\):\n            ReleaseMarketplaceUI\(Player\)/);
+  assert.match(source, /ExecuteStorefront\(Player:player, OffersToShow:\[\]offer, Title:message\)<suspends>:void =\n        Visit := CurrentVisit\(Player\)\n        LogDebug\("Opening storefront\."\)\n        ShowOffersDialog\(Player, OffersToShow, \?Title := Title\)\n        LogDebug\("Storefront closed\."\)\n        if \(IsCurrentVisit\[Player, Visit\]\):\n            ReleaseMarketplaceUI\(Player\)/);
   assert.match(source, /OnPlayerRemoved\(Player:player\):void =\n        LogDebug\("Player removed; releasing runtime state\."\)\n        RemovePlayerSubscription\(Player\)\n        ReleaseMarketplaceUI\(Player\)/);
 });
 
@@ -1170,16 +1170,16 @@ test('project output is byte-stable outside the reviewed generator changes', () 
   // SHA-256 from release add0f1f and the complete reviewed output, respectively.
   const goldens = {
     adopted: {
-      releaseOutsideChanges: 'e5effa9c7d6c810ee9af39a5f69496cd8df7bc6c4832e62a4c4f40f253b13953',
-      reviewedOutput: '3d086005ce83246f65b8efa39853c466270936723d0150f30229117832aedb44',
+      releaseOutsideChanges: '270fa3aa507d3dc45679bd2ccd39297761d0499cb69f733d2220c2688572577e',
+      reviewedOutput: '69ab82ef2a34873aee79d6526178f3b4ccda40d2c101ccab9b2da84c90c4173a',
     },
     complex: {
-      releaseOutsideChanges: '843efcd8088f7aed562e715f1e8dd590c26d1cd0267d46747f27bdbcdd2d802f',
-      reviewedOutput: '1c82fcb2b28500694fc74cdf2f1693b469eb05a4faae000507e50467926a17d5',
+      releaseOutsideChanges: '74da37e0adecfb86eb0f0f9b6a893ef77dbfb83e6f088abf5cbded66c9aa254e',
+      reviewedOutput: '9722c2aa47faae5244e91f84d9282b101ca504676e6577a8cdf6d97846a3442b',
     },
     publicApi: {
-      releaseOutsideChanges: 'a009bb4771e7467ad8bcee15f2826d4c8b5bdf90de547814a7181e66102bc32b',
-      reviewedOutput: '0f356f9e0a1af59eae8cdb18533619d5b9a5e2c332e632f5d82d0d028e735d65',
+      releaseOutsideChanges: 'a89977734f1081ff24282f22a6e2ab92c2ee98742ca0594f23f8e230569bea84',
+      reviewedOutput: '680941acd972e5e7bd25bd259c25f6564f4f792c6ecc510d42bbfbd3a64012f6',
     },
   };
   const sources = goldenSources();
@@ -1213,4 +1213,25 @@ test('auto-use waits behind a debit only within this visit and flags held invent
   assert.match(reconcile, /if \(MysteryCrateOwnedCount > 0\):\n            LogWarning\("MysteryCrate held/);
   assert.doesNotMatch(reconcile, /Stored held|Consume\w+\(|_ConsumedSignal|_GrantedSignal/);
   assert.doesNotMatch(source, /AutoConsumeStored/);
+});
+
+test('visit-bound inventory and UI ignore stale callbacks, reads and closes', () => {
+  const fill: BundleOffer = { ...bundles[0], dynamicRemaining: true, items: [{ entitlementId: 'crate', quantity: 1 }] };
+  const source = generateVerseCode(items, [fill], config);
+  const block = (name: string) => generatedFunctionBlock(source, name + '(Player:player');
+  assert.throws(() => generateVerseCode(items, [], {
+    ...config, infoModuleName: config.deviceClassName + '_inventory_listener',
+  }), /conflicts/);
+  assert.match(block('OnPlayerAdded'), /ListenerVisit := TransactionSequence[\s\S]*Subscribe\(Listener.OnChange\)/);
+  assert.match(source, /OwnerDevice\.OnEntitlementsChanged\(Player, Changes, ListenerVisit\)/);
+  assert.match(block('OnEntitlementsChanged'), /not IsCurrentVisit\[Player, Visit\][\s\S]*ChangeVersion\(Player\) \+ 1[\s\S]*for \(EntitlementChange/);
+  const reconcile = block('ReconcilePlayerEntitlements');
+  assert.match(reconcile, /Version := ChangeVersion\(Player\)[\s\S]*GetPurchasedEntitlements[\s\S]*not IsCurrentVisit\[Player, Visit\][\s\S]*Version <> ChangeVersion\(Player\)/);
+  assert.match(reconcile, /Retries > 0[\s\S]*Sleep\(0\.25\)[\s\S]*IsCurrentVisit\[Player, Visit\][\s\S]*ReconcilePlayerEntitlements\(Player, Retries - 1\)[\s\S]*LogWarning[\s\S]*return[\s\S]*_ReconciledSignal/);
+  assert.match(block('ExecuteDynamicPurchaseStarterBundle'), /GetPurchasedEntitlements[\s\S]*not IsCurrentVisit\[Player, Visit\][\s\S]*return[\s\S]*Version <> ChangeVersion\(Player\)[\s\S]*ReleaseMarketplaceUI[\s\S]*return[\s\S]*ExecutePurchase/);
+  assert.match(block('TryAcquireMarketplaceUI'), /not IsCurrentVisit\[[^\n]+\n            return false/);
+  for (const name of ['ExecutePurchase', 'ExecuteStorefront']) {
+    assert.doesNotMatch(block(name), /Sleep\(|race:/);
+    assert.match(block(name), /if \(IsCurrentVisit\[Player, Visit\]\):\n            ReleaseMarketplaceUI\(Player\)/);
+  }
 });

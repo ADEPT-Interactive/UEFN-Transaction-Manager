@@ -28,11 +28,11 @@ export function fingerprint(source: string) {
 // Hash all other bytes, including the manifest, every public signature and its order.
 // A second full-output digest pins the reviewed changes inside those bodies too.
 export function unchangedOutput(source: string) {
-  const changingBody = /^    (?:OnPlayerAdded|OnPlayerRemoved|OnEntitlementsChanged|AutoConsume\w+|ReconcilePlayerEntitlements|(?:Queue|Remove|Record|Confirm|Hold|Clear|Expire|Check|Consume)\w*Consume(?:Intent|Intents|Delta)|Consume\w+<public>)\(/;
+  const changingBody = /^    (?:OnPlayerAdded|OnPlayerRemoved|OnEntitlementsChanged|TryAcquireMarketplaceUI|ExecutePurchase|ExecuteStorefront|ExecuteDynamicPurchase\w+|AutoConsume\w+|ReconcilePlayerEntitlements|(?:Queue|Remove|Record|Confirm|Hold|Clear|Expire|Check|Consume)\w*Consume(?:Intent|Intents|Delta)|Consume\w+<public>)\(/;
   const changingState = /^    (?:var (?:TransactionSequence|TransactionVisits|\w+_NextConsumeRequestIds):|# Visits and debit requests)/;
-  const addedHelper = /^    (?:CurrentVisit|IsCurrentVisit)\(/;
+  const addedHelper = /^    (?:CurrentVisit|IsCurrentVisit|ChangeVersion)\(/;
   let skipBody = false;
-  return source.split('\n').filter(line => {
+  return source.replace(/^\w+_inventory_listener := class:\n(?:    .*\n){4}\n/m, '').split('\n').filter(line => {
     if (/^    \S/.test(line)) {
       skipBody = changingBody.test(line) || addedHelper.test(line);
       return (!skipBody || line.includes('<public>')) && !changingState.test(line);

@@ -105,6 +105,7 @@ test('the generated device is the supported facade and no UEM namespace is emitt
     'Phase4PublicApiPrices<public> := module:',
     'Phase4PublicApiOffers<public> := module:',
     'phase4_public_api_device_event_subscription<public> := class:',
+    'phase4_public_api_device_inventory_listener := class:',
     'phase4_public_api_device := class(creative_device):',
   ]);
   assert.doesNotMatch(source, /\bUEM\.(?:Entitlements|Offers|Prices)\b/);

@@ -435,6 +435,7 @@ function assertGeneratedSymbolSafety(entitlements: EntitlementItem[], bundles: B
     ['offersModuleName', config.offersModuleName],
   ] as Array<[string, string]>) register(value, 'config.' + field);
   register(`${config.deviceClassName}_event_subscription`, 'generated callback subscription');
+  register(`${config.deviceClassName}_inventory_listener`, 'generated inventory listener');
   const registerIdentity = (record: EntitlementItem | BundleOffer, kind: 'entitlement' | 'bundle', owner: string, parent?: EntitlementItem) => {
     const identity = derivePublicIdentity(record, config, kind, parent);
     for (const name of [identity.apiStem, identity.metadataStem, identity.entitlementStem, identity.priceStem, identity.offerStem]) {
@@ -805,6 +806,14 @@ export function generateVerseCode(
     '            CancelSignal.Signal()',
     '',
   );
+  push(
+    `${deviceClass}_inventory_listener := class:`,
+    `    OwnerDevice:${deviceClass}`,
+    '    ListenerVisit:int',
+    '    OnChange(Player:player, Changes:[]entitlement_change(entitlement)):void =',
+    '        OwnerDevice.OnEntitlementsChanged(Player, Changes, ListenerVisit)',
+    '',
+  );
   push(`${deviceClass} := class(creative_device):`, '');
   push(...debugEditableLines(), '');
   if (editableFields.some(field => field.rootCategory === 'entitlements')) push('    # Entitlement Purchase Bindings');
@@ -821,7 +830,7 @@ export function generateVerseCode(
     '    var MarketplaceUIInFlight:[player]logic = map{}',
     '    # Visits and debit requests share a device-wide sequence. Earlier requests belong to a previous visit.',
     '    var TransactionSequence:int = 0',
-    '    var TransactionVisits:[player]int = map{}',
+    '    var TransactionVisits:[player]tuple(int, int) = map{}',
     '    var TransactionCallbacksEnded:logic = false',
     '    TransactionCallbacksEndSignal:event() = event(){}',
     `    UEMLogger:log = log{Channel := ${UEM_LOG_CHANNEL}}`,
@@ -829,7 +838,10 @@ export function generateVerseCode(
   );
   push(
     '    CurrentVisit(Player:player)<transacts>:int =',
-    '        if (VisitId := TransactionVisits[Player]) then VisitId else 0',
+    '        if (State := TransactionVisits[Player]) then State(0) else 0',
+    '',
+    '    ChangeVersion(Player:player)<transacts>:int =',
+    '        if (State := TransactionVisits[Player]) then State(1) else 0',
     '',
     '    IsCurrentVisit(Player:player, Visit:int)<transacts><decides>:void =',
     '        not TransactionCallbacksEnded?',
@@ -937,22 +949,26 @@ export function generateVerseCode(
     '        if (TransactionCallbacksEnded? or CurrentVisit(Player) > 0):',
     '            return',
     '        set TransactionSequence += 1',
-    '        if (set TransactionVisits[Player] = TransactionSequence) {}',
+    '        if (set TransactionVisits[Player] = (TransactionSequence, 0)) {}',
     '        if (CurrentVisit(Player) <> TransactionSequence):',
     '            LogError("Could not register transaction visit.")',
     '            return',
-    `        Subscription := GetEntitlementsChangedEvent(Player, ${entModule}.basic_entitlement).Subscribe(OnEntitlementsChanged)`,
+    `        Listener := ${deviceClass}_inventory_listener{OwnerDevice := Self, ListenerVisit := TransactionSequence}`,
+    `        Subscription := GetEntitlementsChangedEvent(Player, ${entModule}.basic_entitlement).Subscribe(Listener.OnChange)`,
     '        if (set EntitlementChangeSubscriptions[Player] = option{Subscription}):',
     '            LogDebug("Entitlement listener registered.")',
-    '        spawn{ReconcilePlayerEntitlements(Player)}',
+    '        else:',
+    '            Subscription.Cancel()',
+    '            LogError("Could not track the inventory listener. Debits disabled for this visit.")',
+    '        spawn{ReconcilePlayerEntitlements(Player, 3)}',
     '',
     '    OnPlayerRemoved(Player:player):void =',
     '        LogDebug("Player removed; releasing runtime state.")',
     '        RemovePlayerSubscription(Player)',
     '        ReleaseMarketplaceUI(Player)',
-    '        var ActiveVisits:[player]int = map{}',
-    '        for (Other -> VisitId : TransactionVisits, Other <> Player):',
-    '            if (set ActiveVisits[Other] = VisitId) {}',
+    '        var ActiveVisits:[player]tuple(int, int) = map{}',
+    '        for (Other -> State : TransactionVisits, Other <> Player):',
+    '            if (set ActiveVisits[Other] = State) {}',
     '        set TransactionVisits = ActiveVisits',
     ...entitlements.filter(item => item.itemType === 'consumable').map(item => `        Hold${derivePublicIdentity(item, config, 'entitlement').apiStem}ConsumeIntents(Player)`),
     '',
@@ -965,6 +981,8 @@ export function generateVerseCode(
     '        set EntitlementChangeSubscriptions = RemainingSubscriptions',
     '',
     '    TryAcquireMarketplaceUI(Player:player):logic =',
+    '        if (not IsCurrentVisit[Player, CurrentVisit(Player)]):',
+    '            return false',
     '        if (Active := MarketplaceUIInFlight[Player], Active?):',
     '            LogDebug("Marketplace UI request already active for this player.")',
     '            return false',
@@ -979,7 +997,10 @@ export function generateVerseCode(
     '            set RemainingMarketplaceUI = ConcatenateMaps(RemainingMarketplaceUI, map{Key => Value})',
     '        set MarketplaceUIInFlight = RemainingMarketplaceUI',
     '',
-    '    OnEntitlementsChanged(Player:player, Changes:[]entitlement_change(entitlement)):void =',
+    '    OnEntitlementsChanged(Player:player, Changes:[]entitlement_change(entitlement), Visit:int):void =',
+    '        if (not IsCurrentVisit[Player, Visit]):',
+    '            return',
+    '        if (set TransactionVisits[Player] = (Visit, ChangeVersion(Player) + 1)) {}',
     '        # A callback may start a debit, but that debit cannot own a change in this batch.',
     '        Cutoff := TransactionSequence',
     '        for (EntitlementChange : Changes, ChangedEntitlement := EntitlementChange.Entitlement):',
@@ -1240,6 +1261,7 @@ export function generateVerseCode(
 
   push(
     '    ExecutePurchase(Player:player, OfferToBuy:offer, OfferLabel:string)<suspends>:void =',
+    '        Visit := CurrentVisit(Player)',
     '        LogDebug("Opening purchase for {OfferLabel}.")',
     '        LogDebug("[UTM-PROMPT-TRACE] P6 generated purchase entered product={OfferLabel}.")',
     '        LogDebug("[UTM-PROMPT-TRACE] P7 Marketplace invoked product={OfferLabel}.")',
@@ -1249,13 +1271,16 @@ export function generateVerseCode(
     '        else:',
     '            LogDebug("[UTM-PROMPT-TRACE] P8 returned/rejected product={OfferLabel}.")',
     '            LogDebug("Purchase was not completed for {OfferLabel}.")',
-    '        ReleaseMarketplaceUI(Player)',
+    '        if (IsCurrentVisit[Player, Visit]):',
+    '            ReleaseMarketplaceUI(Player)',
     '',
     '    ExecuteStorefront(Player:player, OffersToShow:[]offer, Title:message)<suspends>:void =',
+    '        Visit := CurrentVisit(Player)',
     '        LogDebug("Opening storefront.")',
     '        ShowOffersDialog(Player, OffersToShow, ?Title := Title)',
     '        LogDebug("Storefront closed.")',
-    '        ReleaseMarketplaceUI(Player)',
+    '        if (IsCurrentVisit[Player, Visit]):',
+    '            ReleaseMarketplaceUI(Player)',
     '',
   );
 
@@ -1385,7 +1410,15 @@ export function generateVerseCode(
         `            spawn{ExecuteDynamicPurchase${pascal}(Player)}`,
         '',
         `    ExecuteDynamicPurchase${pascal}(Player:player)<suspends>:void =`,
+        '        Visit := CurrentVisit(Player)',
+        '        Version := ChangeVersion(Player)',
         `        Purchases := GetPurchasedEntitlements(Player, ${entModule}.${derivePublicIdentity(dynamicItem, config, 'entitlement').entitlementStem}_entitlement)`,
+        '        if (not IsCurrentVisit[Player, Visit]):',
+        '            return',
+        '        if (Version <> ChangeVersion(Player)):',
+        '            LogWarning("Inventory changed while calculating the remaining quantity. Try again.")',
+        '            ReleaseMarketplaceUI(Player)',
+        '            return',
         '        var OwnedCount:int = 0',
         '        if (Purchase := Purchases[0]):',
         '            set OwnedCount = Purchase(1)',
@@ -1479,7 +1512,7 @@ export function generateVerseCode(
   push(
     '    # Batch reconciliation uses the Transaction Manager-owned derived base so one Marketplace query covers every managed type.',
     '    # Each concrete subtype is classified locally; missing types remain at zero and still signal their event.',
-    '    ReconcilePlayerEntitlements(Player:player)<suspends>:void =',
+    '    ReconcilePlayerEntitlements(Player:player, Retries:int)<suspends>:void =',
     '        LogDebug("Reconciliation started for player.")',
   );
   if (entitlements.length > 0) {
@@ -1488,7 +1521,19 @@ export function generateVerseCode(
       push(`        var ${pascal}OwnedCount:int = 0`);
     }
     push(
+      '        Visit := CurrentVisit(Player)',
+      '        Version := ChangeVersion(Player)',
       `        Purchases := GetPurchasedEntitlements(Player, ${entModule}.basic_entitlement)`,
+      '        if (not IsCurrentVisit[Player, Visit]):',
+      '            return',
+      '        if (Version <> ChangeVersion(Player)):',
+      '            if (Retries > 0):',
+      '                Sleep(0.25)',
+      '                if (IsCurrentVisit[Player, Visit]):',
+      '                    ReconcilePlayerEntitlements(Player, Retries - 1)',
+      '            else:',
+      '                LogWarning("Inventory kept changing. Discarded stale reconciliation. Refresh ownership.")',
+      '            return',
       '        for (Purchase : Purchases):',
     );
     for (const item of entitlements) {
