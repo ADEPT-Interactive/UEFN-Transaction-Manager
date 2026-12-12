@@ -184,8 +184,8 @@ test('Grant returns the native result while Consume waits for an authoritative d
     assert.match(body, /else:\n                (?:LogDebug\([^\n]+\)\n                )?Confirm/);
     assert.doesNotMatch(body, /_ConsumedSignal\.Signal/);
   }
-  assert.match(source, /RecordCoinPackConsumeDelta\(Player, 0 - EntitlementChange\.Change\)/);
-  assert.match(source, /RecordMysteryItemConsumeDelta\(Player, 0 - EntitlementChange\.Change\)/);
+  assert.match(source, /RecordCoinPackConsumeDelta\(Player, 0 - EntitlementChange\.Change, Cutoff\)/);
+  assert.match(source, /RecordMysteryItemConsumeDelta\(Player, 0 - EntitlementChange\.Change, Cutoff\)/);
   assert.match(source, /ConfirmCoinPackConsumeIntent\(Player:player, RequestId:int\):void/);
   assert.match(source, /ConfirmMysteryItemConsumeIntent\(Player:player, RequestId:int\):void/);
   assert.match(source, /var CoinPack_PendingConsumeIntents:\[player\]\[\]tuple\(int, int, logic, int\) = map\{\}/);

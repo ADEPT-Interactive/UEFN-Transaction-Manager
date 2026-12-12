@@ -28,7 +28,7 @@ export function fingerprint(source: string) {
 // Hash all other bytes, including the manifest, every public signature and its order.
 // A second full-output digest pins the reviewed changes inside those bodies too.
 export function unchangedOutput(source: string) {
-  const changingBody = /^    (?:OnPlayerAdded|OnPlayerRemoved|(?:Queue|Remove|Record|Confirm|Hold|Clear|Expire|Check|Consume)\w*Consume(?:Intent|Intents|Delta)|Consume\w+<public>)\(/;
+  const changingBody = /^    (?:OnPlayerAdded|OnPlayerRemoved|OnEntitlementsChanged|(?:Queue|Remove|Record|Confirm|Hold|Clear|Expire|Check|Consume)\w*Consume(?:Intent|Intents|Delta)|Consume\w+<public>)\(/;
   const changingState = /^    (?:var (?:TransactionSequence|TransactionVisits|\w+_NextConsumeRequestIds):|# Visits and debit requests)/;
   const addedHelper = /^    (?:CurrentVisit|IsCurrentVisit)\(/;
   let skipBody = false;

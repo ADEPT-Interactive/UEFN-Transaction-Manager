@@ -97,6 +97,7 @@ class ConsumeCorrelationModel {
   readonly emitted: number[] = [];
 
   queue(quantity: number): number {
+    if (this.pending.length) return 0;
     const requestId = ++this.nextRequestId;
     this.pending.push({ requestId, remaining: quantity, succeeded: false, buffered: 0 });
     return requestId;
@@ -246,15 +247,15 @@ test('consumption signals are correlated to authoritative negative deltas', () =
   assert.match(consume, /if \(not Result\?\):[\s\S]+RemoveMysteryCrateConsumeIntent\(Player, RequestId\)/);
   assert.match(consume, /else:\n                (?:LogDebug\([^\n]+\)\n                )?ConfirmMysteryCrateConsumeIntent\(Player, RequestId\)/);
   assert.doesNotMatch(consume, /_ConsumedSignal\.Signal/);
-  assert.match(source, /RecordMysteryCrateConsumeDelta\(Player, 0 - EntitlementChange\.Change\)/);
+  assert.match(source, /RecordMysteryCrateConsumeDelta\(Player, 0 - EntitlementChange\.Change, Cutoff\)/);
   assert.match(source, /ConfirmMysteryCrateConsumeIntent\(Player:player, RequestId:int\):void/);
   assert.match(source, /OperationSucceeded := Request\(2\)/);
   assert.match(source, /var BufferedMatched:int = Request\(3\)/);
   assert.match(source, /if \(OperationSucceeded\?, BufferedMatched > 0\):/);
-  assert.match(source, /EmitMysteryCrateConsumed\(Player, BufferedMatched, RequestId\)/);
+  assert.match(source, /EmitMysteryCrateConsumed\(Player, Delivery, RequestId\)/);
   assert.match(source, /EmitMysteryCrateConsumed\(Player:player, Quantity:int, RequestId:int\):void/);
-  assert.match(source, /if \(RequestedRemaining > 0 or BufferedMatched > 0 or not OperationSucceeded\?\):/);
-  assert.match(source, /set Updated \+= array\{\(RequestId, RequestedRemaining, true, 0\)\}/);
+  assert.match(source, /if \(RequestedRemaining > 0 or not OperationSucceeded\?\):/);
+  assert.match(source, /set Updated = array\{\(RequestId, RequestedRemaining, true, 0\)\}/);
   assert.doesNotMatch(source, /MatchedMysteryCrate := MatchMysteryCrateConsumeIntents/);
 });
 
@@ -290,7 +291,7 @@ test('success trigger outputs follow authoritative event semantics without chang
   assert.match(source, /\[AUTO-CONSUME\] consumed outcome emitted key=mystery_crate quantity=\{Quantity\} request=\{RequestId\}/);
 });
 
-test('two-sided consumption correlation handles both orderings, failure, FIFO quantities, and late settlement', () => {
+test('two-sided consumption correlation handles both orderings, failure, serialized quantities, and late settlement', () => {
   const resultFirst = new ConsumeCorrelationModel();
   const resultFirstRequest = resultFirst.queue(1);
   resultFirst.operationSucceeded(resultFirstRequest);
@@ -320,23 +321,19 @@ test('two-sided consumption correlation handles both orderings, failure, FIFO qu
   assert.deepEqual(quantity.emitted, [2, 3]);
   assert.deepEqual(quantity.pendingRequests, []);
 
-  const fifo = new ConsumeCorrelationModel();
-  const first = fifo.queue(2);
-  const second = fifo.queue(3);
-  fifo.operationSucceeded(first);
-  fifo.operationSucceeded(second);
-  fifo.authoritativeDelta(4);
-  fifo.authoritativeDelta(1);
-  assert.deepEqual(fifo.emitted, [2, 2, 1]);
-  assert.deepEqual(fifo.pendingRequests, []);
-
-  const overlappingFailure = new ConsumeCorrelationModel();
-  const failedFirst = overlappingFailure.queue(2);
-  const survivingSecond = overlappingFailure.queue(2);
-  overlappingFailure.authoritativeDelta(3);
-  overlappingFailure.operationFailed(failedFirst);
-  overlappingFailure.operationSucceeded(survivingSecond);
-  assert.deepEqual(overlappingFailure.emitted, [1]);
+  const serialized = new ConsumeCorrelationModel();
+  const first = serialized.queue(2);
+  assert.equal(serialized.queue(3), 0);
+  serialized.authoritativeDelta(1);
+  serialized.operationFailed(first);
+  const retry = serialized.queue(3);
+  serialized.operationSucceeded(retry);
+  serialized.authoritativeDelta(2);
+  assert.equal(serialized.queue(1), 0);
+  serialized.authoritativeDelta(1);
+  assert.deepEqual(serialized.emitted, [2, 1]);
+  assert.deepEqual(serialized.pendingRequests, []);
+  assert.ok(serialized.queue(1) > retry);
 
   const timeout = new ConsumeCorrelationModel();
   const timeoutRequest = timeout.queue(1);
@@ -1162,7 +1159,7 @@ test('late debit observations survive the alarm and cannot settle into another v
     assert.match(block('HoldMysteryCrateConsumeIntents'), /LogWarning/);
     assert.doesNotMatch(source, /ClearMysteryCrateConsumeIntents|NextConsumeRequestIds/);
     assert.match(block('QueueMysteryCrateConsumeIntent'), /First\(0\) < Visit[\s\S]*return 0[\s\S]*set TransactionSequence \+= 1/);
-    assert.match(block('RecordMysteryCrateConsumeDelta'), /RequestId > Visit/);
+    assert.match(block('RecordMysteryCrateConsumeDelta'), /RequestId <= Visit/);
     assert.match(block('ConfirmMysteryCrateConsumeIntent'), /not IsCurrentVisit\[Player, Visit\] or RequestId < Visit[\s\S]*true, BufferedMatched[\s\S]*else:[\s\S]*EmitMysteryCrateConsumed/);
     const consume = generatedFunctionBlock(source, 'ConsumeMysteryCrate<public>');
     assert.match(consume, /RequestId <= 0[\s\S]*return false[\s\S]*ConsumeEntitlement/);
@@ -1173,21 +1170,35 @@ test('project output is byte-stable outside the reviewed generator changes', () 
   // SHA-256 from release add0f1f and the complete reviewed output, respectively.
   const goldens = {
     adopted: {
-      releaseOutsideChanges: '38779778935165507d8f2a34c2c92e52fe44c5f70e0486b48ac278337196ac23',
-      reviewedOutput: '765824aebdb5e42ba3e5cbab3b8790bf0bc8074cd6c1baeb025939d34e3cba9f',
+      releaseOutsideChanges: 'ba3ef00d08f855407ee8033c30975e9b18e2895c26d82f8809a01e44ab2b8834',
+      reviewedOutput: 'ef9f2ca495befa4d267403c4b45000cf5168e54f7e485da692a208ed6d1eb575',
     },
     complex: {
-      releaseOutsideChanges: 'ece479d2e66289dc83104a5f4c9b25e76bb5d5d8c8b5a286b58b2c0c97b02358',
-      reviewedOutput: '2d7a03108106d5dede7f8976d3eba9898584aa923d7a71604d5c30d39034bc60',
+      releaseOutsideChanges: '39ceb82aa53c0a809d6a0a44ce3b7c558612464ee10d6aa3f4b5f3a7597af59f',
+      reviewedOutput: 'fec4543066046990c4ef63fa0ca80bd15f386420d9b80bd2146d45ecff8e0a2e',
     },
     publicApi: {
-      releaseOutsideChanges: '3083d3ba3c27219951f229b6648f13d3c8b62c4c3d7e24b44c8f0497d5ef17fd',
-      reviewedOutput: 'ba1a5039de4e282c49ae61505aeb447ff470f5aa063e8538df0fcb552db92031',
+      releaseOutsideChanges: 'fce334b1ab281351e45524c668645602c78d28a98951b5be74f2a72623fe5b97',
+      reviewedOutput: '37603874033b554ed0e78aace9ba83ef39495df229ffd0498346614ab9e2dd52',
     },
   };
   const sources = goldenSources();
   for (const name of Object.keys(sources) as (keyof typeof sources)[]) {
     assert.equal(fingerprint(unchangedOutput(sources[name])), goldens[name].releaseOutsideChanges, name);
     assert.equal(fingerprint(sources[name]), goldens[name].reviewedOutput, name);
+  }
+});
+
+test('one debit at a time, with no inherited delta or reentrant lost update', () => {
+  const source = generateVerseCode(items, bundles, config);
+  const block = (name: string) => generatedFunctionBlock(source, name + '(Player:player');
+  assert.match(block('QueueMysteryCrateConsumeIntent'), /Pending.Length > 0[\s\S]*return 0[\s\S]*TransactionSequence \+= 1/);
+  assert.match(block('OnEntitlementsChanged'), /Cutoff := TransactionSequence[\s\S]*for \(EntitlementChange[\s\S]*ProcessMysteryCrateRemoval[\s\S]*RecordMysteryCrateConsumeDelta\(Player, 0 - EntitlementChange.Change, Cutoff\)/);
+  assert.match(block('RecordMysteryCrateConsumeDelta'), /RequestId <= Visit or RequestId > Cutoff[\s\S]*return[\s\S]*MatchedNow/);
+  for (const name of ['RecordMysteryCrateConsumeDelta', 'ConfirmMysteryCrateConsumeIntent']) {
+    const handler = block(name);
+    const write = handler.indexOf('if (set MysteryCrate_PendingConsumeIntents[Player] = Updated):');
+    assert.ok(write > 0 && handler.indexOf('EmitMysteryCrateConsumed') > write);
+    assert.equal(handler.lastIndexOf('set MysteryCrate_PendingConsumeIntents'), write + 4);
   }
 });
