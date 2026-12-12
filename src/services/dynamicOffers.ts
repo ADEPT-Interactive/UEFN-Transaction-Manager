@@ -86,14 +86,57 @@ export function validateRuntimeQuantity(value: number, maximum: number): string 
   return undefined;
 }
 
+// Runtime placeholders are replaced at checkout. Fixed nested offers still consume
+// capacity, including every multiplier along each path to the same entitlement.
+export function runtimeBundleLimits(bundle: BundleOffer, entitlements: EntitlementItem[], bundles: BundleOffer[]): Map<string, number> {
+  const fixed = new Map<string, number>();
+  const visiting = new Set<string>();
+  const count = (parent: BundleOffer, multiplier: number) => {
+    if (visiting.has(parent.id)) throw new Error('Nested bundle cycle.');
+    visiting.add(parent.id);
+    for (const entry of parent.items) {
+      if (bundleQuantityBehavior(parent, entry) === 'runtime') continue;
+      const units = multiplier * entry.quantity;
+      if (!Number.isSafeInteger(units) || units < 1) throw new Error('Unsafe fixed bundle quantity.');
+      if (entry.entitlementId) {
+        const total = (fixed.get(entry.entitlementId) ?? 0) + units;
+        if (!Number.isSafeInteger(total)) throw new Error('Fixed bundle quantity overflow.');
+        fixed.set(entry.entitlementId, total);
+      } else {
+        const nested = bundles.find(candidate => candidate.id === entry.bundleId);
+        if (!nested || getBundleBehavior(nested).mode === 'runtime') throw new Error('A nested entry requires a fixed offer.');
+        count(nested, units);
+      }
+    }
+    visiting.delete(parent.id);
+  };
+  count(bundle, 1);
+  const limits = new Map<string, number>();
+  for (const entry of getBundleBehavior(bundle).runtimeEntries) {
+    const item = entitlements.find(candidate => candidate.id === entry.entitlementId);
+    if (!item || limits.has(item.id)) throw new Error('Runtime entries must reference distinct entitlements.');
+    const available = item.maxCount - (fixed.get(item.id) ?? 0);
+    if (available < 0) throw new Error('Fixed bundle quantity exceeds the entitlement maximum.');
+    limits.set(item.id, available);
+  }
+  return limits;
+}
+
 export function validateRuntimeBundleQuantities(
   bundle: BundleOffer,
   entitlements: EntitlementItem[],
   quantities: Record<string, number>,
+  bundles: BundleOffer[] = [],
 ): string[] {
   const behavior = getBundleBehavior(bundle);
   if (behavior.mode === 'invalid') return [behavior.reason ?? 'Bundle quantity behavior is invalid.'];
   if (behavior.mode === 'fill-to-max') return [];
+  let limits: Map<string, number>;
+  try {
+    limits = runtimeBundleLimits(bundle, entitlements, bundles);
+  } catch (error) {
+    return [error instanceof Error ? error.message : 'Invalid nested bundle.'];
+  }
   const errors: string[] = [];
   let included = 0;
   for (const entry of bundle.items) {
@@ -108,10 +151,8 @@ export function validateRuntimeBundleQuantities(
       errors.push(`A runtime quantity is required for ${key || 'every dynamic bundle entry'}.`);
       continue;
     }
-    const maximum = entry.entitlementId
-      ? entitlements.find(item => item.id === entry.entitlementId)?.maxCount ?? 0
-      : Number.MAX_SAFE_INTEGER;
-    const error = validateRuntimeQuantity(quantity, maximum);
+    if (quantity === 0) continue;
+    const error = validateRuntimeQuantity(quantity, limits.get(key) ?? 0);
     if (error) errors.push(`${key}: ${error}`);
     else included += 1;
   }

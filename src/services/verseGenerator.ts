@@ -5,7 +5,7 @@ import { toVerseApiStem } from './verseIdentity';
 import { derivePublicIdentity } from './publicIdentity';
 import { generatedOfferDescription, isValidMarketplacePrice, MARKETPLACE_CONSTRAINTS } from '../constants/marketplaceValidation';
 import { legacyStorefrontMembership, resolveStorefrontEntry } from './storefrontMembership';
-import { bundleQuantityBehavior, dynamicPriceEnabled, getBundleBehavior, isDynamicBundle } from './dynamicOffers';
+import { bundleQuantityBehavior, dynamicPriceEnabled, getBundleBehavior, isDynamicBundle, runtimeBundleLimits } from './dynamicOffers';
 import { GeneratedSymbolRegistry } from './generatedSymbols';
 import {
   EDITABLE_CATEGORY_LABELS,
@@ -711,7 +711,8 @@ export function generateVerseCode(
     const identity = derivePublicIdentity(bundle, config, 'bundle');
     const pascal = identity.apiStem;
     const optionType = `${pascal}RuntimeOptions`;
-    const dynamicEntries = bundle.items.filter(entry => bundleQuantityBehavior(bundle, entry) === 'runtime');
+    const dynamicEntries = runtimeBundleEntries(bundle);
+    const limits = runtimeBundleLimits(bundle, entitlements, bundles);
     push(`    ${optionType}<public> := struct:`);
     if (dynamicPriceEnabled(bundle.dynamicOffer)) push('        PriceVBucks:float');
     for (const entry of dynamicEntries) {
@@ -747,7 +748,8 @@ export function generateVerseCode(
         : entry.bundleId
             ? bundles.find(candidate => candidate.id === entry.bundleId)?.verseKey ?? entry.bundleId
             : 'entry';
-      const maximum = entry.entitlementId ? entitlements.find(item => item.id === entry.entitlementId)?.maxCount ?? 0 : MARKETPLACE_CONSTRAINTS.maxCount;
+      const maximum = limits.get(entry.entitlementId ?? '');
+      if (maximum === undefined) throw new Error('Cannot determine the runtime quantity limit.');
       const referencedItem = entry.entitlementId ? entitlements.find(item => item.id === entry.entitlementId) : undefined;
       const referencedBundle = entry.bundleId ? bundles.find(candidate => candidate.id === entry.bundleId) : undefined;
       const referencedIdentity = referencedItem

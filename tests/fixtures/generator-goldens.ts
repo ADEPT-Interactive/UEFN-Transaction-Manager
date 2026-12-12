@@ -16,6 +16,11 @@ export function goldenSources(generate = generateVerseCode) {
   return {
     adopted: generate(adopted.entitlements, adopted.bundles, adopted.config, adopted.storefrontMembership, adopted.retiredVerseKeys),
     complex: generate(complex.entitlements, complex.bundles, publicApiConfig, complex.storefrontMembership, complex.retiredVerseKeys),
+    mixed: generate(publicApiItems, [publicApiBundles[0], {
+      ...publicApiBundles[1],
+      dynamicOffer: { priceBehavior: 'runtime' },
+      items: [{ bundleId: 'starter', quantity: 1 }, { entitlementId: 'coins', quantity: 1, quantityBehavior: 'runtime' }],
+    }], publicApiConfig),
     publicApi: generate(publicApiItems, publicApiBundles, publicApiConfig, publicApiDisplayGroups),
   };
 }
@@ -32,7 +37,9 @@ export function unchangedOutput(source: string) {
   const changingState = /^    (?:var (?:TransactionSequence|TransactionVisits|\w+_NextConsumeRequestIds):|# Visits and debit requests)/;
   const addedHelper = /^    (?:CurrentVisit|IsCurrentVisit|ChangeVersion)\(/;
   let skipBody = false;
-  return source.replace(/^\w+_inventory_listener := class:\n(?:    .*\n){4}\n/m, '').split('\n').filter(line => {
+  return source
+    .replace('Options.CoinPackQuantity > 20):', 'Options.CoinPackQuantity > 25):') // mixed fixture reserves five
+    .replace(/^\w+_inventory_listener := class:\n(?:    .*\n){4}\n/m, '').split('\n').filter(line => {
     if (/^    \S/.test(line)) {
       skipBody = changingBody.test(line) || addedHelper.test(line);
       return (!skipBody || line.includes('<public>')) && !changingState.test(line);

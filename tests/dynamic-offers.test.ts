@@ -3,6 +3,7 @@ import test from 'node:test';
 import { cleanManagedData, parseManagedData } from '../src/services/projectSchema';
 import { bundleQuantityBehavior, getBundleBehavior, validateRuntimeBundleQuantities, validateRuntimePrice } from '../src/services/dynamicOffers';
 import { MARKETPLACE_CONSTRAINTS } from '../src/constants/marketplaceValidation';
+import { validateEntireProject } from '../src/services/validator';
 import { generateVerseCode } from '../src/services/verseGenerator';
 import { publicApiConfig, publicApiItems } from './public-api-fixture';
 
@@ -135,4 +136,34 @@ test('runtime bundle generation preserves quantity-only and fill-to-max behavior
   assert.doesNotMatch(source, /FillMaxRuntimeOptions<public>/);
   assert.match(source, /fill_max_offer<public> := class\(bundle_offer\)/);
   assert.match(source, /Offers<override>:\[\]tuple\(offer, int\) = array\{\(access_pass_offer\{\}, 1\)\}/);
+});
+
+test('runtime capacity subtracts fixed units at every nested multiplier and preserves runtime prices', () => {
+  const items = publicApiItems.map(item => item.id === 'coins' ? { ...item, maxCount: 10 } : item);
+  const child = {
+    id: 'child', verseKey: 'child_pack', name: 'Child Pack', shortDescription: 'Two units', description: 'Two units.',
+    priceVBucks: 100, iconTexture: 'EntitlementIcons.ChildPack', items: [{ entitlementId: 'coins', quantity: 2 }],
+  };
+  const mixed = {
+    ...child, id: 'mixed', verseKey: 'mixed_pack', name: 'Mixed Pack', dynamicOffer: { priceBehavior: 'runtime' as const },
+    items: [{ bundleId: 'child', quantity: 2 }, { entitlementId: 'coins', quantity: 1, quantityBehavior: 'runtime' as const }],
+  };
+  const validate = (units: number) => validateRuntimeBundleQuantities(mixed, items, { coins: units }, [child]);
+  assert.match(validate(7).join(' '), /maximum of 6/);
+  assert.deepEqual(validate(6), []);
+  assert.deepEqual(validate(0), []); // The fixed child is still included.
+  assert.match(validate(-1).join(' '), /positive/);
+  assert.match(validateRuntimeBundleQuantities(mixed, items, { coins: 1 }).join(' '), /nested/i);
+  const source = generateVerseCode(items, [child, mixed], publicApiConfig);
+  assert.match(source, /Options\.CoinPackQuantity < 0 or Options\.CoinPackQuantity > 6\):\n            return false/);
+  assert.match(source, /Price := MakePriceVBucks\(Options\.PriceVBucks\)/);
+  assert.match(source, /OpenMixedPackPurchase<public>\(Player:player, Options:Phase4PublicApiOffers.MixedPackRuntimeOptions\)/);
+
+  const middle = { ...child, id: 'middle', verseKey: 'middle_pack', items: [{ bundleId: 'child', quantity: 2 }] };
+  const outer = { ...mixed, items: [{ bundleId: 'middle', quantity: 2 }, ...mixed.items.slice(1)] };
+  assert.match(generateVerseCode(items, [child, middle, outer], publicApiConfig), /Options\.CoinPackQuantity > 2\)/);
+  assert.match(validateRuntimeBundleQuantities(outer, items, { coins: 3 }, [child, middle]).join(' '), /maximum of 2/);
+  const excessive = { ...child, items: [{ entitlementId: 'coins', quantity: Number.MAX_SAFE_INTEGER }] };
+  assert.throws(() => generateVerseCode(items, [excessive, mixed], publicApiConfig), /unsafe|overflow/i);
+  assert.ok(validateEntireProject(items, [excessive, mixed], publicApiConfig).some(issue => issue.ruleName === 'bundle_effective_quantity_overflow'));
 });

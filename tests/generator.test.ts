@@ -1177,6 +1177,10 @@ test('project output is byte-stable outside the reviewed generator changes', () 
       releaseOutsideChanges: '74da37e0adecfb86eb0f0f9b6a893ef77dbfb83e6f088abf5cbded66c9aa254e',
       reviewedOutput: '9722c2aa47faae5244e91f84d9282b101ca504676e6577a8cdf6d97846a3442b',
     },
+    mixed: {
+      releaseOutsideChanges: 'a95eedfe2f39d1724f2dc082d34591b6cbe6dd0f45cec408671102b2539ccb88',
+      reviewedOutput: '3b88849ba1a93d95f979930d9a113c889c318eef46efc7ddc2586a9ea3c8ad0b',
+    },
     publicApi: {
       releaseOutsideChanges: 'a89977734f1081ff24282f22a6e2ab92c2ee98742ca0594f23f8e230569bea84',
       reviewedOutput: '680941acd972e5e7bd25bd259c25f6564f4f792c6ecc510d42bbfbd3a64012f6',
