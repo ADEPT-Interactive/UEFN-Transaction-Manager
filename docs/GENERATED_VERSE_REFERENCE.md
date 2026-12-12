@@ -113,6 +113,10 @@ WatchImmediateUse()<suspends>:void =
         ApplyTossLevels(Player, Quantity)
 ```
 
+**Recovering an interrupted use.** Register the gameplay listener first. A positive reconciled count for an immediate-use item means units remain in inventory. Check the intended recipient and original target, then read the current count again before deliberately using a known unit through the generated helper. Never spend an entire join snapshot automatically. A pending same-item debit blocks another use. The 30-second warning keeps the request open. Unresolved requests from an earlier visit stay on hold for the lifetime of that device when the same player key returns.
+
+A zero balance cannot prove delivery. If the target, debit or saved outcome is uncertain, hold it for review. The device has no cross-server receipt. A live grant waits briefly behind an earlier debit. A busy or failed auto-use leaves recovery to the integration.
+
 Inventory-bearing consumables must leave `autoConsume` disabled and should apply their gameplay behavior from the project’s deliberate inventory/use flow. A direct native `ConsumeEntitlement` call outside the generated helper cannot emit the generated `Consumed` signal, so migrated callers should use the helper.
 
 Use the generated await functions or named `Subscribe<StableKeyStem>GrantedEvent`, `RemovedEvent`, `ReconciledEvent`, and consumable-only `ConsumedEvent` callback methods. Callbacks accept `tuple(player, int)`, must not suspend, and return a device-prefixed UTM subscription handle with idempotent `Cancel()`. Register early, query current ownership when attaching late, and cancel when the owning listener ends. These callbacks do not replay earlier notifications. UTM adds no `event.Subscribe` extension; native device/listenable events remain separate APIs. Open **Verse API** or an offer’s **Functions** shortcut for exact copyable calls and examples.

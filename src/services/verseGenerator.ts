@@ -1179,8 +1179,20 @@ export function generateVerseCode(
         push(
           `    # Yield one scheduler turn so the authoritative grant callback can finish before native consumption observes inventory state.`,
           `    AutoConsume${pascal}(Player:player, Quantity:int)<suspends>:void =`,
+          '        Visit := CurrentVisit(Player)',
           '        Sleep(0.0)',
-          `        Consume${pascal}(Player, Quantity)`,
+          '        for (Attempt := 0..12):',
+          '            if (not IsCurrentVisit[Player, Visit]):',
+          '                return',
+          `            if (Pending := ${pascal}_PendingConsumeIntents[Player], Pending.Length > 0):`,
+          '                if (Attempt < 12):',
+          '                    Sleep(0.25)',
+          '            else:',
+          `                Result := Consume${pascal}(Player, Quantity)`,
+          '                if (not Result?):',
+          `                    LogWarning("${pascal} auto-use failed. Recheck inventory before retrying.")`,
+          '                return',
+          `        LogWarning("${pascal} still busy. Check the target and inventory before recovery.")`,
           '',
         );
       }
@@ -1491,6 +1503,12 @@ export function generateVerseCode(
       const identity = derivePublicIdentity(item, config, 'entitlement');
       const pascal = identity.apiStem;
       push(`        ${pascal}_ReconciledSignal.Signal((Player, ${pascal}OwnedCount))`);
+      if (item.itemType === 'consumable' && item.autoConsume) {
+        push(
+          `        if (${pascal}OwnedCount > 0):`,
+          `            LogWarning("${pascal} held at reconciliation quantity={${pascal}OwnedCount}. Verify target before recovery.")`,
+        );
+      }
       if (item.itemType === 'durable' && item.triggers.generateOwnershipConfirmedTriggerBinding) {
         const names = entitlementEditableNames(item.verseKey, identity.apiStem);
         push(

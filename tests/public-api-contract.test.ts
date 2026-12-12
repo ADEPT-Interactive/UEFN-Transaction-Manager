@@ -166,7 +166,7 @@ test('Grant returns the native result while Consume waits for an authoritative d
   assert.match(source, /GrantAccessPass called with a non-positive quantity/);
   assert.match(source, /ConsumeCoinPack called with a non-positive quantity/);
   assert.match(source, /ProcessMysteryItemGrant\(Player:player, Quantity:int\):void =\n[\s\S]+spawn\{AutoConsumeMysteryItem\(Player, Quantity\)\}/);
-  assert.match(source, /AutoConsumeMysteryItem\(Player:player, Quantity:int\)<suspends>:void =\n        Sleep\(0\.0\)\n        ConsumeMysteryItem\(Player, Quantity\)/);
+  assert.match(source, /AutoConsumeMysteryItem\(Player:player, Quantity:int\)<suspends>:void =\n        Visit := CurrentVisit\(Player\)\n        Sleep\(0\.0\)[\s\S]*?Result := ConsumeMysteryItem\(Player, Quantity\)/);
   for (const declaration of ['GrantAccessPass', 'GrantMysteryItem']) {
     const start = source.indexOf(`    ${declaration}<public>`);
     assert.notEqual(start, -1, `missing ${declaration}`);

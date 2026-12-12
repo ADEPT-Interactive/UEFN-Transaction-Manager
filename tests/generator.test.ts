@@ -1170,16 +1170,16 @@ test('project output is byte-stable outside the reviewed generator changes', () 
   // SHA-256 from release add0f1f and the complete reviewed output, respectively.
   const goldens = {
     adopted: {
-      releaseOutsideChanges: 'ba3ef00d08f855407ee8033c30975e9b18e2895c26d82f8809a01e44ab2b8834',
-      reviewedOutput: 'ef9f2ca495befa4d267403c4b45000cf5168e54f7e485da692a208ed6d1eb575',
+      releaseOutsideChanges: 'e5effa9c7d6c810ee9af39a5f69496cd8df7bc6c4832e62a4c4f40f253b13953',
+      reviewedOutput: '3d086005ce83246f65b8efa39853c466270936723d0150f30229117832aedb44',
     },
     complex: {
-      releaseOutsideChanges: '39ceb82aa53c0a809d6a0a44ce3b7c558612464ee10d6aa3f4b5f3a7597af59f',
-      reviewedOutput: 'fec4543066046990c4ef63fa0ca80bd15f386420d9b80bd2146d45ecff8e0a2e',
+      releaseOutsideChanges: '843efcd8088f7aed562e715f1e8dd590c26d1cd0267d46747f27bdbcdd2d802f',
+      reviewedOutput: '1c82fcb2b28500694fc74cdf2f1693b469eb05a4faae000507e50467926a17d5',
     },
     publicApi: {
-      releaseOutsideChanges: 'fce334b1ab281351e45524c668645602c78d28a98951b5be74f2a72623fe5b97',
-      reviewedOutput: '37603874033b554ed0e78aace9ba83ef39495df229ffd0498346614ab9e2dd52',
+      releaseOutsideChanges: 'a009bb4771e7467ad8bcee15f2826d4c8b5bdf90de547814a7181e66102bc32b',
+      reviewedOutput: '0f356f9e0a1af59eae8cdb18533619d5b9a5e2c332e632f5d82d0d028e735d65',
     },
   };
   const sources = goldenSources();
@@ -1201,4 +1201,16 @@ test('one debit at a time, with no inherited delta or reentrant lost update', ()
     assert.ok(write > 0 && handler.indexOf('EmitMysteryCrateConsumed') > write);
     assert.equal(handler.lastIndexOf('set MysteryCrate_PendingConsumeIntents'), write + 4);
   }
+});
+
+test('auto-use waits behind a debit only within this visit and flags held inventory without spending it', () => {
+  const source = generateVerseCode([...items, { ...items[1], id: 'stored', verseKey: 'stored', autoConsume: false }], bundles, config);
+  const auto = generatedFunctionBlock(source, 'AutoConsumeMysteryCrate(Player:player');
+  assert.match(auto, /Visit := CurrentVisit\(Player\)\n        Sleep\(0\.0\)[\s\S]+for \(Attempt := 0\.\.12\):\n            if \(not IsCurrentVisit\[Player, Visit\]\):\n                return/);
+  assert.match(auto, /Pending.Length > 0[\s\S]*Sleep\(0\.25\)[\s\S]*else:\n                Result := ConsumeMysteryCrate\(Player, Quantity\)/);
+  assert.match(auto, /if \(not Result\?\):\n                    LogWarning[\s\S]*return\n        LogWarning/);
+  const reconcile = generatedFunctionBlock(source, 'ReconcilePlayerEntitlements(Player:player');
+  assert.match(reconcile, /if \(MysteryCrateOwnedCount > 0\):\n            LogWarning\("MysteryCrate held/);
+  assert.doesNotMatch(reconcile, /Stored held|Consume\w+\(|_ConsumedSignal|_GrantedSignal/);
+  assert.doesNotMatch(source, /AutoConsumeStored/);
 });
