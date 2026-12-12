@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { fingerprint, goldenSources, unchangedOutput } from './fixtures/generator-goldens';
 import { generateVerseCode } from '../src/services/verseGenerator';
 import { parseVerseCode } from '../src/services/verseParser';
 import { normalizeEntitlement, parseManagedData } from '../src/services/projectSchema';
@@ -134,8 +135,8 @@ class ConsumeCorrelationModel {
     this.pending = updated;
   }
 
-  expire(requestId: number): void {
-    this.operationFailed(requestId);
+  overdue(requestId: number): boolean {
+    return this.pending.some(request => request.requestId === requestId);
   }
 
   get pendingRequests(): readonly PendingConsume[] {
@@ -241,7 +242,7 @@ test('consumption signals are correlated to authoritative negative deltas', () =
   assert.match(source, /var MysteryCrate_PendingConsumeIntents:\[player\]\[\]tuple\(int, int, logic, int\) = map\{\}/);
   assert.match(source, /Each request stores \(id, authoritative quantity still expected, native success, matched quantity awaiting success\)/);
   assert.match(consume, /RequestId := QueueMysteryCrateConsumeIntent\(Player, Quantity\)/);
-  assert.match(consume, /spawn\{ExpireMysteryCrateConsumeIntent\(Player, RequestId\)\}/);
+  assert.match(consume, /spawn\{CheckMysteryCrateConsumeIntent\(Player, RequestId\)\}/);
   assert.match(consume, /if \(not Result\?\):[\s\S]+RemoveMysteryCrateConsumeIntent\(Player, RequestId\)/);
   assert.match(consume, /else:\n                (?:LogDebug\([^\n]+\)\n                )?ConfirmMysteryCrateConsumeIntent\(Player, RequestId\)/);
   assert.doesNotMatch(consume, /_ConsumedSignal\.Signal/);
@@ -289,7 +290,7 @@ test('success trigger outputs follow authoritative event semantics without chang
   assert.match(source, /\[AUTO-CONSUME\] consumed outcome emitted key=mystery_crate quantity=\{Quantity\} request=\{RequestId\}/);
 });
 
-test('two-sided consumption correlation handles both orderings, failure, FIFO quantities, and expiry', () => {
+test('two-sided consumption correlation handles both orderings, failure, FIFO quantities, and late settlement', () => {
   const resultFirst = new ConsumeCorrelationModel();
   const resultFirstRequest = resultFirst.queue(1);
   resultFirst.operationSucceeded(resultFirstRequest);
@@ -340,13 +341,18 @@ test('two-sided consumption correlation handles both orderings, failure, FIFO qu
   const timeout = new ConsumeCorrelationModel();
   const timeoutRequest = timeout.queue(1);
   timeout.authoritativeDelta(1);
-  timeout.expire(timeoutRequest);
+  assert.equal(timeout.overdue(timeoutRequest), true);
   assert.deepEqual(timeout.emitted, []);
+  timeout.operationSucceeded(timeoutRequest);
+  assert.deepEqual(timeout.emitted, [1]);
   const noDeltaTimeout = new ConsumeCorrelationModel();
   const noDeltaRequest = noDeltaTimeout.queue(1);
   noDeltaTimeout.operationSucceeded(noDeltaRequest);
-  noDeltaTimeout.expire(noDeltaRequest);
+  assert.equal(noDeltaTimeout.overdue(noDeltaRequest), true);
   assert.deepEqual(noDeltaTimeout.emitted, []);
+  noDeltaTimeout.authoritativeDelta(1);
+  assert.deepEqual(noDeltaTimeout.emitted, [1]);
+  assert.equal(noDeltaTimeout.overdue(noDeltaRequest), false);
 
   const unrelatedRemoval = new ConsumeCorrelationModel();
   unrelatedRemoval.authoritativeDelta(1);
@@ -1143,4 +1149,45 @@ test('curly braces in creator text are escaped so Verse never interpolates them'
   for (const line of creatorTextLines) assert.doesNotMatch(line, /(?<!\\)\{(?:Pack|Amount)/, `unescaped brace in ${line}`);
   // The manifest keeps the original text so the catalog round-trips unchanged.
   assert.equal(parseVerseCode(source).entitlements[0]?.name, 'Gold {Pack}');
+});
+
+test('late debit observations survive the alarm and cannot settle into another visit', () => {
+  for (const autoConsume of [true, false]) {
+    const source = generateVerseCode([{ ...items[1], autoConsume }], [], config);
+    const block = (name: string) => generatedFunctionBlock(source, name + '(Player:player');
+    const alarm = block('CheckMysteryCrateConsumeIntent');
+    assert.match(alarm, /Sleep\(30\.0\)[\s\S]*Request\(0\) = RequestId[\s\S]*LogWarning/);
+    assert.doesNotMatch(alarm, /Remove|set |Emit/);
+    assert.match(block('OnPlayerRemoved'), /HoldMysteryCrateConsumeIntents\(Player\)/);
+    assert.match(block('HoldMysteryCrateConsumeIntents'), /LogWarning/);
+    assert.doesNotMatch(source, /ClearMysteryCrateConsumeIntents|NextConsumeRequestIds/);
+    assert.match(block('QueueMysteryCrateConsumeIntent'), /First\(0\) < Visit[\s\S]*return 0[\s\S]*set TransactionSequence \+= 1/);
+    assert.match(block('RecordMysteryCrateConsumeDelta'), /RequestId > Visit/);
+    assert.match(block('ConfirmMysteryCrateConsumeIntent'), /not IsCurrentVisit\[Player, Visit\] or RequestId < Visit[\s\S]*true, BufferedMatched[\s\S]*else:[\s\S]*EmitMysteryCrateConsumed/);
+    const consume = generatedFunctionBlock(source, 'ConsumeMysteryCrate<public>');
+    assert.match(consume, /RequestId <= 0[\s\S]*return false[\s\S]*ConsumeEntitlement/);
+  }
+});
+
+test('project output is byte-stable outside the reviewed generator changes', () => {
+  // SHA-256 from release add0f1f and the complete reviewed output, respectively.
+  const goldens = {
+    adopted: {
+      releaseOutsideChanges: '38779778935165507d8f2a34c2c92e52fe44c5f70e0486b48ac278337196ac23',
+      reviewedOutput: '765824aebdb5e42ba3e5cbab3b8790bf0bc8074cd6c1baeb025939d34e3cba9f',
+    },
+    complex: {
+      releaseOutsideChanges: 'ece479d2e66289dc83104a5f4c9b25e76bb5d5d8c8b5a286b58b2c0c97b02358',
+      reviewedOutput: '2d7a03108106d5dede7f8976d3eba9898584aa923d7a71604d5c30d39034bc60',
+    },
+    publicApi: {
+      releaseOutsideChanges: '3083d3ba3c27219951f229b6648f13d3c8b62c4c3d7e24b44c8f0497d5ef17fd',
+      reviewedOutput: 'ba1a5039de4e282c49ae61505aeb447ff470f5aa063e8538df0fcb552db92031',
+    },
+  };
+  const sources = goldenSources();
+  for (const name of Object.keys(sources) as (keyof typeof sources)[]) {
+    assert.equal(fingerprint(unchangedOutput(sources[name])), goldens[name].releaseOutsideChanges, name);
+    assert.equal(fingerprint(sources[name]), goldens[name].reviewedOutput, name);
+  }
 });
