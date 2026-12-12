@@ -85,11 +85,13 @@ async function startBridge(options: { pythonEnabled: boolean; openedProject?: 's
   fs.writeFileSync(path.join(logDirectory, 'UnrealEditorFortnite.log'), projectLog);
   if (options.initialized) {
     const document = catalogDocument(contentRoot);
+    const placeholder = path.join(contentRoot, 'EntitlementIcons', 'UTM_PlaceholderIcon.uasset');
+    fs.mkdirSync(path.dirname(placeholder), { recursive: true });
+    fs.writeFileSync(placeholder, 'confirmed test package');
+    assert.ok(fs.statSync(placeholder, { throwIfNoEntry: false })?.isFile(), 'confirm fixture icon before persisting generated Verse');
     fs.writeFileSync(path.join(contentRoot, document.config.targetVerseFileName), generateVerseCode(document.entitlements, document.bundles, document.config, document.storefrontMembership, document.retiredVerseKeys));
-    if (options.assetPresent) {
-      fs.mkdirSync(path.join(contentRoot, 'EntitlementIcons'), { recursive: true });
-      fs.writeFileSync(path.join(contentRoot, 'EntitlementIcons', 'UTM_PlaceholderIcon.uasset'), 'confirmed test package');
-    }
+    // Simulate losing the synthetic package after a valid initial save.
+    if (!options.assetPresent) fs.unlinkSync(placeholder);
   }
   const port = await freePort();
   const token = 'release-readiness-token-'.padEnd(48, 'x');
