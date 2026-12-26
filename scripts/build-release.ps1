@@ -1,5 +1,6 @@
 param(
     [switch]$SkipTests,
+    [switch]$ReuseVerifiedBuild,
     [string]$VersionOverride,
     [string]$ReleaseDirectory = "release"
 )
@@ -12,6 +13,12 @@ $sourceRevision = (& git -C $toolRoot rev-parse HEAD).Trim()
 if ($sourceRevision -notmatch '^[0-9a-f]{40}$') { throw "Could not resolve the exact source revision used for this release: $sourceRevision" }
 $worktreeStatus = (& git -C $toolRoot status --porcelain)
 if ($worktreeStatus) { throw "Release builds require a clean worktree at source revision $sourceRevision." }
+# Only the CI verification workflow may package the exact artifacts it just tested.
+# Standalone builds and the publishing workflow continue to run their existing checks.
+if ($ReuseVerifiedBuild -and (-not $SkipTests -or $VersionOverride -or $env:GITHUB_ACTIONS -ne 'true' -or $env:GITHUB_WORKFLOW -ne 'CI' -or $env:GITHUB_SHA -ne $sourceRevision)) {
+    throw "Reusing a verified build requires the CI workflow, -SkipTests and the exact checked-out revision."
+}
+
 if ($appVersion -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$') {
     throw "Release version is not valid semantic version syntax: $appVersion"
 }
@@ -73,7 +80,10 @@ try {
     $npm = Get-Command npm.cmd -ErrorAction Stop
     $builder = Join-Path $toolRoot "node_modules\.bin\electron-builder.cmd"
     if (-not (Test-Path -LiteralPath $builder -PathType Leaf)) { throw "electron-builder is not installed. Run npm ci first." }
-    if ($SkipTests) {
+    if ($ReuseVerifiedBuild) {
+        Write-Host "Packaging the artifacts verified by CI at $sourceRevision."
+    }
+    elseif ($SkipTests) {
         Invoke-NativeChecked -FilePath $npm.Source -ArgumentList @("run", "build") -Description "Building Electron, frontend, and bridge"
     }
     else {

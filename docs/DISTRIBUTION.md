@@ -111,6 +111,10 @@ Before promotion, fix staged objects and rerun verification. If a bad mutable ma
 
 The compatibility namespace and updater path continue to support existing installs, including older 4.0.1 clients; the public 4.3.2 release remains only as the explicitly retained updater baseline. New versions use the ADEPT endpoint and retain the established `uem/stable/` path.
 
+## CI build reuse
+
+The Windows CI job runs the full source test suite and desktop renderer checks before packaging the same checked-out build. Its explicit reuse option refuses non-CI callers, release workflows, version overrides, and mismatched source revisions. Standalone desktop checks still compile before verifying; the publication workflow retains its full source verification. Superseded branch/PR checks may be canceled; main and tag runs are not canceled by newer revisions.
+
 ## Release checklist
 
 1. Confirm `version.json`, package metadata, and the tag agree.

@@ -12,6 +12,12 @@ on:
 permissions:
   contents: read
 
+# Avoid spending Windows runner time on superseded feature-branch or PR commits.
+# Every main and tag run retains its own group; push and PR checks remain distinct.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || (github.ref_type == 'branch' && github.ref_name != 'main' && github.ref || github.run_id) }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: windows-latest
@@ -28,7 +34,7 @@ jobs:
       - run: npm ci
       - run: npm run test:all
       - run: npm run test:ui-renderer
-      - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1 -SkipTests
+      - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1 -SkipTests -ReuseVerifiedBuild
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
