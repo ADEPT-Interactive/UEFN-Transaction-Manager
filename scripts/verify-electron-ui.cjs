@@ -501,6 +501,18 @@ async function assertBundlePriceControl() {
   await physicalClick('() => document.querySelector(\'[role="dialog"][aria-labelledby="bundle-dialog-title"] button[aria-label="Increase Bundle price in V-Bucks"]\')', 'the bundle price plus button');
   const restored = await waitForExpression('() => Number(document.querySelector(\'#bundle-price\')?.value) === ' + JSON.stringify(initialValue), 'the restored bundle price');
   assert.equal(restored, true, 'bundle price pointer test must restore the fixture value');
+
+  // A single synthetic replacement misses React overwriting the first typed digit.
+  for (const price of [150, 50, 1250, initialValue]) {
+    await evaluate("() => document.querySelector('#bundle-price').select()");
+    for (const digit of String(price)) await windowRef.webContents.insertText(digit);
+    const values = await evaluate(`() => {
+      const input = document.querySelector('#bundle-price');
+      input.blur();
+      return [input.value, document.querySelector('#bundle-price-slider').value];
+    }`);
+    assert.deepEqual(values, [String(price), String(price)], 'typed bundle price must reach the form unchanged');
+  }
 }
 
 async function assertEntitlementDuplicate() {

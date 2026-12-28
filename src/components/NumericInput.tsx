@@ -37,6 +37,9 @@ export const NumericInput: React.FC<NumericInputProps> = ({
   disabled = false,
   allowEmpty = false,
 }) => {
+  // Keep a partial entry such as "1" or "15" visible while typing 150 with min=50.
+  // The parent still receives bounded values, and blur displays the committed value.
+  const [prefix, setPrefix] = React.useState<string | null>(null);
   const numericValue = typeof value === 'number' ? value : (min ?? 0);
   const changeBy = (direction: -1 | 1) => onChange(clamp(numericValue + step * direction, min, max));
 
@@ -51,11 +54,19 @@ export const NumericInput: React.FC<NumericInputProps> = ({
         min={min}
         max={max}
         step={step}
-        value={value}
+        value={prefix ?? value}
         disabled={disabled}
+        onBlur={() => setPrefix(null)}
         onChange={event => {
-          if (allowEmpty && event.target.value === '') (onChange as (next: number | '') => void)('');
-          else onChange(clamp(Number(event.target.value), min, max));
+          const raw = event.target.value;
+          if (allowEmpty && raw === '') {
+            setPrefix(null);
+            (onChange as (next: number | '') => void)('');
+            return;
+          }
+          const next = Number(raw);
+          setPrefix(raw === '' || (min !== undefined && next < min) ? raw : null);
+          onChange(clamp(next, min, max));
         }}
         className={`utm-number-input min-w-0 flex-1 bg-transparent px-2 py-2 text-center font-mono text-sm font-bold text-white outline-none focus:bg-slate-900 ${className}`}
       />
