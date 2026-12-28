@@ -502,6 +502,15 @@ async function assertBundlePriceControl() {
   const restored = await waitForExpression('() => Number(document.querySelector(\'#bundle-price\')?.value) === ' + JSON.stringify(initialValue), 'the restored bundle price');
   assert.equal(restored, true, 'bundle price pointer test must restore the fixture value');
 
+  const saveDisabled = () => evaluate(`() => document.querySelector('#bundle-price').form.querySelector('button[type="submit"]').disabled`);
+  assert.equal(await saveDisabled(), false, 'the original bundle should be valid');
+  for (const raw of ['5500', '15', '125', '']) {
+    await evaluate("() => document.querySelector('#bundle-price').focus()");
+    await setTextInputValue('#bundle-price', raw);
+    await evaluate("() => document.querySelector('#bundle-price').blur()");
+    assert.equal(await saveDisabled(), true, `invalid price "${raw}" must still block saving after blur`);
+  }
+
   // A single synthetic replacement misses React overwriting the first typed digit.
   for (const price of [150, 50, 1250, initialValue]) {
     await evaluate("() => document.querySelector('#bundle-price').select()");
@@ -512,6 +521,7 @@ async function assertBundlePriceControl() {
       return [input.value, document.querySelector('#bundle-price-slider').value];
     }`);
     assert.deepEqual(values, [String(price), String(price)], 'typed bundle price must reach the form unchanged');
+    assert.equal(await saveDisabled(), false, 'correcting the price should allow saving again');
   }
 }
 

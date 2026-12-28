@@ -35,8 +35,10 @@ export const VBucksPriceControl: React.FC<VBucksPriceControlProps> = ({
         </span>
       </div>
       <div className="flex items-center gap-3">
+        {/* Let catalog validation reject out-of-range prices and cleared drafts (0). */}
         <NumericInput
           id={id}
+          clampOnInput={false}
           value={value}
           min={MARKETPLACE_CONSTRAINTS.priceMinVBucks}
           max={MARKETPLACE_CONSTRAINTS.priceMaxVBucks}

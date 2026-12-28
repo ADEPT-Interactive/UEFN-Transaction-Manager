@@ -4,6 +4,7 @@ interface NumericInputBase {
   min?: number;
   max?: number;
   step?: number;
+  clampOnInput?: boolean;
   id?: string;
   ariaLabel: string;
   className?: string;
@@ -31,14 +32,14 @@ export const NumericInput: React.FC<NumericInputProps> = ({
   min,
   max,
   step = 1,
+  clampOnInput = true,
   id,
   ariaLabel,
   className = '',
   disabled = false,
   allowEmpty = false,
 }) => {
-  // Keep a partial entry such as "1" or "15" visible while typing 150 with min=50.
-  // The parent still receives bounded values, and blur displays the committed value.
+  // Preserve partial digits in controls that clamp the parent value during entry.
   const [prefix, setPrefix] = React.useState<string | null>(null);
   const numericValue = typeof value === 'number' ? value : (min ?? 0);
   const changeBy = (direction: -1 | 1) => onChange(clamp(numericValue + step * direction, min, max));
@@ -65,8 +66,8 @@ export const NumericInput: React.FC<NumericInputProps> = ({
             return;
           }
           const next = Number(raw);
-          setPrefix(raw === '' || (min !== undefined && next < min) ? raw : null);
-          onChange(clamp(next, min, max));
+          setPrefix(raw === '' || (clampOnInput && min !== undefined && next < min) ? raw : null);
+          onChange(clampOnInput ? clamp(next, min, max) : next);
         }}
         className={`utm-number-input min-w-0 flex-1 bg-transparent px-2 py-2 text-center font-mono text-sm font-bold text-white outline-none focus:bg-slate-900 ${className}`}
       />
