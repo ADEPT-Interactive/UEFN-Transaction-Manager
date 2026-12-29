@@ -12,7 +12,7 @@ try:
 except ImportError:
     unreal = None
 
-CONNECTOR_RUNTIME_VERSION = 2
+CONNECTOR_RUNTIME_VERSION = 3
 
 STATE_PATH = os.path.join(
     os.environ.get("LOCALAPPDATA", os.path.expanduser("~")),
@@ -86,10 +86,12 @@ def install():
     """Start one background discovery worker and attach on the UEFN editor thread."""
     if unreal is None:
         return False
+    source = os.path.normcase(os.path.realpath(__file__))
     previous_thread = getattr(unreal, "_uem_auto_connector_thread", None)
     previous_handle = getattr(unreal, "_uem_auto_connector_tick_handle", None)
     if (previous_thread is not None and previous_thread.is_alive() and previous_handle is not None
-            and getattr(unreal, "_uem_auto_connector_runtime_version", None) == CONNECTOR_RUNTIME_VERSION):
+            and getattr(unreal, "_uem_auto_connector_runtime_version", None) == CONNECTOR_RUNTIME_VERSION
+            and getattr(unreal, "_uem_auto_connector_source", None) == source):
         unreal.log("[TransactionManager] Automatic standalone connector is already monitoring; retained the existing worker.")
         return True
     previous_stop = getattr(unreal, "_uem_auto_connector_stop_event", None)
@@ -154,6 +156,7 @@ def install():
     unreal._uem_auto_connector_tick_callback = tick
     unreal._uem_auto_connector_tick_handle = handle
     unreal._uem_auto_connector_runtime_version = CONNECTOR_RUNTIME_VERSION
+    unreal._uem_auto_connector_source = source
     unreal.log("[TransactionManager] Automatic standalone connector is monitoring for Transaction Manager sessions.")
     return True
 

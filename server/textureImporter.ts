@@ -1,3 +1,4 @@
+import { isAssetObjectPath } from '../shared/assetMount';
 import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
@@ -144,7 +145,7 @@ export async function queueTextureImport(assetFolderName: string, assetName: str
 
 export function queueTextureAdoption(assetFolderName: string, assetName: string, sourceAssetPath: string): TextureImportJobResponse {
   cleanupTextureImportJobs();
-  if (!/^\/[A-Za-z_][A-Za-z0-9_]*(?:\/[A-Za-z_][A-Za-z0-9_]*)*\.[A-Za-z_][A-Za-z0-9_]*$/.test(sourceAssetPath)) {
+  if (!isAssetObjectPath(sourceAssetPath)) {
     throw new Error('The existing Texture2D path must be a project asset object path such as /ProjectMount/OldShopIcons/Vip.Vip.');
   }
   const pending = [...jobs.values()].filter(job => job.status === 'queued' || job.status === 'processing').length;

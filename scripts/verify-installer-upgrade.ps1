@@ -2,11 +2,13 @@ param(
     [Parameter(Mandatory = $true)] [string]$BaselineInstaller,
     [Parameter(Mandatory = $true)] [string]$CandidateInstaller,
     [Parameter(Mandatory = $true)] [string]$IsolationRoot,
+    [string]$BaselineVersion = '4.6.0',
     [switch]$NaturalPath,
     [switch]$KeepTestFiles
 )
 
 $ErrorActionPreference = 'Stop'
+$CandidateVersion = (Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\version.json') -Raw | ConvertFrom-Json).version
 
 function Resolve-File([string]$path, [string]$label) {
     $resolved = Resolve-Path -LiteralPath $path -ErrorAction Stop
@@ -93,6 +95,7 @@ $installRoot = if ($NaturalPath) { $null } else { Join-Path $root 'install' }
 $marker = Join-Path $env:APPDATA 'UEFN Transaction Manager\installer-upgrade-gate-marker.txt'
 $shortcutPath = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\UEFN Transaction Manager.lnk'
 
+if ((Test-Path -LiteralPath $root) -or (Test-Path -LiteralPath $marker)) { throw 'Use a new isolation directory and ensure no earlier marker exists.' }
 if ($root -eq [IO.Path]::GetPathRoot($root)) { throw 'IsolationRoot must be a disposable child directory, not a drive root.' }
 if ((Get-UtmUninstallEntries).Count -gt 0 -or (Get-UtmShortcut)) {
     throw 'Refusing to run the installer upgrade gate while a UTM installation or shortcut already exists. Remove it through its supported uninstaller or use an isolated Windows profile.'
@@ -112,12 +115,12 @@ try {
     Start-Installer $baseline $installRoot -useNaturalPath:$NaturalPath
     $baselineEntry = @(Get-UtmUninstallEntries)
     $baselineShortcut = Get-UtmShortcut
-    if (-not $baselineShortcut) { throw 'The 4.2.0 installer did not create the expected Start Menu shortcut.' }
+    if (-not $baselineShortcut) { throw 'The baseline installer did not create the expected Start Menu shortcut.' }
     $baselineExe = if ($NaturalPath) { $baselineShortcut.Target } else { Join-Path $installRoot 'UEFN Transaction Manager.exe' }
-    if (-not (Test-Path -LiteralPath $baselineExe -PathType Leaf)) { throw 'The 4.2.0 installer did not create the expected application executable.' }
+    if (-not (Test-Path -LiteralPath $baselineExe -PathType Leaf)) { throw 'The baseline installer did not create the expected application executable.' }
     if ($NaturalPath) { $installRoot = Split-Path -Parent $baselineExe }
-    if ($baselineEntry.Count -ne 1 -or -not $baselineShortcut -or $baselineShortcut.Target -ine $baselineExe) { throw 'The 4.2.0 install did not create exactly one matching Start Menu/uninstall identity.' }
-    if ((Get-ProductVersion $baselineExe) -notmatch '^4\.2\.0') { throw "The baseline executable reports $(Get-ProductVersion $baselineExe), not 4.2.0." }
+    if ($baselineEntry.Count -ne 1 -or -not $baselineShortcut -or $baselineShortcut.Target -ine $baselineExe) { throw 'The baseline install did not create exactly one matching Start Menu/uninstall identity.' }
+    if ((Get-ProductVersion $baselineExe) -ne $BaselineVersion) { throw "The baseline executable reports $(Get-ProductVersion $baselineExe), expected $BaselineVersion." }
     New-Item -ItemType Directory -Path (Split-Path -Parent $marker) -Force | Out-Null
     Set-Content -LiteralPath $marker -Value 'installer-upgrade-gate-state' -Encoding UTF8
     Stop-UtmProcess $baselineExe
@@ -126,19 +129,19 @@ try {
     Start-Installer $candidate $installRoot -useNaturalPath:$NaturalPath
     $candidateEntry = @(Get-UtmUninstallEntries)
     $candidateShortcut = Get-UtmShortcut
-    if (-not $candidateShortcut) { throw 'The 4.3.0 installer did not preserve the Start Menu shortcut.' }
+    if (-not $candidateShortcut) { throw 'The candidate installer did not preserve the Start Menu shortcut.' }
     $candidateExe = if ($NaturalPath) { $candidateShortcut.Target } else { Join-Path $installRoot 'UEFN Transaction Manager.exe' }
     $versionFile = Join-Path $installRoot 'resources\app\version.json'
     $mainBundle = Join-Path $installRoot 'resources\app\dist-electron\main.cjs'
     $serverBundle = Join-Path $installRoot 'resources\app\dist\server.cjs'
     $rendererBundle = @(Get-ChildItem -LiteralPath (Join-Path $installRoot 'resources\app\dist\assets') -Filter 'index-*.js' -File -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)
     $pythonBundle = Join-Path $installRoot 'resources\app\entitlement_manager.py'
-    if (-not (Test-Path -LiteralPath $candidateExe -PathType Leaf) -or -not (Test-Path -LiteralPath $versionFile -PathType Leaf) -or -not (Test-Path -LiteralPath $mainBundle -PathType Leaf) -or -not (Test-Path -LiteralPath $serverBundle -PathType Leaf) -or $rendererBundle.Count -ne 1 -or -not (Test-Path -LiteralPath $pythonBundle -PathType Leaf)) { throw 'The 4.3.0 upgrade is missing required bundled files.' }
-    if ((Get-ProductVersion $candidateExe) -notmatch '^4\.3\.0') { throw "The upgraded executable reports $(Get-ProductVersion $candidateExe), not 4.3.0." }
+    if (-not (Test-Path -LiteralPath $candidateExe -PathType Leaf) -or -not (Test-Path -LiteralPath $versionFile -PathType Leaf) -or -not (Test-Path -LiteralPath $mainBundle -PathType Leaf) -or -not (Test-Path -LiteralPath $serverBundle -PathType Leaf) -or $rendererBundle.Count -ne 1 -or -not (Test-Path -LiteralPath $pythonBundle -PathType Leaf)) { throw 'The candidate upgrade is missing required bundled files.' }
+    if ((Get-ProductVersion $candidateExe) -ne $CandidateVersion) { throw "The upgraded executable reports $(Get-ProductVersion $candidateExe), expected $CandidateVersion." }
     $version = Get-Content -LiteralPath $versionFile -Raw | ConvertFrom-Json
-    if ($version.version -ne '4.3.0') { throw "The upgraded bundled version is $($version.version), not 4.3.0." }
+    if ($version.version -ne $CandidateVersion) { throw "The upgraded bundled version is $($version.version), expected $CandidateVersion." }
     if ($candidateEntry.Count -ne 1 -or $candidateShortcut.Target -ine $candidateExe) { throw 'The upgrade did not leave exactly one matching Start Menu/uninstall identity.' }
-    if ($NaturalPath -and ($candidateShortcut.Target -ine $baselineShortcut.Target -or $candidateEntry[0].Key -ine $baselineEntry[0].Key)) { throw 'The natural-path upgrade created a different installation identity.' }
+    if (($candidateShortcut.Target -ine $baselineShortcut.Target -or $candidateEntry[0].Key -ine $baselineEntry[0].Key)) { throw 'The upgrade created a different installation identity.' }
     $serverText = Get-Content -LiteralPath $serverBundle -Raw
     $rendererText = Get-Content -LiteralPath $rendererBundle[0] -Raw
     $pythonText = Get-Content -LiteralPath $pythonBundle -Raw
@@ -148,7 +151,7 @@ try {
     if ($pythonText -notmatch 'TextureExporterPNG') { throw 'The upgraded Python bridge is missing the expected texture import marker.' }
     Start-FromShortcut $candidateExe | Out-Null
     $evidence.steps.upgrade = [ordered]@{ version = Get-ProductVersion $candidateExe; installRoot = $installRoot; shortcutTarget = $candidateShortcut.Target; sameLogicalInstall = $candidateShortcut.Target -ieq $baselineShortcut.Target -and $candidateEntry[0].Key -ieq $baselineEntry[0].Key; uninstallDisplayVersion = $candidateEntry[0].DisplayVersion; userStateMarkerSurvives = Test-Path -LiteralPath $marker; mainBundleSha256 = (Get-FileHash -LiteralPath $mainBundle -Algorithm SHA256).Hash.ToLowerInvariant(); serverBundleSha256 = (Get-FileHash -LiteralPath $serverBundle -Algorithm SHA256).Hash.ToLowerInvariant(); rendererBundle = Split-Path -Leaf $rendererBundle[0] }
-    if (-not (Test-Path -LiteralPath $marker)) { throw 'The 4.3.0 upgrade did not preserve the user-state marker.' }
+    if (-not (Test-Path -LiteralPath $marker)) { throw 'The candidate upgrade did not preserve the user-state marker.' }
 
     Invoke-Uninstall $candidateEntry[0]
     Start-Sleep -Milliseconds 500

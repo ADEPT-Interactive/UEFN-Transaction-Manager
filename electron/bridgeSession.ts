@@ -9,7 +9,7 @@ import type { ProjectCandidate } from './contracts.js';
 import { projectIsOpen, projectIsOpenAsync } from './projectDiscovery.js';
 import { sendUefnConnectorCommand } from './nativeWindows.js';
 import { connectorBootstrapCommand } from './connectorBootstrap.js';
-import { tryDuckyBootstrap, type DuckyBootstrapSource } from './duckyBootstrap.js';
+import { tryEpicBootstrap, type EpicBootstrapSource } from './epicBootstrap.js';
 import { BootstrapPolicy } from './bootstrapPolicy.js';
 
 export type DiagnosticWriter = (message: string) => void;
@@ -254,7 +254,7 @@ export class BridgeSession {
     return { success: true };
   }
 
-  private watchForEditorBootstrap(projectFile: string, bootstrapCommand: string, bootstrapSource: DuckyBootstrapSource, initialWindowTitle?: string): void {
+  private watchForEditorBootstrap(projectFile: string, bootstrapCommand: string, bootstrapSource: EpicBootstrapSource, initialWindowTitle?: string): void {
     const check = async () => {
       const generation = this.lifecycleGeneration;
       if (!this.isCurrent(generation) || this.editorBootstrapCheckInFlight || this.editorBootstrapAttemptInFlight) return;
@@ -339,8 +339,8 @@ export class BridgeSession {
     void check();
   }
 
-  private async bootstrapOpenEditor(windowTitle: string | undefined, intendedProject: string, uefnProcessId: number, attemptNumber: number, generation: number, command: string, bootstrapSource: DuckyBootstrapSource, allowForegroundInput = true) {
-    let method = 'ducky-listener';
+  private async bootstrapOpenEditor(windowTitle: string | undefined, intendedProject: string, uefnProcessId: number, attemptNumber: number, generation: number, command: string, bootstrapSource: EpicBootstrapSource, allowForegroundInput = true) {
+    let method = 'epic-mcp';
     try {
       for (let attempt = 0; attempt < 8; attempt += 1) {
         throwIfStopped(() => !this.isCurrent(generation));
@@ -352,7 +352,7 @@ export class BridgeSession {
       throwIfStopped(() => !this.isCurrent(generation));
       await request(this.port, '/api/editor/bootstrap-status', this.sessionToken, 'POST', JSON.stringify({ state: 'attempting', message: `Attaching the application connector to UEFN pid=${uefnProcessId}.`, attemptNumber, intendedProject, uefnProcessId, method }), this.requestController.signal);
       throwIfStopped(() => !this.isCurrent(generation));
-      let sent = await tryDuckyBootstrap(bootstrapSource, uefnProcessId, this.requestController.signal);
+      let sent = await tryEpicBootstrap(bootstrapSource, uefnProcessId, this.requestController.signal);
       throwIfStopped(() => !this.isCurrent(generation));
       if (!sent && !allowForegroundInput) {
         // Recovery cycles after the first budget stay focus-free: never

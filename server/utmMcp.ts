@@ -1,3 +1,4 @@
+import { isAssetObjectPath } from '../shared/assetMount';
 import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import crypto from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -600,7 +601,7 @@ function registerTools(server: McpServer, options: UTMHostOptions, connectionId:
       const context = { preflightToken: args.preflightToken, activityId: args.activityId };
       assertMutationContext('icon', context);
       assertProjectReady();
-      if (!/^\/[A-Za-z_][A-Za-z0-9_]*(?:\/[A-Za-z_][A-Za-z0-9_]*)*\.[A-Za-z_][A-Za-z0-9_]*$/.test(args.sourceAssetPath)) throw new CatalogDomainError('ASSET_ADOPTION_FAILED', 'sourceAssetPath must be a real project Texture2D object path returned by Epic MCP.', {}, 400);
+      if (!isAssetObjectPath(args.sourceAssetPath)) throw new CatalogDomainError('ASSET_ADOPTION_FAILED', 'sourceAssetPath must be a real project Texture2D object path returned by Epic MCP.', {}, 400);
       const kind = targetKind(args.target.kind);
       const snapshot = catalog.snapshot();
       if (snapshot.revision !== args.expectedRevision) throw new CatalogDomainError('CATALOG_REVISION_CONFLICT', 'The catalog changed before icon adoption started. Reload the snapshot before retrying.', { expectedRevision: args.expectedRevision, currentRevision: snapshot.revision, guidance: 'Call get_catalog_snapshot, then retry adopt_icon with the returned revision.' }, 409);

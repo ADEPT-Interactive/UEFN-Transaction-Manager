@@ -1,3 +1,4 @@
+import { isAssetMount } from '../shared/assetMount';
 import express from 'express';
 import multer from 'multer';
 import fs from 'fs';
@@ -19,7 +20,8 @@ import { UTMcpHost, type SaveCatalogResult, type UTMProjectContext } from './utm
 import { installAgentSkill, inspectAllAgentSkills, type AgentSkillInstallationStatus, type SupportedAgentId } from './agentSetup';
 import { assetPackagePathFromObjectPath, collectManagedAssetReferences, missingManagedAssetReferences } from './managedAssets';
 import { createProjectBackup, listProjectBackups, resolveProjectBackup } from '../shared/projectBackups';
-import { PROCESS_PROBE_CACHE_MS, isConnectorHeartbeatFresh, parseUefnProjectLifecycleLog, retainKnownRunningProcess, type UefnProjectLifecycle } from '../shared/editorLifecycle';
+import { readEditorLog } from '../shared/editorLog';
+import { PROCESS_PROBE_CACHE_MS, isConnectorHeartbeatFresh, retainKnownRunningProcess, type UefnProjectLifecycle } from '../shared/editorLifecycle';
 import { deriveEditorConnectionState, type EditorConnectionState } from '../shared/editorState';
 import { AgentActivityManager } from './agentActivity';
 import { projectIdentityFromContext } from './agentPreflight';
@@ -47,7 +49,7 @@ if (!editorSessionToken || editorSessionToken.length < 32) throw new Error('UEM_
 if (!configuredRoot || !fs.existsSync(configuredRoot) || !fs.statSync(configuredRoot).isDirectory()) {
   throw new Error('UEM_CONTENT_ROOT must identify an existing UEFN Content directory.');
 }
-if (!configuredAssetMount || !/^\/[A-Za-z_][A-Za-z0-9_]*$/.test(configuredAssetMount)) throw new Error('UEM_ASSET_MOUNT must identify the active UEFN project mount.');
+if (!configuredAssetMount || !isAssetMount(configuredAssetMount)) throw new Error('UEM_ASSET_MOUNT must identify the active UEFN project mount.');
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('PORT must be an unprivileged TCP port.');
 
 const contentRoot = fs.realpathSync(configuredRoot);
@@ -219,28 +221,11 @@ function emptyUefnProjectLifecycle(): UefnProjectLifecycle {
   return { openedPosition: -1, openingPosition: -1, closedPosition: -1, latestSelectionPosition: -1, projectOpening: false };
 }
 
-// Status endpoints run several times per second. Re-read and re-parse the log
-// tail only when the file itself changed.
-let lifecycleCache: { key: string; value: UefnProjectLifecycle } | undefined;
-
 function latestUefnProjectLifecycle(): UefnProjectLifecycle {
   if (process.platform !== 'win32' || !process.env.LOCALAPPDATA) return emptyUefnProjectLifecycle();
   const logPath = path.join(process.env.LOCALAPPDATA, 'UnrealEditorFortnite', 'Saved', 'Logs', 'UnrealEditorFortnite.log');
   try {
-    if (!fs.existsSync(logPath)) return emptyUefnProjectLifecycle();
-    const stats = fs.statSync(logPath);
-    const key = `${stats.size}:${stats.mtimeMs}:${stats.ino}`;
-    if (lifecycleCache?.key === key) return lifecycleCache.value;
-    const bytesToRead = Math.min(stats.size, 4 * 1024 * 1024);
-    const buffer = Buffer.alloc(bytesToRead);
-    const descriptor = fs.openSync(logPath, 'r');
-    try { fs.readSync(descriptor, buffer, 0, bytesToRead, stats.size - bytesToRead); }
-    finally { fs.closeSync(descriptor); }
-    // parseUefnProjectLifecycleLog applies the latestStartup boundary before
-    // project readiness is derived from the current UEFN lifecycle.
-    const value = parseUefnProjectLifecycleLog(buffer.toString('utf8'));
-    lifecycleCache = { key, value };
-    return value;
+    return readEditorLog(logPath);
   } catch {
     return emptyUefnProjectLifecycle();
   }

@@ -508,6 +508,11 @@ class EntitlementManagerPathTests(unittest.TestCase):
             self.assertEqual(unreal._uem_auto_connector_runtime_version, uefn_auto_connector.CONNECTOR_RUNTIME_VERSION)
             self.assertEqual(len(callbacks), 1)
             self.assertTrue(any("already monitoring" in message for message in logs))
+            old_stop = unreal._uem_auto_connector_stop_event
+            unreal._uem_auto_connector_source = "different portable copy"
+            self.assertTrue(uefn_auto_connector.install())
+            self.assertTrue(old_stop.is_set())
+            self.assertEqual(len(callbacks), 2)
             unreal._uem_auto_connector_stop_event.set()
         finally:
             uefn_auto_connector.unreal = previous_unreal
