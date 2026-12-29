@@ -43,7 +43,9 @@ function Get-UtmShortcut {
 }
 
 function Get-ProductVersion([string]$path) {
-    return (Get-Item -LiteralPath $path).VersionInfo.ProductVersion
+    # Windows can append a zero revision to the three-part product version.
+    $version = (Get-Item -LiteralPath $path).VersionInfo.ProductVersion
+    return ($version -replace '^(\d+\.\d+\.\d+)\.0$', '$1')
 }
 
 function Start-Installer([string]$path, [string]$installRoot, [switch]$useNaturalPath) {

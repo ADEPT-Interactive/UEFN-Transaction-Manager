@@ -198,10 +198,12 @@ export class BridgeSession {
     let statePath = '';
     try {
       let healthy = false;
-      for (let attempt = 0; attempt < 40; attempt += 1) {
-        if (child.exitCode !== null) break;
+      // Cold Electron launches can take more than ten seconds while UEFN
+      // is loading. Bound the whole handshake, including pending requests.
+      const startup = AbortSignal.timeout(30_000);
+      while (!startup.aborted && child.exitCode === null && child.signalCode === null) {
         try {
-          const response = await request(port, '/api/health');
+          const response = await request(port, '/api/health', undefined, 'GET', undefined, startup);
           if (response.status === 200 && response.text.includes('UEFN Entitlement Manager Bridge')) {
             healthy = true;
             break;
@@ -213,7 +215,8 @@ export class BridgeSession {
       }
       if (!healthy) {
         const output = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8').slice(-6000) : 'Bridge log unavailable.';
-        throw new Error(`The secure project bridge did not start.\n\n${output}`);
+        const reason = startup.aborted ? 'No verified response within 30 seconds.' : `Process exited (${child.signalCode ?? child.exitCode}).`;
+        throw new Error(`The secure project bridge did not start. ${reason}\n\n${output}`);
       }
       const fragment = new URLSearchParams({
         token: sessionToken,
