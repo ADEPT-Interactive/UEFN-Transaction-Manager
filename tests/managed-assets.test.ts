@@ -49,3 +49,12 @@ test('managed asset path conversion rejects a different project mount', () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('GUIDs are valid project mounts without relaxing Verse or folder identifiers', () => {
+  const mount = '/01234567-abcd-1234-abcd-0123456789ab';
+  const object = assetObjectPathFromVerseExpression('Icons.Vip', mount);
+  assert.equal(object, mount + '/Icons/Vip.Vip');
+  assert.equal(assetPackagePathFromObjectPath(os.tmpdir(), object!, mount), path.join(os.tmpdir(), 'Icons', 'Vip.uasset'));
+  assert.equal(assetObjectPathFromVerseExpression('Icons.bad-key', mount), null);
+  assert.equal(assetPackagePathFromObjectPath(os.tmpdir(), mount + '/../Vip.Vip', mount), null);
+});

@@ -42,7 +42,7 @@ function render() {
       const setup = document.createElement('div');
       setup.className = 'project-meta setup-note';
       setup.textContent = project.firstRunBlocker === 'python'
-        ? 'First setup: enable Python Editor Scripting'
+        ? (project.pythonState === 'local-disabled' ? 'First setup: Tools → Enable Python on this PC' : 'First setup: enable Python Editor Scripting')
         : project.firstRunBlocker === 'open-in-uefn'
           ? 'First setup: open this project in UEFN'
           : 'First setup ready';
@@ -64,7 +64,9 @@ function render() {
   byId('browse').disabled = state.busy;
   byId('selected-name').textContent = selected ? (selected.isActive ? `${selected.name} — active in UEFN` : selected.name) : 'Select a project to continue';
   byId('selected-path').textContent = selected ? (state.showcaseMode ? 'Example UEFN project' : selected.projectFile) : 'Choose an active, recent, discovered, or browsed UEFN project.';
-  byId('python').textContent = selected
+  byId('python').textContent = selected?.pythonState === 'local-disabled'
+    ? 'Python is enabled for this project. In UEFN, select Tools → Enable Python on this PC. UTM will retry automatically in the dashboard.'
+    : selected
     ? selected.firstRunBlocker === 'python'
       ? 'First setup is blocked: enable Python Editor Scripting in this project before creating a managed catalog.'
       : selected.firstRunBlocker === 'open-in-uefn'

@@ -43,8 +43,8 @@ test('canonical release metadata preserves the ADEPT distribution contract and r
   assert.match(upgradeGate, /CandidateInstaller/);
   assert.match(upgradeGate, /NaturalPath/);
   assert.match(upgradeGate, /Refusing to run the installer upgrade gate while a UTM installation/);
-  assert.match(upgradeGate, /4\\\.2\\\.0/);
-  assert.match(upgradeGate, /4\\\.3\\\.0/);
+  assert.match(upgradeGate, /Get-ProductVersion \$baselineExe\) -ne \$BaselineVersion/);
+  assert.match(upgradeGate, /Get-ProductVersion \$candidateExe\) -ne \$CandidateVersion/);
   assert.match(upgradeGate, /Start-FromShortcut/);
   assert.match(upgradeGate, /Invoke-Uninstall/);
   assert.match(upgradeGate, /PendingConsumeIntents/);

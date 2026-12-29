@@ -20,6 +20,10 @@ test('UEFN discovery accepts normal post-open project-browser selection but stay
     process.env.LOCALAPPDATA = localAppData;
     fs.writeFileSync(logPath, `Successfully opened project '${projectFile}'\nLogValkyrieProjectBrowser: Selected Project (Direct): {}`);
     assert.equal(readActiveProjectFromCurrentLog(), projectFile);
+    fs.appendFileSync(logPath, '\n' + 'x'.repeat(10 * 1024 * 1024));
+    assert.equal(readActiveProjectFromCurrentLog(), projectFile);
+    fs.appendFileSync(logPath, '\nCurrent project was closed');
+    assert.equal(readActiveProjectFromCurrentLog(), null);
     fs.writeFileSync(logPath, 'LogValkyrieProjectBrowser: Selected Project (Direct): {}');
     assert.equal(readActiveProjectFromCurrentLog(), null);
   } finally {
@@ -154,7 +158,7 @@ test('standalone startup paints before discovery and automatically installs its 
   assert.doesNotMatch(launcherMarkup, /Region = new Region/);
   assert.doesNotMatch(discoverySource, /recursive:\s*true/);
   assert.match(discoverySource, /IGNORED_DIRECTORIES/);
-  assert.match(discoverySource, /Successfully opened project/);
+  assert.match(read('shared/editorLifecycle.ts'), /Successfully opened project/);
   assert.match(discoverySource, /EditorPerProjectUserSettings\.ini/);
   assert.match(discoverySource, /bEnablePythonForProject/);
   assert.match(bridgeSource, /UEM_PROJECT_FILE/);
@@ -172,12 +176,13 @@ test('standalone startup paints before discovery and automatically installs its 
   assert.match(bridgeSource, /editorBootstrapWatcher = setInterval/);
   assert.match(read(path.join('electron', 'bootstrapPolicy.ts')), /maxAttempts = 3/);
   assert.match(read(path.join('electron', 'bootstrapPolicy.ts')), /bounded-bootstrap-attempts-exhausted/);
-  assert.match(discoverySource, /latestStartup/);
-  assert.match(serverSource, /latestStartup/);
+  assert.match(discoverySource, /readEditorLog/);
+  assert.match(serverSource, /readEditorLog/);
   assert.match(bridgeSource, /bootstrapOpenEditor/);
   assert.doesNotMatch(bridgeSource, /py import uefn_auto_connector/);
   assert.match(bridgeSource, /connectorAlive/);
-  assert.match(bridgeSource, /method=uefn-python-console/);
+  assert.match(bridgeSource, /tryEpicBootstrap/);
+  assert.match(bridgeSource, /sendUefnConnectorCommand/);
   assert.match(nativeSource, /FindWindowW/);
   assert.match(nativeSource, /SendInput/);
   assert.match(nativeSource, /GetForegroundWindow/);

@@ -8,6 +8,7 @@ import {
   fixedLocalDrives,
   ProjectDiscovery,
   readDiscoveryCache,
+  readProject,
   writeDiscoveryCache,
 } from '../electron/projectDiscovery.js';
 
@@ -182,3 +183,16 @@ test('excluded trees do not yield projects and cancellation is reported without 
     fs.rmSync(localAppData, { recursive: true, force: true });
   }
 }));
+
+test('GUID root plugins take precedence over the descriptor filename and reject unsafe names', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'utm-mount-'));
+  try {
+    const file = makeProject(root, 'FriendlyName');
+    fs.mkdirSync(path.join(path.dirname(file), 'Content'));
+    const mount = '01234567-abcd-1234-abcd-0123456789ab';
+    for (const name of [mount, '../Escape', 'bad-name', '']) {
+      fs.writeFileSync(file, JSON.stringify({ plugins: [{ bIsRoot: true, name }] }));
+      assert.equal(readProject(file, 'browse', false, undefined)?.assetMount, name === mount ? mount : undefined);
+    }
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});

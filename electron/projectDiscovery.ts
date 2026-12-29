@@ -4,15 +4,14 @@ import fs from 'node:fs';
 import { promises as fsPromises } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { isProjectMount } from '../shared/assetMount.js';
 import koffi from 'koffi';
 import type { ProjectCandidate, ProjectSource } from './contracts.js';
-import { parseUefnProjectLifecycleLog } from '../shared/editorLifecycle.js';
-import { projectPythonIsEnabled } from '../shared/pythonEnablement.js';
+import { readEditorLog } from '../shared/editorLog.js';
+import { projectPythonEnablementState } from '../shared/pythonEnablement.js';
 
 const TITLE_PATTERN = /"title"\s*:\s*"([^"]+)"/i;
-const ROOT_PLUGIN_PATTERN = /\{[^{}]*"name"\s*:\s*"([A-Za-z_][A-Za-z0-9_]*)"[^{}]*"bIsRoot"\s*:\s*true[^{}]*\}/is;
 const PYTHON_ENABLED_PATTERN = /"bEnablePythonForProject"\s*:\s*true/i;
-const VALID_MOUNT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const CACHE_VERSION = 1;
 const MAX_CACHE_PROJECTS = 500;
 const MAX_CACHE_ROOTS = 100;
@@ -226,29 +225,11 @@ export function listUefnProcessesAsync(writeDiagnostic: DiagnosticWriter = () =>
   });
 }
 
-const LOG_TAIL_BYTES = 4 * 1024 * 1024;
-let activeProjectLogCache: { key: string; activePath: string | null } | undefined;
-
 export function readActiveProjectFromCurrentLog(writeDiagnostic: DiagnosticWriter = () => undefined): string | null {
   const logPath = path.join(process.env.LOCALAPPDATA ?? os.tmpdir(), 'UnrealEditorFortnite', 'Saved', 'Logs', 'UnrealEditorFortnite.log');
   if (!fs.existsSync(logPath)) return null;
   try {
-    // Read only the tail (matching the bridge) and only when the file changed.
-    // UEFN logs grow to tens of MB and this runs on the Electron main process.
-    const stats = fs.statSync(logPath);
-    const key = `${logPath}:${stats.size}:${stats.mtimeMs}:${stats.ino}`;
-    if (activeProjectLogCache?.key === key) return activeProjectLogCache.activePath;
-    const bytesToRead = Math.min(stats.size, LOG_TAIL_BYTES);
-    const buffer = Buffer.alloc(bytesToRead);
-    const descriptor = fs.openSync(logPath, 'r');
-    try { fs.readSync(descriptor, buffer, 0, bytesToRead, stats.size - bytesToRead); }
-    finally { fs.closeSync(descriptor); }
-    // The shared parser still applies the latestStartup boundary before it
-    // treats a later "Successfully opened project" record as current, and a
-    // close marker can revoke that record.
-    const activePath = parseUefnProjectLifecycleLog(buffer.toString('utf8')).openedProject ?? null;
-    activeProjectLogCache = { key, activePath };
-    return activePath;
+    return readEditorLog(logPath).openedProject ?? null;
   } catch (error) {
     writeDiagnostic(`The current UEFN log could not be inspected: ${error instanceof Error ? error.message : String(error)}`);
     return null;
@@ -305,8 +286,11 @@ export function readProject(
     const descriptor = fs.readFileSync(projectFile, 'utf8');
     const fallbackName = path.basename(projectFile, path.extname(projectFile));
     const title = TITLE_PATTERN.exec(descriptor)?.[1]?.trim() || fallbackName;
-    const rootPlugin = ROOT_PLUGIN_PATTERN.exec(descriptor)?.[1] || fallbackName;
-    if (!VALID_MOUNT.test(rootPlugin)) return null;
+    const { plugins } = JSON.parse(descriptor.replace(/^\uFEFF/, ''));
+    const roots = plugins?.filter((plugin: { bIsRoot?: boolean }) => plugin.bIsRoot === true) ?? [];
+    if (roots.length > 1) return null;
+    const rootPlugin = roots.length ? roots[0].name : fallbackName;
+    if (typeof rootPlugin !== 'string' || !isProjectMount(rootPlugin)) return null;
     const contentDirectory = [
       path.join(projectDirectory, 'Content'),
       path.join(projectDirectory, 'Plugins', rootPlugin, 'Content'),
@@ -315,7 +299,8 @@ export function readProject(
     const canonicalContent = fs.realpathSync.native(contentDirectory);
     const active = Boolean(isActive && uefnProcess);
     const utmInitialized = fs.existsSync(path.join(canonicalContent, 'managed_transactions.verse'));
-    const pythonEnabled = projectPythonIsEnabled(projectFile, PYTHON_ENABLED_PATTERN.test(descriptor));
+    const pythonState = projectPythonEnablementState(projectFile, PYTHON_ENABLED_PATTERN.test(descriptor));
+    const pythonEnabled = pythonState === 'enabled';
     const firstRunBlocker = !utmInitialized ? active ? (!pythonEnabled ? 'python' : undefined) : 'open-in-uefn' : undefined;
     return {
       id: crypto.createHash('sha256').update(projectFile.toLowerCase()).digest('hex'),
@@ -327,6 +312,7 @@ export function readProject(
       sourceLabel: sourceLabel(source, active),
       isActive: active,
       pythonEnabled,
+      pythonState,
       utmInitialized,
       firstRunBlocker,
       lastModifiedUtc: fs.statSync(projectFile).mtime.toISOString(),
@@ -749,9 +735,9 @@ export class ProjectDiscovery {
       return stats;
     }
     const uefnProcesses = listUefnProcesses(this.writeDiagnostic);
-    const activePath = uefnProcesses.length > 0 ? readActiveProjectFromCurrentLog(this.writeDiagnostic) : null;
+    const activePath = uefnProcesses.length === 1 ? readActiveProjectFromCurrentLog(this.writeDiagnostic) : null;
     if (activePath && !this.cancelled) {
-      const activeProject = readProject(activePath, 'active', true, uefnProcesses.sort((left, right) => right.processId - left.processId)[0], this.writeDiagnostic);
+      const activeProject = readProject(activePath, 'active', true, uefnProcesses[0], this.writeDiagnostic);
       if (activeProject) {
         this.emittedProjectIds.add(activeProject.id);
         this.rememberProject(activeProject.projectFile, false);
@@ -820,7 +806,8 @@ export function projectIsOpen(projectFile: string, writeDiagnostic: DiagnosticWr
   if (!activePath) return undefined;
   try {
     if (canonicalProjectPath(activePath).toLowerCase() !== canonicalProjectPath(projectFile).toLowerCase()) return undefined;
-    return listUefnProcesses(writeDiagnostic).sort((left, right) => right.processId - left.processId)[0];
+    const editors = listUefnProcesses(writeDiagnostic);
+    return editors.length === 1 ? editors[0] : undefined;
   } catch {
     return undefined;
   }
@@ -831,7 +818,8 @@ export async function projectIsOpenAsync(projectFile: string, writeDiagnostic: D
   if (!activePath) return undefined;
   try {
     if (canonicalProjectPath(activePath).toLowerCase() !== canonicalProjectPath(projectFile).toLowerCase()) return undefined;
-    return (await listUefnProcessesAsync(writeDiagnostic)).sort((left, right) => right.processId - left.processId)[0];
+    const editors = (await listUefnProcessesAsync(writeDiagnostic));
+    return editors.length === 1 ? editors[0] : undefined;
   } catch {
     return undefined;
   }

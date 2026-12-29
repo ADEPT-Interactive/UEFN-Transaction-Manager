@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import net from 'node:net';
+import { readEditorLog } from '../shared/editorLog';
 
 const execFileAsync = promisify(execFile);
 
@@ -198,12 +199,7 @@ async function readActiveProjectFile(): Promise<string | undefined> {
   if (!localAppData) return undefined;
   const logPath = `${localAppData}\\UnrealEditorFortnite\\Saved\\Logs\\UnrealEditorFortnite.log`;
   try {
-    const { stdout } = await execFileAsync('powershell.exe', [
-      '-NoProfile', '-NonInteractive', '-Command',
-      `$p = '${logPath.replace(/'/g, "''")}'; if (Test-Path -LiteralPath $p) { Get-Content -LiteralPath $p -Raw }`,
-    ], { windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
-    const matches = [...stdout.matchAll(/Successfully opened project ['"]([^'"\r\n]+\.uefnproject)['"]/gi)];
-    return matches.at(-1)?.[1];
+    return readEditorLog(logPath).openedProject;
   } catch {
     return undefined;
   }

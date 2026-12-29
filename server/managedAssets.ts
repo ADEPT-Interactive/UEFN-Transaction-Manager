@@ -1,3 +1,4 @@
+import { isAssetMount, isAssetObjectPath } from '../shared/assetMount';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { BundleOffer, EntitlementItem, ProjectConfig } from '../src/types/entitlement';
@@ -10,7 +11,6 @@ export interface ManagedAssetReference {
 }
 
 const VERSE_ASSET_EXPRESSION = /^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+$/;
-const OBJECT_PATH = /^\/([A-Za-z_][A-Za-z0-9_]*)(?:\/([A-Za-z_][A-Za-z0-9_]*))*\.([A-Za-z_][A-Za-z0-9_]*)$/;
 
 function iconExpressions(document: CatalogDocument): string[] {
   const expressions: string[] = [];
@@ -24,15 +24,14 @@ function iconExpressions(document: CatalogDocument): string[] {
 }
 
 export function assetObjectPathFromVerseExpression(expression: string, assetMount: string): string | null {
-  if (!VERSE_ASSET_EXPRESSION.test(expression) || !/^\/[A-Za-z_][A-Za-z0-9_]*$/.test(assetMount)) return null;
+  if (!VERSE_ASSET_EXPRESSION.test(expression) || !isAssetMount(assetMount)) return null;
   const segments = expression.split('.');
   const assetName = segments.at(-1)!;
   return `/${assetMount.slice(1)}/${segments.join('/')}.${assetName}`;
 }
 
 export function assetPackagePathFromObjectPath(contentRoot: string, objectPath: string, assetMount: string): string | null {
-  const match = OBJECT_PATH.exec(objectPath);
-  if (!match || match[1] !== assetMount.slice(1)) return null;
+  if (!isAssetObjectPath(objectPath) || !isAssetMount(assetMount) || !objectPath.startsWith(assetMount + '/')) return null;
   const segments = objectPath.slice(1, objectPath.lastIndexOf('.')).split('/');
   const assetName = segments.at(-1);
   if (!assetName) return null;

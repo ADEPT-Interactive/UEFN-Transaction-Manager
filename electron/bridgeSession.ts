@@ -9,7 +9,7 @@ import type { ProjectCandidate } from './contracts.js';
 import { projectIsOpen, projectIsOpenAsync } from './projectDiscovery.js';
 import { sendUefnConnectorCommand } from './nativeWindows.js';
 import { connectorBootstrapCommand } from './connectorBootstrap.js';
-import { tryDuckyBootstrap, type DuckyBootstrapSource } from './duckyBootstrap.js';
+import { tryEpicBootstrap, type EpicBootstrapSource } from './epicBootstrap.js';
 import { BootstrapPolicy } from './bootstrapPolicy.js';
 
 export type DiagnosticWriter = (message: string) => void;
@@ -198,10 +198,12 @@ export class BridgeSession {
     let statePath = '';
     try {
       let healthy = false;
-      for (let attempt = 0; attempt < 40; attempt += 1) {
-        if (child.exitCode !== null) break;
+      // Cold Electron launches can take more than ten seconds while UEFN
+      // is loading. Bound the whole handshake, including pending requests.
+      const startup = AbortSignal.timeout(30_000);
+      while (!startup.aborted && child.exitCode === null && child.signalCode === null) {
         try {
-          const response = await request(port, '/api/health');
+          const response = await request(port, '/api/health', undefined, 'GET', undefined, startup);
           if (response.status === 200 && response.text.includes('UEFN Entitlement Manager Bridge')) {
             healthy = true;
             break;
@@ -213,7 +215,8 @@ export class BridgeSession {
       }
       if (!healthy) {
         const output = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8').slice(-6000) : 'Bridge log unavailable.';
-        throw new Error(`The secure project bridge did not start.\n\n${output}`);
+        const reason = startup.aborted ? 'No verified response within 30 seconds.' : `Process exited (${child.signalCode ?? child.exitCode}).`;
+        throw new Error(`The secure project bridge did not start. ${reason}\n\n${output}`);
       }
       const fragment = new URLSearchParams({
         token: sessionToken,
@@ -254,7 +257,7 @@ export class BridgeSession {
     return { success: true };
   }
 
-  private watchForEditorBootstrap(projectFile: string, bootstrapCommand: string, bootstrapSource: DuckyBootstrapSource, initialWindowTitle?: string): void {
+  private watchForEditorBootstrap(projectFile: string, bootstrapCommand: string, bootstrapSource: EpicBootstrapSource, initialWindowTitle?: string): void {
     const check = async () => {
       const generation = this.lifecycleGeneration;
       if (!this.isCurrent(generation) || this.editorBootstrapCheckInFlight || this.editorBootstrapAttemptInFlight) return;
@@ -321,7 +324,7 @@ export class BridgeSession {
         }
         if (decision.kind !== 'attempt' || !this.isCurrent(generation)) return;
         this.bootstrapExhaustionReported = false;
-        this.writeDiagnostic(`Automatic UEFN connector found the linked project: project=${projectFile}, pid=${openProject.processId}; bootstrap attempt ${decision.attemptNumber}/${decision.maxAttempts}, reason=${decision.reason}, method=uefn-python-console, nextRetryAt=${new Date(decision.nextRetryAt).toISOString()}.`);
+        this.writeDiagnostic(`Automatic UEFN connector found the linked project: project=${projectFile}, pid=${openProject.processId}; bootstrap attempt ${decision.attemptNumber}/${decision.maxAttempts}, reason=${decision.reason}, nextRetryAt=${new Date(decision.nextRetryAt).toISOString()}.`);
         this.editorBootstrapAttemptInFlight = true;
         await this.bootstrapOpenEditor(openProject.windowTitle ?? initialWindowTitle, projectFile, openProject.processId, decision.attemptNumber, generation, bootstrapCommand, bootstrapSource, decision.allowForegroundInput);
       } catch (error) {
@@ -339,8 +342,8 @@ export class BridgeSession {
     void check();
   }
 
-  private async bootstrapOpenEditor(windowTitle: string | undefined, intendedProject: string, uefnProcessId: number, attemptNumber: number, generation: number, command: string, bootstrapSource: DuckyBootstrapSource, allowForegroundInput = true) {
-    let method = 'ducky-listener';
+  private async bootstrapOpenEditor(windowTitle: string | undefined, intendedProject: string, uefnProcessId: number, attemptNumber: number, generation: number, command: string, bootstrapSource: EpicBootstrapSource, allowForegroundInput = true) {
+    let method = 'epic-mcp';
     try {
       for (let attempt = 0; attempt < 8; attempt += 1) {
         throwIfStopped(() => !this.isCurrent(generation));
@@ -352,7 +355,9 @@ export class BridgeSession {
       throwIfStopped(() => !this.isCurrent(generation));
       await request(this.port, '/api/editor/bootstrap-status', this.sessionToken, 'POST', JSON.stringify({ state: 'attempting', message: `Attaching the application connector to UEFN pid=${uefnProcessId}.`, attemptNumber, intendedProject, uefnProcessId, method }), this.requestController.signal);
       throwIfStopped(() => !this.isCurrent(generation));
-      let sent = await tryDuckyBootstrap(bootstrapSource, uefnProcessId, this.requestController.signal);
+      const mcpPort = Number(process.env.UTM_EPIC_MCP_PORT ?? 8000);
+      let sent = Number.isInteger(mcpPort) && mcpPort > 0 && mcpPort <= 65535 &&
+        await tryEpicBootstrap(bootstrapSource, uefnProcessId, this.requestController.signal, mcpPort);
       throwIfStopped(() => !this.isCurrent(generation));
       if (!sent && !allowForegroundInput) {
         // Recovery cycles after the first budget stay focus-free: never

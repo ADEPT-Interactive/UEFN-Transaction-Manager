@@ -4,10 +4,11 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import http from 'node:http';
+import { pythonSetupMessage } from '../src/constants/pythonSetup.js';
 import { BootstrapPolicy } from '../electron/bootstrapPolicy.js';
 import { pruneLogDirectory } from '../electron/logRetention.js';
 import { connectorBootstrapCommand } from '../electron/connectorBootstrap.js';
-import { tryDuckyBootstrap } from '../electron/duckyBootstrap.js';
+import { tryEpicBootstrap } from '../electron/epicBootstrap.js';
 import { isExpectedNavigationAbort, SerializedAsyncOperation } from '../electron/navigation.js';
 import { createProjectBackup, listProjectBackups, MAX_BACKUPS_PER_FILE, projectBackupDirectory, resolveProjectBackup } from '../shared/projectBackups.js';
 import { isConnectorHeartbeatFresh, isProjectReadinessFresh, parseUefnProjectLifecycleLog, retainKnownRunningProcess } from '../shared/editorLifecycle.js';
@@ -29,6 +30,7 @@ test('Python eligibility follows project and per-user switches without reopening
     fs.writeFileSync(ini, `EnablePythonLocallyPerProject=((aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa, True),(${projectId}, False))`);
     assert.equal(projectPythonIsEnabled(file, true, root), false);
     assert.equal(projectPythonEnablementState(file, true, root), 'local-disabled');
+    assert.match(pythonSetupMessage(projectPythonEnablementState(file, true, root)), /Tools → Enable Python/);
     fs.writeFileSync(ini, `EnablePythonLocallyPerProject=((${projectId.toUpperCase()}, True))`);
     assert.equal(projectPythonIsEnabled(file, false, root), true);
     fs.writeFileSync(file, descriptor(false));
@@ -39,7 +41,7 @@ test('Python eligibility follows project and per-user switches without reopening
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test('late Python runtime or Ducky availability recovers after a bounded cooldown', () => {
+test('late Python runtime or Epic availability recovers after a bounded cooldown', () => {
   const policy = new BootstrapPolicy();
   const project = { projectFile: 'C:/Projects/Commerce.uefnproject', processId: 42 };
   policy.observe({ now: 0, project, connectorAlive: false, editorConnected: false });
@@ -52,42 +54,36 @@ test('late Python runtime or Ducky availability recovers after a bounded cooldow
   assert.equal(policy.observe({ now: 90_000, project, connectorAlive: true, editorConnected: true }).kind, 'connected');
 });
 
-test('optional Ducky attachment validates live identity before loading application code', async () => {
-  let health = { status: 'ok', commands: ['execute_python'], tick_age_sec: 0.1, busy: false };
-  const commands: Array<{ command: string; params: { code: string } }> = [];
-  let stderr = '';
+test('optional Epic attachment validates live identity before loading application code', async () => {
+  const commands: string[] = [];
+  let result = 'utm-attached';
   const server = http.createServer(async (request, response) => {
-    response.setHeader('Content-Type', 'application/json');
-    if (request.method === 'GET') { response.end(JSON.stringify(health)); return; }
     let body = '';
     for await (const chunk of request) body += chunk;
-    commands.push(JSON.parse(body));
-    response.end(JSON.stringify({ success: true, result: { result: { attached: !stderr }, stderr } }));
+    const { id, method, params } = JSON.parse(body);
+    response.setHeader('Content-Type', 'application/json');
+    if (method === 'initialize') response.setHeader('Mcp-Session-Id', 'test-session');
+    else if (request.headers['mcp-session-id'] !== 'test-session') { response.writeHead(400).end(); return; }
+    if (method === 'tools/call') {
+      assert.equal(params.arguments.tool_name, 'execute_python');
+      commands.push(params.arguments.arguments.script.content);
+    }
+    response.end(JSON.stringify({ id, result: { structuredContent: { returnValue: result } } }));
   });
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
   const port = (server.address() as import('node:net').AddressInfo).port;
   const source = { scriptPath: path.resolve("UTM app's", 'uefn_auto_connector.py'), contentRoot: path.resolve('project', 'Content'), assetMount: '/Commerce/' };
   try {
-    assert.equal(await tryDuckyBootstrap(source, 42, undefined, port), true);
-    assert.equal(commands[0].command, 'execute_python');
-    const code = commands[0].params.code;
-    assert.match(code, /assert os\.getpid\(\) == 42/);
-    assert.match(code, /get_project_root_asset_directory/);
-    assert.match(code, /get_plugin_content_dir\("Commerce"\)/);
-    assert.ok(code.indexOf('UTM project Content root mismatch') < code.indexOf('runpy.run_path('));
-    assert.match(code, /run_name='utm_connector_bootstrap'/);
-    for (const change of [{ busy: true }, { tick_age_sec: 20 }, { commands: [] }]) {
-      const previous = health;
-      health = { ...health, ...change };
-      assert.equal(await tryDuckyBootstrap(source, 42, undefined, port), false);
-      health = previous;
+    assert.equal(await tryEpicBootstrap(source, 42, undefined, port), true);
+    const code = commands[0];
+    for (const check of ['os.getpid() != 42', 'get_project_root_asset_directory', 'get_plugin_content_dir("Commerce")', 'os.path.samefile']) {
+      assert.ok(code.includes(check) && code.indexOf(check) < code.indexOf('runpy.run_path('));
     }
-    assert.equal(commands.length, 1);
-    stderr = 'UTM project Content root mismatch';
-    assert.equal(await tryDuckyBootstrap(source, 42, undefined, port), false);
+    result = 'utm-mismatch';
+    assert.equal(await tryEpicBootstrap(source, 42, undefined, port), false);
     const aborted = new AbortController();
     aborted.abort();
-    assert.equal(await tryDuckyBootstrap(source, 42, aborted.signal, port), false);
+    assert.equal(await tryEpicBootstrap(source, 42, aborted.signal, port), false);
     assert.equal(commands.length, 2);
   } finally {
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
@@ -224,13 +220,13 @@ test('bootstrap uses the application script even when project Python is rewritte
     const projectPython = path.join(root, 'project', 'Content', 'Python');
     fs.mkdirSync(projectPython, { recursive: true });
     const init = path.join(projectPython, 'init_unreal.py');
-    fs.writeFileSync(init, '# Ducky managed init\n');
+    fs.writeFileSync(init, '# Epic managed init\n');
     const expected = `py "${path.join(root, 'uefn_auto_connector.py').replaceAll('\\', '/')}"`;
     assert.equal(connectorBootstrapCommand(root), expected);
     assert.equal(connectorBootstrapCommand(root, 'python'), `__import__("runpy").run_path(${JSON.stringify(path.join(root, 'uefn_auto_connector.py').replaceAll('\\', '/'))}, run_name="__main__")`);
-    fs.writeFileSync(init, '# Ducky refresh replaced all startup text\n');
+    fs.writeFileSync(init, '# Epic refresh replaced all startup text\n');
     assert.equal(connectorBootstrapCommand(root), expected);
-    assert.equal(fs.readFileSync(init, 'utf8'), '# Ducky refresh replaced all startup text\n');
+    assert.equal(fs.readFileSync(init, 'utf8'), '# Epic refresh replaced all startup text\n');
     assert.deepEqual(fs.readdirSync(projectPython), ['init_unreal.py']);
     fs.rmSync(path.join(root, 'uefn_auto_connector.py'));
     assert.equal(connectorBootstrapCommand(root), undefined);
