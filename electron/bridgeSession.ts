@@ -321,7 +321,7 @@ export class BridgeSession {
         }
         if (decision.kind !== 'attempt' || !this.isCurrent(generation)) return;
         this.bootstrapExhaustionReported = false;
-        this.writeDiagnostic(`Automatic UEFN connector found the linked project: project=${projectFile}, pid=${openProject.processId}; bootstrap attempt ${decision.attemptNumber}/${decision.maxAttempts}, reason=${decision.reason}, method=uefn-python-console, nextRetryAt=${new Date(decision.nextRetryAt).toISOString()}.`);
+        this.writeDiagnostic(`Automatic UEFN connector found the linked project: project=${projectFile}, pid=${openProject.processId}; bootstrap attempt ${decision.attemptNumber}/${decision.maxAttempts}, reason=${decision.reason}, nextRetryAt=${new Date(decision.nextRetryAt).toISOString()}.`);
         this.editorBootstrapAttemptInFlight = true;
         await this.bootstrapOpenEditor(openProject.windowTitle ?? initialWindowTitle, projectFile, openProject.processId, decision.attemptNumber, generation, bootstrapCommand, bootstrapSource, decision.allowForegroundInput);
       } catch (error) {
@@ -352,7 +352,9 @@ export class BridgeSession {
       throwIfStopped(() => !this.isCurrent(generation));
       await request(this.port, '/api/editor/bootstrap-status', this.sessionToken, 'POST', JSON.stringify({ state: 'attempting', message: `Attaching the application connector to UEFN pid=${uefnProcessId}.`, attemptNumber, intendedProject, uefnProcessId, method }), this.requestController.signal);
       throwIfStopped(() => !this.isCurrent(generation));
-      let sent = await tryEpicBootstrap(bootstrapSource, uefnProcessId, this.requestController.signal);
+      const mcpPort = Number(process.env.UTM_EPIC_MCP_PORT ?? 8000);
+      let sent = Number.isInteger(mcpPort) && mcpPort > 0 && mcpPort <= 65535 &&
+        await tryEpicBootstrap(bootstrapSource, uefnProcessId, this.requestController.signal, mcpPort);
       throwIfStopped(() => !this.isCurrent(generation));
       if (!sent && !allowForegroundInput) {
         // Recovery cycles after the first budget stay focus-free: never

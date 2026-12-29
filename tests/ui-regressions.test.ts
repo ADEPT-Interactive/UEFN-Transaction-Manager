@@ -181,7 +181,8 @@ test('standalone startup paints before discovery and automatically installs its 
   assert.match(bridgeSource, /bootstrapOpenEditor/);
   assert.doesNotMatch(bridgeSource, /py import uefn_auto_connector/);
   assert.match(bridgeSource, /connectorAlive/);
-  assert.match(bridgeSource, /method=uefn-python-console/);
+  assert.match(bridgeSource, /tryEpicBootstrap/);
+  assert.match(bridgeSource, /sendUefnConnectorCommand/);
   assert.match(nativeSource, /FindWindowW/);
   assert.match(nativeSource, /SendInput/);
   assert.match(nativeSource, /GetForegroundWindow/);

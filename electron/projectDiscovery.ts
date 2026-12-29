@@ -8,7 +8,7 @@ import { isProjectMount } from '../shared/assetMount.js';
 import koffi from 'koffi';
 import type { ProjectCandidate, ProjectSource } from './contracts.js';
 import { readEditorLog } from '../shared/editorLog.js';
-import { projectPythonIsEnabled } from '../shared/pythonEnablement.js';
+import { projectPythonEnablementState } from '../shared/pythonEnablement.js';
 
 const TITLE_PATTERN = /"title"\s*:\s*"([^"]+)"/i;
 const PYTHON_ENABLED_PATTERN = /"bEnablePythonForProject"\s*:\s*true/i;
@@ -299,7 +299,8 @@ export function readProject(
     const canonicalContent = fs.realpathSync.native(contentDirectory);
     const active = Boolean(isActive && uefnProcess);
     const utmInitialized = fs.existsSync(path.join(canonicalContent, 'managed_transactions.verse'));
-    const pythonEnabled = projectPythonIsEnabled(projectFile, PYTHON_ENABLED_PATTERN.test(descriptor));
+    const pythonState = projectPythonEnablementState(projectFile, PYTHON_ENABLED_PATTERN.test(descriptor));
+    const pythonEnabled = pythonState === 'enabled';
     const firstRunBlocker = !utmInitialized ? active ? (!pythonEnabled ? 'python' : undefined) : 'open-in-uefn' : undefined;
     return {
       id: crypto.createHash('sha256').update(projectFile.toLowerCase()).digest('hex'),
@@ -311,6 +312,7 @@ export function readProject(
       sourceLabel: sourceLabel(source, active),
       isActive: active,
       pythonEnabled,
+      pythonState,
       utmInitialized,
       firstRunBlocker,
       lastModifiedUtc: fs.statSync(projectFile).mtime.toISOString(),

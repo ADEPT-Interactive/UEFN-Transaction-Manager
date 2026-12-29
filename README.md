@@ -192,7 +192,7 @@ A successful Verse compile proves that the generated code compiles. It does not 
 
 ### The project is not connected
 
-When UEFN is closed, open the project linked to this Transaction Manager window manually in UEFN. UTM will reconnect automatically when the editor opens. Close duplicate UEFN sessions if more than one project is open. For automatic attachment without switching windows, enable Epic Unreal MCP in UEFN on its default local port (8000). If unavailable, UTM tries the editor input bar.
+When UEFN is closed, open the project linked to this Transaction Manager window manually in UEFN. UTM will reconnect automatically when the editor opens. Close duplicate UEFN sessions if more than one project is open. For automatic attachment without switching windows, enable Epic Unreal MCP in UEFN on its default local port (8000). If unavailable, UTM tries the editor input bar. Set `UTM_EPIC_MCP_PORT` to your local MCP port or `0` to use editor input only. If Python is already enabled for the project, check **Tools → Enable Python** on this PC.
 
 ### Icon import is unavailable
 

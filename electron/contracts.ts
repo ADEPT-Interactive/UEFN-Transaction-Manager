@@ -10,6 +10,7 @@ export interface ProjectCandidate {
   sourceLabel: string;
   isActive: boolean;
   pythonEnabled: boolean;
+  pythonState?: import('../shared/pythonEnablement.js').PythonEnablementState;
   utmInitialized: boolean;
   firstRunBlocker?: 'open-in-uefn' | 'python';
   lastModifiedUtc: string;

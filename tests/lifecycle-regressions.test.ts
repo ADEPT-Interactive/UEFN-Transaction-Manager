@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import http from 'node:http';
+import { pythonSetupMessage } from '../src/constants/pythonSetup.js';
 import { BootstrapPolicy } from '../electron/bootstrapPolicy.js';
 import { pruneLogDirectory } from '../electron/logRetention.js';
 import { connectorBootstrapCommand } from '../electron/connectorBootstrap.js';
@@ -29,6 +30,7 @@ test('Python eligibility follows project and per-user switches without reopening
     fs.writeFileSync(ini, `EnablePythonLocallyPerProject=((aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa, True),(${projectId}, False))`);
     assert.equal(projectPythonIsEnabled(file, true, root), false);
     assert.equal(projectPythonEnablementState(file, true, root), 'local-disabled');
+    assert.match(pythonSetupMessage(projectPythonEnablementState(file, true, root)), /Tools → Enable Python/);
     fs.writeFileSync(ini, `EnablePythonLocallyPerProject=((${projectId.toUpperCase()}, True))`);
     assert.equal(projectPythonIsEnabled(file, false, root), true);
     fs.writeFileSync(file, descriptor(false));
