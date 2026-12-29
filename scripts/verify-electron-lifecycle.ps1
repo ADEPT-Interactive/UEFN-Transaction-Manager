@@ -99,7 +99,9 @@ function Wait-ForLog {
     while ((Get-Date) -lt $deadline) {
         $Process.Refresh()
         if (Test-Path -LiteralPath $LogPath) {
-            $text = Get-Content -LiteralPath $LogPath -Raw
+            # Keep one scalar snapshot even if a concurrent append causes the
+            # provider to return multiple chunks (array -notmatch filters).
+            $text = (Get-Content -LiteralPath $LogPath -Raw) -join ''
             if ($text -match "Fatal error dialog:") { throw "Electron reported a fatal error. Diagnostic log: $LogPath`n$text" }
             if ($text -match $Pattern) { return $text }
         }
@@ -236,7 +238,11 @@ try {
             if ($retiredCount -ne $expectedSwitches) { throw "A retiring dashboard window was not destroyed after handoff; count=$retiredCount." }
             if ($managerText -match "Navigation recovery retry started:") { throw "The replacement lifecycle retried navigation on the same WebContents." }
             if ($managerText -match "Late IPC from retiring dashboard was unexpectedly accepted:") { throw "Late IPC from a retiring dashboard was accepted." }
-            if ($managerText -notmatch "Navigation destination verified:") { throw "Hidden project switching did not prove the launcher destination before completion." }
+            foreach ($generation in 1..$expectedSwitches) {
+                if (-not $managerText.Contains("Navigation destination verified: generation=$generation; renderer=launcher; url=uem-launcher://app/index.html;")) {
+                    throw "Hidden project switching did not prove the launcher destination for generation $generation."
+                }
+            }
             if ($managerText -notmatch "Launcher protocol request completed:.*status=200") { throw "Hidden project switching did not receive a successful launcher protocol response." }
         }
     }
