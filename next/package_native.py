@@ -6,6 +6,33 @@ from release_build import check_build, source_id, inspect as inspect_executable
 from notice_index import restore
 from third_party import NEXT,LOADER,require,reviewed_files
 
+def requires_webview_loader(data):
+    """Read imports without loading or running the executable.
+
+    Studio also knows the filename as data for verifying staged updates.
+    Searching the binary for that string misclassifies the MSVC build.
+    """
+    import pefile
+    require(pefile.__version__=='2024.8.26','Use the inspector pinned in windows-checks.txt')
+    tables=('IMAGE_DIRECTORY_ENTRY_IMPORT','IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT')
+    with pefile.PE(data=data,fast_load=True) as image:
+        require(image.FILE_HEADER.Machine==0x8664 and image.OPTIONAL_HEADER.Magic==0x20b,
+                'Expected an x64 PE32+ executable')
+        indices=[pefile.DIRECTORY_ENTRY[name] for name in tables]
+        image.parse_data_directories(directories=indices.copy())
+        imports=set()
+        for index,name in zip(indices,tables):
+            directory=image.OPTIONAL_HEADER.DATA_DIRECTORY[index]
+            entries=getattr(image,name.removeprefix('IMAGE_'),[])
+            require(bool(directory.VirtualAddress)==bool(directory.Size)==bool(entries),
+                    'Incomplete PE import directory '+name)
+            for entry in entries:
+                require(entry.dll and entry.imports,'Partial PE import descriptor')
+                imports.add(entry.dll.lower())
+        require(b'kernel32.dll' in imports and not image.get_warnings(),
+                'Unverified PE imports. Inspect the Windows build before packaging.')
+        return b'webview2loader.dll' in imports
+
 def pack_archive(files,windows):
     blob=io.BytesIO()
     if windows:
@@ -50,7 +77,10 @@ def assemble(target,inputs,compiler):
         require(sha(data)==LOADER,'Expected the reviewed x64 WebView2 loader')
         files['WebView2Loader.dll']=data
     if windows:
-        require((b'webview2loader.dll\x00' in files[gui].lower())==(loader=='webview2-dynamic'),'Review WebView2 linkage')
+        dynamic=requires_webview_loader(files[gui])
+        require(dynamic==(loader=='webview2-dynamic'),'Review WebView2 linkage')
+        if not dynamic:
+            require(not (folder/'WebView2Loader.dll').exists(),'Unexpected loader beside linked Studio')
     binaries={k:{'sha256':sha(v),'bytes':len(v)} for k,v in files.items()}
     files['LICENSE']=(NEXT.parent/'LICENSE').read_bytes()
     for name in ('PORTABLE','CONTRACT','AGENTS-HTTP','QA','OFFLINE-UPDATES','MIGRATION','DEPENDENCIES'):

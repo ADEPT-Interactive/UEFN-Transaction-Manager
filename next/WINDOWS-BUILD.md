@@ -6,6 +6,7 @@ For a clean comparison use [two independent builds](REPRODUCIBILITY.md). The Bui
 
 ## Inputs
 
+- In the Windows build environment, prepare the [pefile](https://pypi.org/project/pefile/2024.8.26/) wheel with `python -m pip install --only-binary=:all: --no-deps --require-hashes -r windows-checks.txt`. For an offline build add `--no-index --find-links <wheel-directory>`. The packaging and migration checks read the regular and delay-load import tables. Customers need neither Python nor this build tool.
 - PowerShell 7.4 or later, Python 3.11+ with assertions enabled, Rust 1.101.0 and a complete locked Cargo cache with the original crates and local Rust library copyright files. Use the same compiler for Rust, Cargo, audit and packaging. Leave `DOCS_RS`, `CARGO_BUILD_TARGET`, `CARGO_TARGET_DIR` and `PYTHONOPTIMIZE` unset.
 - Windows SDK `rc.exe` or `UTM_RC` and the matching linker tools. The tested GNU target uses x86-64 MinGW-w64 UCRT and the Framework64 COFF converter `cvtres.exe`, overridable by `UTM_CVTRES`. The MSVC target consumes `.res` directly. Keep build trees for different targets separate.
 - Windows WebView2 runtime and an interactive desktop for Studio checks. The GNU script checks Microsoft's Authenticode status and the x64 loader in `webview2-com-sys 0.39.1` against SHA-256 `86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5`. MSVC links its loader. No browser, Electron or Node runtime travels in the native package.

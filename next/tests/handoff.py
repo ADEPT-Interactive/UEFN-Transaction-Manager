@@ -1,6 +1,8 @@
 """Private staged migration. Only the operator-built CLI is executed."""
 import hashlib, json, pathlib, subprocess, sys, tempfile, zipfile
 P=pathlib.Path
+sys.path.insert(0,str(P(__file__).resolve().parents[1]))
+from package_native import requires_webview_loader
 cli=P("target/release/utm.exe").resolve()
 gui=P("studio/target/release/utm-desktop.exe").resolve()
 def sha(data):
@@ -19,7 +21,9 @@ with tempfile.TemporaryDirectory() as d:
     pkg=root/"package"
     pkg.mkdir()
     files={}
-    dynamic=b"webview2loader.dll\x00" in gui.read_bytes().lower()
+    # Neither a filename in update metadata nor an overlay is an import.
+    assert not requires_webview_loader(cli.read_bytes()+b"WebView2Loader.dll\x00")
+    dynamic=requires_webview_loader(gui.read_bytes())
     loader_path=gui.with_name("WebView2Loader.dll")
     if dynamic:
         assert sha(loader_path.read_bytes())=="86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"

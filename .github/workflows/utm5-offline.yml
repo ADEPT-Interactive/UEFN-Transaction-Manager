@@ -58,6 +58,9 @@ jobs:
           rustup toolchain install 1.101.0 --profile minimal
           rustup override set 1.101.0
           rustc -vV
+      - if: runner.os == 'Windows'
+        name: Prepare the hash-pinned Windows import inspector
+        run: python -m pip --disable-pip-version-check install --only-binary=:all: --no-deps --require-hashes -r windows-checks.txt
       - name: Fetch only the locked inputs for this target and check the production features
         shell: bash
         run: |
