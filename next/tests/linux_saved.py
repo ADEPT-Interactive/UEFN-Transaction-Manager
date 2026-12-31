@@ -112,7 +112,13 @@ def run_phase(app,profile,env,catalog,out,phase,matrix=False):
             for item in walk(root):
                 if button and 'button' not in item.get_role_name():continue
                 if role is not None and item.get_role()!=role:continue
-                if editable and 'EditableText' not in item.get_interfaces():continue
+                if editable:
+                    interfaces=item.get_interfaces()
+                    # Ubuntu WebKitGTK exposes HTML inputs as entry + Text
+                    # without EditableText. Ctrl+F must still visibly focus the
+                    # named entry and real typing must filter to two results.
+                    if ('EditableText' not in interfaces and
+                            not (item.get_role_name()=='entry' and 'Text' in interfaces)):continue
                 states=item.get_state_set()
                 if not states.contains(Atspi.StateType.VISIBLE):continue
                 if enabled and not states.contains(Atspi.StateType.ENABLED):continue

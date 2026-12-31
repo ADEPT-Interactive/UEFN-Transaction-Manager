@@ -60,8 +60,11 @@ def field_matches(label, name, dom_id, role, interfaces):
         return False
     if label == 'Client format':
         return role in ('combo box', 'list box', 'menu button')
+    # WebKitGTK on Ubuntu reports an entry with Text and Action, but no
+    # EditableText. Its actual value before and after typing is checked below.
     return ((role == 'spin button' and ('Text' in interfaces or 'Value' in interfaces))
-            or (role in ('entry', 'text') and 'EditableText' in interfaces and 'Text' in interfaces))
+            or (role == 'entry' and 'Text' in interfaces)
+            or (role == 'text' and 'EditableText' in interfaces and 'Text' in interfaces))
 
 
 def run(app, out, profile, project):
@@ -211,7 +214,8 @@ def run(app, out, profile, project):
         current = lookup(find_revision, 'Revision in Agent access')
         press('Offers')
         press(session.TITLE, offer=True)
-        title = lookup(lambda n, s: text(n) if 'Offer name' in s and 'EditableText' in n.get_interfaces()
+        title = lookup(lambda n, s: text(n) if 'Offer name' in s
+                       and (n.get_role_name() == 'entry' or 'EditableText' in n.get_interfaces())
                        and text(n) == session.TITLE else None, 'Changed offer in inspector')
         price = lookup(lambda n, s: amount(n) if field_node(n, s, 'Price')
                        and amount(n) == 250 else None, 'Changed price in inspector')

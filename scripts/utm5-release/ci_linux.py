@@ -79,7 +79,14 @@ def run_phase(phase, src, doc, original, folder, pin):
     if phase == 'cli':
         info = checks.exercise_cli(folder, receipt, None, src)
     else:
-        info = checks.linux_ui(phase, files, src, out)
+        # weston-test.sh calls python3 by name. Use the same distro Python
+        # as this driver so its AT-SPI bindings are also present in the child.
+        original_path = os.environ['PATH']
+        try:
+            os.environ['PATH'] = '/usr/bin:' + original_path
+            info = checks.linux_ui(phase, files, src, out)
+        finally:
+            os.environ['PATH'] = original_path
     checks.review(folder, pin, doc, original, src)
     report = checks.phase_result(phase, receipt, pin, info)
     return checks.write_phase(out, report), out

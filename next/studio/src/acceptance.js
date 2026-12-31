@@ -666,9 +666,12 @@ async function runChecks(mode,pin){
      await choose('confirm');check($$('.pickReview li').length===1&&$('.matrixPicker p').textContent.includes('1 existing scenario kept'),'Keep existing purchase expectation');
      await choose('confirm');check(caseBook.report.matched===64&&caseIndex===63,'Select new check after deduplication');
      const visibleCheck=()=>{
-        const current=$('.caseRow[aria-pressed=true]')?.getBoundingClientRect(),list=$('.testShelf').getBoundingClientRect();
-        return current&&current.y>=list.y-1&&current.bottom<=list.bottom+1&&$$('.caseRow[tabindex="0"]').length===1;
+        const current=$('.caseRow[aria-pressed=true]')?.getBoundingClientRect(),list=$('.testShelf')?.getBoundingClientRect();
+        return current&&list&&current.height>0&&current.y>=list.y-1&&current.bottom<=list.bottom+1&&$$('.caseRow[tabindex="0"]').length===1;
      };
+     // savedChecksPage queues keepCheckInView on the next frame. Inspect
+     // actual geometry after that callback, without scrolling from the test.
+     for(let i=0;i<200&&!visibleCheck();i++)await wait(20);
      check(visibleCheck()&&$('.caseRow[aria-pressed=true]').dataset.k==='63','The selected check must scroll into view');
      await capture('complete');
      keyboard('f',true);check(document.activeElement===$('#checkSearch'),'Find saved check');

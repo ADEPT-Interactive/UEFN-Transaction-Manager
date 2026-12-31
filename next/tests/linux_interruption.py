@@ -54,10 +54,10 @@ def wait_for(test, label, seconds=20):
     raise TimeoutError(label)
 
 
-def find(prefix, roles=('button',), suffix=''):
+def find(prefix, roles=('button', 'push button'), suffix=''):
     def lookup():
         for obj in nodes(root):
-            if obj.get_role_name() in roles:
+            if obj.get_role_name() in roles and obj.get_state_set().contains(Atspi.StateType.VISIBLE):
                 name = obj.get_name() or ''
                 if name.startswith(prefix) and name.endswith(suffix):
                     return obj
@@ -69,6 +69,13 @@ def offer(value=''):
 
 
 def click(obj):
+    assert proc.poll() is None and command('xdotool', 'getwindowpid', win) == str(proc.pid)
+    assert command('xdotool', 'getwindowfocus') == win
+    assert obj.get_state_set().contains(Atspi.StateType.ENABLED)
+    if 'button' in obj.get_role_name() and Atspi.Action.get_n_actions(obj) > 0:
+        assert Atspi.Action.do_action(obj, 0)
+        time.sleep(1)
+        return
     box = obj.get_extents(Atspi.CoordType.SCREEN)
     x, y = box.x + box.width // 2, box.y + box.height // 2
     assert 0 < x < 1600 and 0 < y < 1050, (x, y)
