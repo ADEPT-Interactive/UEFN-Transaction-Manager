@@ -1,0 +1,39 @@
+[package]
+name="utm-studio"
+version="5.0.0"
+edition="2021"
+publish=false
+license-file="../../LICENSE"
+
+[dependencies]
+utm-desktop={path="../desktop",default-features=false}
+# Previewing and verifying creator-supplied PNGs is separate from the headless core.
+sha2={version="0.10",default-features=false}
+png={version="0.18",default-features=false}
+base64={version="0.22",default-features=false,features=["alloc"]}
+tao={version="0.38",default-features=false,features=["rwh_06"]}
+wry={version="0.58.2",default-features=false,features=["os-webview"]}
+[target.'cfg(windows)'.dependencies]
+windows-sys={version="0.61.2",default-features=false,features=["Win32_UI_Controls_Dialogs","Win32_UI_WindowsAndMessaging","Win32_Foundation"]}
+[target.'cfg(target_os="linux")'.dependencies]
+gtk={version="0.19",default-features=false}
+# The same WebKit bindings Wry uses, exposed only to the isolated Linux test driver.
+webkit2gtk={version="3.1",optional=true,default-features=false}
+
+[profile.release]
+strip=true
+opt-level="s"
+lto="thin"
+codegen-units=1
+panic="abort"
+[profile.dev]
+debug=0
+
+
+[[bin]]
+name = "utm-desktop"
+path = "src/main.rs"
+
+[features]
+default = []
+acceptance = ["dep:webkit2gtk"]

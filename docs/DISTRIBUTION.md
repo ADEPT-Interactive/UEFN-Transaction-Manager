@@ -12,11 +12,13 @@ Current supported public release: `v4.6.1`.
 
 ## Human downloads
 
-GitHub Releases is the manual distribution surface. The stable aliases are:
+While 4.6.1 is supported, use the [versioned installer](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Installer.exe) or [versioned portable ZIP](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Portable.zip) for existing Windows users. The [upgrade guide](UPGRADING-UTM.md) covers backups, project identity and recovery.
 
-- [Windows installer](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/latest/download/UEFN-Transaction-Manager-Installer.exe)
-- [Portable ZIP](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/latest/download/UEFN-Transaction-Manager-Portable.zip)
-- [Latest release page](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/latest)
+The 4.x publisher accepts only stable 4.x tags matching the root application and both lockfile identities. It checks before installing dependencies or reading publication credentials. Promotion also requires a published stable 4.x release. Manual pruning rejects other major versions. The native version under `next/` is independent of those values.
+
+Preserve both human aliases and the existing machine channels when another major version is introduced. A native archive cannot be offered to a 4.x installed or portable client. Before changing the GitHub latest release, resolve every site link to a versioned asset and check the fallback links with both download types. Never publish a private compatibility rehearsal, a test feed or a private source fixture revision.
+
+GitHub Releases is the manual distribution surface. The [4.6.1 release page](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) and both tagged links above keep working when GitHub's latest release changes. Third-party links that still use the floating latest download depend on those filenames continuing to exist. Keep 4.6.1 as GitHub's latest until those aliases have a verified continuity plan.
 
 The custom GitHub assets for the current release are only those two unversioned aliases. Versioned installers, blockmaps, `latest.yml`, portable metadata, checksums, and inventories are internal release artifacts or machine-update objects, not release-page clutter.
 
@@ -69,7 +71,9 @@ The endpoint is intentionally anonymous public-read. It has no Cloudflare Access
 
 `scripts/publish-updates.mjs` provides the auditable `stage`, `verify`, `promote`, `prune`, and test-prefix cleanup operations. A release stages and verifies the versioned installer, blockmap, immutable manifest, portable ZIP, and portable-latest.json through the public custom domain. It never uploads `latest.yml` during staging.
 
-Promotion is a separate `release.published` workflow. It checks the release tag, stable/non-prerelease state, public R2 objects, the GitHub human installer alias, byte identity, manifest references, HTTPS availability, unknown-object 404 behavior, and installer range support. It copies the immutable manifest to `latest.yml` only as the final publication step, then requires `no-store, no-cache, must-revalidate` on the mutable feed.
+Staging and promotion pass the checked-out commit through `--source-revision`. Before uploading, the publisher reads the installer metadata with the same YAML parser as the locked 4.x client. It checks the installer paths, SHA-512 values and size, then the portable filename, path, source revision, SHA-256 and size.
+
+The separate `release.published` workflow compares both GitHub aliases under the specific release tag with the staged bytes. It verifies public object availability, a missing object's 404 response and installer range support. Before copying either pointer, it compares both immutable manifests with their origin copies and refuses downgrades or different bytes for a version already live. The two writes are independent. After any failure check each pointer separately, preserve all payloads and resume only with the same verified bytes. Retention requires both mutable feeds to pass the public byte and cache checks and match origin again.
 
 Immutable objects use long-lived immutable cache metadata. `latest.yml` is no-cache. No broad CORS policy is required because Electron Updater is not browser JavaScript.
 

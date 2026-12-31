@@ -1,0 +1,177 @@
+[
+  {
+    "operation": "inspect-only",
+    "defaultMode": "full",
+    "requiresUtmMutation": false,
+    "mutationDomains": [],
+    "utmCapabilities": [
+      "utm.project.identity",
+      "utm.catalog.read"
+    ],
+    "externalCapabilities": [],
+    "requiresExternalProject": false,
+    "requiresEditorReady": false
+  },
+  {
+    "operation": "catalog-edit",
+    "defaultMode": "full",
+    "requiresUtmMutation": true,
+    "mutationDomains": [
+      "catalog",
+      "save"
+    ],
+    "utmCapabilities": [
+      "utm.project.identity",
+      "utm.catalog.read",
+      "utm.catalog.write",
+      "utm.generate.verse",
+      "utm.catalog.save"
+    ],
+    "externalCapabilities": [],
+    "requiresExternalProject": false,
+    "requiresEditorReady": false
+  },
+  {
+    "operation": "catalog-only-migration",
+    "defaultMode": "catalog-only",
+    "requiresUtmMutation": true,
+    "mutationDomains": [
+      "catalog",
+      "save"
+    ],
+    "utmCapabilities": [
+      "utm.project.identity",
+      "utm.catalog.read",
+      "utm.catalog.write",
+      "utm.generate.verse",
+      "utm.catalog.save"
+    ],
+    "externalCapabilities": [],
+    "requiresExternalProject": false,
+    "requiresEditorReady": false
+  },
+  {
+    "operation": "full-existing-project-migration",
+    "defaultMode": "full",
+    "requiresUtmMutation": true,
+    "mutationDomains": [
+      "catalog",
+      "icon",
+      "save"
+    ],
+    "utmCapabilities": [
+      "utm.project.identity",
+      "utm.catalog.read",
+      "utm.catalog.write",
+      "utm.generate.verse",
+      "utm.catalog.save",
+      "utm.icon.adoption",
+      "utm.editor.readiness"
+    ],
+    "externalCapabilities": [
+      "unreal.project.identity",
+      "unreal.schema.inspection",
+      "unreal.asset.discovery",
+      "unreal.texture2d.discovery",
+      "unreal.device.discovery",
+      "unreal.device.placement",
+      "unreal.device.assignment",
+      "unreal.verse.write",
+      "unreal.verse.compile"
+    ],
+    "requiresExternalProject": true,
+    "requiresEditorReady": true
+  },
+  {
+    "operation": "native-icon-adoption",
+    "defaultMode": "full",
+    "requiresUtmMutation": true,
+    "mutationDomains": [
+      "icon",
+      "save"
+    ],
+    "utmCapabilities": [
+      "utm.project.identity",
+      "utm.catalog.read",
+      "utm.icon.adoption"
+    ],
+    "externalCapabilities": [
+      "unreal.project.identity",
+      "unreal.schema.inspection",
+      "unreal.asset.discovery",
+      "unreal.texture2d.discovery"
+    ],
+    "requiresExternalProject": true,
+    "requiresEditorReady": true
+  },
+  {
+    "operation": "managed-device-wiring",
+    "defaultMode": "full",
+    "requiresUtmMutation": false,
+    "mutationDomains": [],
+    "utmCapabilities": [
+      "utm.project.identity",
+      "utm.integration.contract"
+    ],
+    "externalCapabilities": [
+      "unreal.project.identity",
+      "unreal.schema.inspection",
+      "unreal.device.discovery",
+      "unreal.device.placement",
+      "unreal.device.assignment"
+    ],
+    "requiresExternalProject": true,
+    "requiresEditorReady": true
+  },
+  {
+    "operation": "verse-integration",
+    "defaultMode": "full",
+    "requiresUtmMutation": false,
+    "mutationDomains": [],
+    "utmCapabilities": [
+      "utm.project.identity",
+      "utm.integration.contract"
+    ],
+    "externalCapabilities": [
+      "unreal.project.identity",
+      "unreal.schema.inspection",
+      "unreal.verse.write",
+      "unreal.verse.compile"
+    ],
+    "requiresExternalProject": true,
+    "requiresEditorReady": true
+  },
+  {
+    "operation": "compile-validation",
+    "defaultMode": "full",
+    "requiresUtmMutation": false,
+    "mutationDomains": [],
+    "utmCapabilities": [
+      "utm.project.identity"
+    ],
+    "externalCapabilities": [
+      "unreal.project.identity",
+      "unreal.schema.inspection",
+      "unreal.verse.compile"
+    ],
+    "requiresExternalProject": true,
+    "requiresEditorReady": true
+  },
+  {
+    "operation": "live-session-inspection",
+    "defaultMode": "full",
+    "requiresUtmMutation": false,
+    "mutationDomains": [],
+    "utmCapabilities": [
+      "utm.project.identity"
+    ],
+    "externalCapabilities": [
+      "unreal.project.identity",
+      "unreal.schema.inspection",
+      "unreal.session",
+      "unreal.logs"
+    ],
+    "requiresExternalProject": true,
+    "requiresEditorReady": true
+  }
+]

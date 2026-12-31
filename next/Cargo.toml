@@ -1,0 +1,30 @@
+[package]
+name = "utm"
+version = "5.0.0"
+edition = "2021"
+publish = false
+license-file = "../LICENSE"
+
+[dependencies]
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+serde_json = { version = "1", default-features = false, features = ["std", "arbitrary_precision"] }
+
+[profile.release]
+opt-level = "z"
+strip = true
+lto = "thin"
+panic = "abort"
+codegen-units = 1
+
+[features]
+default = ["handoff", "packages"]
+packages = ["dep:sha2", "dep:windows-sys"]
+handoff = ["dep:sha2"]
+[dependencies.sha2]
+version = "0.10"
+default-features = false
+optional = true
+
+# Stable handle metadata (link count) for the pinned package verifier.
+[target.'cfg(windows)'.dependencies]
+windows-sys = {version="0.61.2",optional=true,default-features=false,features=["Win32_Foundation","Win32_Storage_FileSystem"]}

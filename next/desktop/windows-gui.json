@@ -1,0 +1,14 @@
+{
+  "sha256": "FCE48B325311E0F8E5208AFAB4E1D8702D7973DFD9A4EABB6C5A48134EEB87CA",
+  "bytes": 523264,
+  "readyMs": [
+    100.4493,
+    53.2409,
+    52.2843,
+    51.5967,
+    56.3986
+  ],
+  "workingSetBytes": 13635584,
+  "privateBytes": 2203648,
+  "idleCpuMs": 0.0
+}

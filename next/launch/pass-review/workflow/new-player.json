@@ -1,0 +1,9 @@
+{
+  "age": 18,
+  "country": "CA",
+  "platform": "Windows",
+  "inventory": {},
+  "delivery": "direct",
+  "outcome": "success",
+  "offerId": "expedition_pass"
+}

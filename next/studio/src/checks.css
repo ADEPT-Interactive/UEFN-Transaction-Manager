@@ -1,0 +1,71 @@
+#rail .navItem>.count{flex:none;margin-left:auto;font-size:11px;border-radius:7px;color:var(--danger);background:var(--dangerbg)}
+#rail .navItem>span:first-of-type{min-width:0}
+#rowCheck:not([hidden]){animation:hintEntry .16s ease-out both}
+@keyframes hintEntry{from{opacity:.65;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#rowCheck:not([hidden]){animation:none}}
+/* Validation queue. Component colors inherit from the main theme. */
+.checksPage .content{max-width:1060px}
+.reviewSummary{margin-bottom:18px;--marker:var(--danger);--surface:var(--dangerbg);display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(110deg,color-mix(in srgb,var(--surface) 68%,var(--panel)),var(--panel) 62%);border:1px solid var(--hard)}
+.reviewSummary.ready{--marker:var(--mint);--surface:var(--mintbg)}
+.reviewSummary:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--marker)}
+.reviewSummary .seal{display:grid;place-items:center;border-radius:50%;width:58px;height:58px;flex:none;background:var(--surface);color:var(--marker);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--marker) 30%,transparent)}
+.reviewSummary h2{font:650 21px/1.2 var(--headline);letter-spacing:-.35px}
+.reviewSummary p{margin:5px 0 0;max-width:62ch;color:var(--secondary)}
+.reviewStat{padding-left:26px;border-left:1px solid var(--hard);display:grid;gap:5px;white-space:nowrap}
+.reviewStat b{font:650 27px/1 var(--headline);letter-spacing:-.6px}
+.reviewStat i{font:500 17px/1 var(--headline);color:var(--sub)}
+.reviewStat span,.reviewNote{color:var(--sub);font-size:12px}
+.findingsPanel{display:flex;flex-direction:column;gap:12px}
+.checkTabs{display:flex;gap:6px;flex-wrap:wrap}
+.checkTabs button{padding:7px 10px;display:inline-flex;gap:7px;align-items:center;font-weight:600;font-size:13px;color:var(--sub);border-radius:8px}
+.checkTabs button[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+.checkTabs button:hover{background:var(--layer);color:var(--ink)}
+.findings{padding:0;margin:0;list-style:none}
+.checkLine{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:17px 2px;border-top:1px solid var(--line)}
+.checkThumb .art{width:44px;height:44px}
+.checkThumb .miniIcon{width:44px;height:44px;background:var(--layer);color:var(--accent)}
+.checkLine .checkHead{display:flex;gap:4px 11px;align-items:baseline;flex-wrap:wrap}
+.checkLine .checkHead span{color:var(--sub);font-size:12.5px}
+.checkLine p{color:var(--secondary);margin:4px 0;font-size:13px;line-height:1.46;max-width:80ch}
+.checkLine small{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--danger);font-size:11.5px;font-weight:650}
+.checkLine.advisory small{color:var(--orange)}
+.checkLine small span{min-width:0;overflow-wrap:anywhere;color:var(--dim);font:400 11.5px var(--mono);margin-left:4px}
+.checkLine .grow,.rowCheck p,.checkHead{overflow-wrap:anywhere}
+.emptyReview{padding:16px 0;color:var(--sub)}
+.findingsPanel .reviewNote{padding-top:12px;border-top:1px solid var(--line);margin:0}
+.rowCheck{display:flex;gap:11px;align-items:flex-start;border-radius:10px;padding:11px 13px;color:var(--danger);background:var(--dangerbg);margin:0 0 16px}
+.rowCheck.advisory{color:var(--orange);background:var(--orangebg)}
+.rowCheck svg{margin-top:2px;flex:none}
+.rowCheck strong{font-size:13px}
+.rowCheck p{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink)}
+.tabs button.hasIssue:before,.tabs button.hasReview:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin:0 5px 2px 0;background:var(--danger)}
+.tabs button.hasReview:before{background:var(--orange)}
+.copyBudget{margin-top:-9px;display:flex;gap:9px;align-items:center;color:var(--sub);font-size:11.5px}
+.copyBudget meter{width:60px;max-width:20%;height:9px;accent-color:var(--accent)}
+.copyBudget.over{color:var(--danger)}
+.copyBudget[hidden],.rowCheck[hidden]{display:none}
+#offerForm [aria-invalid=true],#offerForm .stepper:has([aria-invalid=true]){border-color:var(--danger)}
+.backCheck{margin:0 0 12px -6px}
+@media(max-width:940px){
+ .reviewSummary{padding:18px 20px;gap:14px}
+ .reviewSummary .seal{height:45px;width:45px}.reviewStat{padding-left:14px}
+ .checkLine{gap:12px}
+}
+@media(max-width:740px){
+ .reviewSummary .reviewStat,.checkLine .checkThumb{display:none}
+ .checkLine{grid-template-columns:minmax(0,1fr) auto}
+ .reviewSummary h2{font-size:18px}
+ .checkTabs button{font-size:12px;padding:6px}
+}
+@media(forced-colors:active){
+ .reviewSummary,.checkLine,.rowCheck,.checkTabs [aria-pressed=true]{border:1px solid CanvasText}
+ .checkTabs button[aria-pressed=true]{color:HighlightText;background:Highlight}
+}
+
+
+.checkActions{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end}
+.checkActions .btn.quiet{color:var(--sub)}
+.checkActions .btn.quiet:hover{color:var(--ink)}
+.checkActions [data-do="unmarkWarning"]{color:var(--accent)}
+@media(max-width:1150px){.checkActions{flex-direction:column;align-items:end;gap:7px}}
+@media(max-width:630px){.checkLine{grid-template-columns:minmax(0,1fr)}.checkActions{flex-direction:row;justify-content:flex-start;align-items:center}}

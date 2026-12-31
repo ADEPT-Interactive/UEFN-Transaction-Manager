@@ -1,0 +1,13 @@
+# Keep the lock/report pairs and shell sources byte-identical in Windows checkouts.
+**/Cargo.lock text eol=lf
+Cargo.lock text eol=lf
+audit/**/*.json text eol=lf
+notices/** -text
+studio/distribution/** text eol=lf
+studio/distribution/dlopen2.LICENSE -text
+*.sh text eol=lf
+*.golden -text
+*.fixture -text
+*.png binary
+*.ico binary
+agent-skill/** text eol=lf

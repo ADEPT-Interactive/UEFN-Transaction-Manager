@@ -1,0 +1,125 @@
+{
+  "bundles": [
+    {
+      "description": "Access.",
+      "iconTexture": "Icons.Pass",
+      "id": "kit",
+      "items": [
+        {
+          "entitlementId": "pass",
+          "offerVerseKey": "pass_alt",
+          "quantity": 1
+        },
+        {
+          "entitlementId": "box",
+          "quantity": 2
+        }
+      ],
+      "name": "Kit",
+      "priceVBucks": 500,
+      "shortDescription": "VIP",
+      "verseKey": "starter_kit"
+    }
+  ],
+  "entitlements": [
+    {
+      "alternateOffers": [
+        {
+          "description": "Access.",
+          "iconTexture": "Icons.Pass",
+          "id": "alt",
+          "name": "Alternate",
+          "priceVBucks": 400,
+          "restrictions": {
+            "blockedCountryCodes": [
+              "US"
+            ],
+            "blockedPlatformFamilies": [],
+            "minimumPurchaseAge": 13
+          },
+          "shortDescription": "VIP",
+          "verseKey": "pass_alt"
+        }
+      ],
+      "autoConsume": false,
+      "description": "Access.",
+      "flags": {
+        "consequentialToGameplay": true,
+        "paidArea": true,
+        "paidRandomItem": false,
+        "paidRandomItemOdds": ""
+      },
+      "iconTexture": "Icons.Pass",
+      "id": "pass",
+      "itemType": "durable",
+      "maxCount": 1,
+      "name": "VIP \"Pass\" {1}",
+      "priceVBucks": 500,
+      "publicIdentity": {
+        "entitlementStem": "issued",
+        "metadataStem": "OriginalPass",
+        "offerStem": "legacy",
+        "priceStem": "historic"
+      },
+      "shortDescription": "VIP",
+      "triggers": {
+        "generateButtonBinding": true,
+        "generateSuccessTriggerBinding": true,
+        "generateTriggerBinding": true
+      },
+      "verseKey": "vip_pass"
+    },
+    {
+      "alternateOffers": [],
+      "autoConsume": false,
+      "description": "Access.",
+      "durationDescription": "One use",
+      "flags": {
+        "consequentialToGameplay": true,
+        "paidArea": true,
+        "paidRandomItem": true,
+        "paidRandomItemOdds": "A 75%, B 25%"
+      },
+      "iconTexture": "Icons.Pass",
+      "id": "box",
+      "itemType": "consumable",
+      "maxCount": 10,
+      "name": "Box",
+      "priceVBucks": 500,
+      "shortDescription": "VIP",
+      "triggers": {
+        "generateButtonBinding": true,
+        "generateSuccessTriggerBinding": true,
+        "generateTriggerBinding": true
+      },
+      "verseKey": "box"
+    }
+  ],
+  "generatedModuleConfiguration": {
+    "assetFolderName": "Icons",
+    "deviceClassName": "island_device",
+    "entitlementsModuleName": "IslandItems",
+    "infoModuleName": "IslandInfo",
+    "offersModuleName": "IslandOffers",
+    "pricesModuleName": "IslandPrices"
+  },
+  "schemaVersion": 4,
+  "storefrontMembership": {
+    "allOffers": [
+      {
+        "entitlementId": "pass"
+      },
+      {
+        "entitlementId": "pass",
+        "offerVerseKey": "pass_alt"
+      },
+      {
+        "entitlementId": "box"
+      },
+      {
+        "bundleId": "kit"
+      }
+    ],
+    "focused": []
+  }
+}

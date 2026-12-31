@@ -1,0 +1,13 @@
+# Transaction Manager 5 · Windows studio
+
+Open a .uefnproject descriptor for a project workspace. Find UEFN project reads the latest local editor log on demand. Check the displayed path before opening. Closed projects are ignored. Press F1 for shortcuts or Escape to cancel a detail sheet. Ctrl+O opens a new source, Ctrl+F focuses search and Ctrl+Enter applies draft changes. Edit the price, summaries and descriptions directly. Settings controls the texture, count, duration and purchase restrictions. Flags and odds covers the entitlement disclosures. Offer tools manages storefronts, bundles, runtime settings and bindings. The advanced JSON editor preserves identities. Undo clears pending text or reverses up to eight applied edits.
+
+Ctrl+S exports to a new JSON file. Sync draft writes reviewed managed Verse and creates recovery records. For a new project the directory must support hard links. For first creation with textures, open the matching project in UEFN with Workflow and Epic MCP enabled. In Settings, enter a Verse expression for an existing asset or paste an exact project object path starting with / to confirm importing a Texture2D. Adoption never replaces an existing package. Undo removes the reference only. Native sync checks package presence and refuses to create first-run texture references offline. Restore uses the matching operations.json. Reversing initial creation retains the file outside Content. Check editor verifies Windows Workflow listener ownership and the current project. F7 asks before compiling saved files. Live results are in ../LIVE.md. Use ../AGENTS-HTTP.md for HTTP clients. Close the app to stop the listener. Existing 4.x workflows remain required for full migrations, legacy image processing and production use.
+
+## Runtime costs
+
+The Windows adapter uses windows-sys for controls, painting, the message loop, DPI, keyboard, dialogs and title bar color. System PowerShell runs only for editor checks. The shared studio uses tiny_http without TLS or compression for opt-in loopback HTTP, getrandom for opaque session and activity tokens, and sha2 for versioned review and save integrity. The Rust core shares serde_json and base64. GTK is a separate Linux package. No Node, Electron, WebView, async framework or downloaded editor runtime is required by the native application.
+
+## Reproduction
+
+Run cargo build --release --locked -j 2, cargo test --locked --lib -j 2 and ./smoke.ps1 -Runs 5. The smoke runner operates on disposable windows. Use -Capture with a path prefix to preserve the screens. The release size and sample timing belong to the hash recorded in evidence/windows-gui.json. See evidence/comparison.json for the separate per-process comparison and its recorded native build hash.

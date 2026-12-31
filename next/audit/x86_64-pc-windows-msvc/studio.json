@@ -1,0 +1,1924 @@
+{
+  "target": "x86_64-pc-windows-msvc",
+  "lockSha256": "294d93232a13f28a12d0dd59722695108c532479a6a11a65ceaf705b0a1350d6",
+  "tree": [
+    "utm-studio v5.0.0",
+    "|-- png v0.18.1",
+    "|   |-- bitflags feature \"default\"",
+    "|   |   `-- bitflags v2.13.3",
+    "|   |-- crc32fast feature \"default\"",
+    "|   |   |-- crc32fast v1.5.6",
+    "|   |   |   `-- cfg-if feature \"default\"",
+    "|   |   |       `-- cfg-if v1.0.5",
+    "|   |   `-- crc32fast feature \"std\"",
+    "|   |       `-- crc32fast v1.5.6",
+    "|   |-- fdeflate feature \"default\"",
+    "|   |   `-- fdeflate v0.3.7",
+    "|   |       `-- simd-adler32 feature \"default\"",
+    "|   |           |-- simd-adler32 v0.3.10",
+    "|   |           |-- simd-adler32 feature \"const-generics\"",
+    "|   |           |   `-- simd-adler32 v0.3.10",
+    "|   |           `-- simd-adler32 feature \"std\"",
+    "|   |               `-- simd-adler32 v0.3.10",
+    "|   |-- flate2 feature \"default\"",
+    "|   |   |-- flate2 v1.1.9",
+    "|   |   |   |-- crc32fast feature \"default\"",
+    "|   |   |   |-- miniz_oxide feature \"simd\"",
+    "|   |   |   |   |-- miniz_oxide v0.8.9",
+    "|   |   |   |   |   |-- adler2 v2.0.1",
+    "|   |   |   |   |   `-- simd-adler32 v0.3.10",
+    "|   |   |   |   `-- miniz_oxide feature \"simd-adler32\"",
+    "|   |   |   |       `-- miniz_oxide v0.8.9",
+    "|   |   |   `-- miniz_oxide feature \"with-alloc\"",
+    "|   |   |       `-- miniz_oxide v0.8.9",
+    "|   |   `-- flate2 feature \"rust_backend\"",
+    "|   |       |-- flate2 v1.1.9",
+    "|   |       |-- flate2 feature \"any_impl\"",
+    "|   |       |   `-- flate2 v1.1.9",
+    "|   |       `-- flate2 feature \"miniz_oxide\"",
+    "|   |           |-- flate2 v1.1.9",
+    "|   |           `-- flate2 feature \"any_impl\"",
+    "|   |-- miniz_oxide feature \"default\"",
+    "|   |   |-- miniz_oxide v0.8.9",
+    "|   |   `-- miniz_oxide feature \"with-alloc\"",
+    "|   `-- miniz_oxide feature \"simd\"",
+    "|-- sha2 v0.10.9",
+    "|   |-- cfg-if feature \"default\"",
+    "|   |-- cpufeatures feature \"default\"",
+    "|   |   `-- cpufeatures v0.2.17",
+    "|   `-- digest feature \"default\"",
+    "|       |-- digest v0.10.7",
+    "|       |   |-- block-buffer feature \"default\"",
+    "|       |   |   `-- block-buffer v0.10.4",
+    "|       |   |       `-- generic-array feature \"default\"",
+    "|       |   |           `-- generic-array v0.14.7",
+    "|       |   |               `-- typenum feature \"default\"",
+    "|       |   |                   `-- typenum v1.20.1",
+    "|       |   |               [build-dependencies]",
+    "|       |   |               `-- version_check feature \"default\"",
+    "|       |   |                   `-- version_check v0.9.5",
+    "|       |   `-- crypto-common feature \"default\"",
+    "|       |       `-- crypto-common v0.1.7",
+    "|       |           |-- generic-array feature \"default\"",
+    "|       |           |-- generic-array feature \"more_lengths\"",
+    "|       |           |   `-- generic-array v0.14.7",
+    "|       |           `-- typenum feature \"default\"",
+    "|       `-- digest feature \"core-api\"",
+    "|           |-- digest v0.10.7",
+    "|           `-- digest feature \"block-buffer\"",
+    "|               `-- digest v0.10.7",
+    "|-- utm-desktop v5.0.0",
+    "|   |-- getrandom v0.2.17",
+    "|   |   `-- cfg-if feature \"default\"",
+    "|   |-- sha2 v0.10.9",
+    "|   |-- tiny_http v0.12.2",
+    "|   |   |-- ascii feature \"default\"",
+    "|   |   |   |-- ascii v1.1.0",
+    "|   |   |   `-- ascii feature \"std\"",
+    "|   |   |       |-- ascii v1.1.0",
+    "|   |   |       `-- ascii feature \"alloc\"",
+    "|   |   |           `-- ascii v1.1.0",
+    "|   |   |-- chunked_transfer feature \"default\"",
+    "|   |   |   `-- chunked_transfer v1.6.0",
+    "|   |   `-- httpdate feature \"default\"",
+    "|   |       `-- httpdate v1.0.4",
+    "|   `-- utm feature \"packages\"",
+    "|       `-- utm v5.0.0",
+    "|           |-- sha2 v0.10.9",
+    "|           |-- base64 feature \"alloc\"",
+    "|           |   `-- base64 v0.22.1",
+    "|           |-- serde_json feature \"arbitrary_precision\"",
+    "|           |   `-- serde_json v1.0.157",
+    "|           |       |-- memchr v2.8.4",
+    "|           |       |-- serde_core v1.0.230",
+    "|           |       |-- itoa feature \"default\"",
+    "|           |       |   `-- itoa v1.0.19",
+    "|           |       `-- zmij feature \"default\"",
+    "|           |           `-- zmij v1.0.23",
+    "|           |-- serde_json feature \"std\"",
+    "|           |   |-- serde_json v1.0.157",
+    "|           |   |-- memchr feature \"std\"",
+    "|           |   |   |-- memchr v2.8.4",
+    "|           |   |   `-- memchr feature \"alloc\"",
+    "|           |   |       `-- memchr v2.8.4",
+    "|           |   `-- serde_core feature \"std\"",
+    "|           |       `-- serde_core v1.0.230",
+    "|           |-- windows-sys feature \"Win32_Foundation\"",
+    "|           |   |-- windows-sys v0.61.2",
+    "|           |   |   `-- windows-link v0.2.1",
+    "|           |   `-- windows-sys feature \"Win32\"",
+    "|           |       |-- windows-sys v0.61.2",
+    "|           |       `-- windows-sys feature \"Win32_Foundation\"",
+    "|           `-- windows-sys feature \"Win32_Storage_FileSystem\"",
+    "|               |-- windows-sys v0.61.2",
+    "|               `-- windows-sys feature \"Win32_Storage\"",
+    "|                   |-- windows-sys v0.61.2",
+    "|                   `-- windows-sys feature \"Win32\"",
+    "|-- base64 feature \"alloc\"",
+    "|-- tao feature \"rwh_06\"",
+    "|   `-- tao v0.38.0",
+    "|       |-- bitflags feature \"default\"",
+    "|       |-- crossbeam-channel feature \"default\"",
+    "|       |   |-- crossbeam-channel v0.5.17",
+    "|       |   |   `-- crossbeam-utils v0.8.23",
+    "|       |   `-- crossbeam-channel feature \"std\"",
+    "|       |       |-- crossbeam-channel v0.5.17",
+    "|       |       `-- crossbeam-utils feature \"std\"",
+    "|       |           `-- crossbeam-utils v0.8.23",
+    "|       |-- dpi feature \"default\"",
+    "|       |   |-- dpi v0.1.2",
+    "|       |   `-- dpi feature \"std\"",
+    "|       |       `-- dpi v0.1.2",
+    "|       |-- libc feature \"default\"",
+    "|       |   |-- libc v0.2.192",
+    "|       |   `-- libc feature \"std\"",
+    "|       |       `-- libc v0.2.192",
+    "|       |-- log feature \"default\"",
+    "|       |   `-- log v0.4.35",
+    "|       |-- parking_lot feature \"default\"",
+    "|       |   `-- parking_lot v0.12.5",
+    "|       |       |-- lock_api feature \"default\"",
+    "|       |       |   |-- lock_api v0.4.14",
+    "|       |       |   |   `-- scopeguard v1.2.0",
+    "|       |       |   `-- lock_api feature \"atomic_usize\"",
+    "|       |       |       `-- lock_api v0.4.14",
+    "|       |       `-- parking_lot_core feature \"default\"",
+    "|       |           `-- parking_lot_core v0.9.12",
+    "|       |               |-- cfg-if feature \"default\"",
+    "|       |               |-- smallvec feature \"default\"",
+    "|       |               |   `-- smallvec v1.16.7",
+    "|       |               `-- windows-link feature \"default\"",
+    "|       |                   `-- windows-link v0.2.1",
+    "|       |-- raw-window-handle feature \"default\"",
+    "|       |   `-- raw-window-handle v0.6.2",
+    "|       |-- raw-window-handle feature \"std\"",
+    "|       |   |-- raw-window-handle v0.6.2",
+    "|       |   `-- raw-window-handle feature \"alloc\"",
+    "|       |       `-- raw-window-handle v0.6.2",
+    "|       |-- unicode-segmentation feature \"default\"",
+    "|       |   `-- unicode-segmentation v1.14.0",
+    "|       |-- url feature \"default\"",
+    "|       |   |-- url v2.5.9",
+    "|       |   |   |-- form_urlencoded feature \"alloc\"",
+    "|       |   |   |   |-- form_urlencoded v1.2.3",
+    "|       |   |   |   |   `-- percent-encoding v2.3.2",
+    "|       |   |   |   `-- percent-encoding feature \"alloc\"",
+    "|       |   |   |       `-- percent-encoding v2.3.2",
+    "|       |   |   |-- percent-encoding feature \"alloc\"",
+    "|       |   |   |-- idna feature \"alloc\"",
+    "|       |   |   |   `-- idna v1.1.0",
+    "|       |   |   |       |-- smallvec feature \"const_generics\"",
+    "|       |   |   |       |   `-- smallvec v1.16.7",
+    "|       |   |   |       |-- smallvec feature \"default\"",
+    "|       |   |   |       |-- idna_adapter feature \"default\"",
+    "|       |   |   |       |   `-- idna_adapter v1.2.2",
+    "|       |   |   |       |       |-- icu_normalizer v2.4.0",
+    "|       |   |   |       |       |   |-- icu_collections v2.4.0",
+    "|       |   |   |       |       |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|       |   |   |       |       |   |   |   |-- proc-macro2 feature \"default\"",
+    "|       |   |   |       |       |   |   |   |   |-- proc-macro2 v1.0.113",
+    "|       |   |   |       |       |   |   |   |   |   `-- unicode-ident feature \"default\"",
+    "|       |   |   |       |       |   |   |   |   |       `-- unicode-ident v1.0.27",
+    "|       |   |   |       |       |   |   |   |   `-- proc-macro2 feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |   |       `-- proc-macro2 v1.0.113",
+    "|       |   |   |       |       |   |   |   |-- quote feature \"default\"",
+    "|       |   |   |       |       |   |   |   |   |-- quote v1.0.47",
+    "|       |   |   |       |       |   |   |   |   |   `-- proc-macro2 v1.0.113",
+    "|       |   |   |       |       |   |   |   |   `-- quote feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |   |       |-- quote v1.0.47",
+    "|       |   |   |       |       |   |   |   |       `-- proc-macro2 feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |   `-- syn feature \"default\"",
+    "|       |   |   |       |       |   |   |       |-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |       |   |-- proc-macro2 v1.0.113",
+    "|       |   |   |       |       |   |   |       |   |-- quote v1.0.47",
+    "|       |   |   |       |       |   |   |       |   `-- unicode-ident feature \"default\"",
+    "|       |   |   |       |       |   |   |       |-- syn feature \"clone-impls\"",
+    "|       |   |   |       |       |   |   |       |   `-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |       |-- syn feature \"derive\"",
+    "|       |   |   |       |       |   |   |       |   `-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |       |-- syn feature \"parsing\"",
+    "|       |   |   |       |       |   |   |       |   `-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |       |-- syn feature \"printing\"",
+    "|       |   |   |       |       |   |   |       |   `-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |       `-- syn feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |           |-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |           |-- proc-macro2 feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |           `-- quote feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |-- utf8_iter v1.1.0",
+    "|       |   |   |       |       |   |   |   `-- utf_types feature \"default\"",
+    "|       |   |   |       |       |   |   |       `-- utf_types v1.0.0",
+    "|       |   |   |       |       |   |   |-- potential_utf feature \"zerovec\"",
+    "|       |   |   |       |       |   |   |   `-- potential_utf v0.1.6",
+    "|       |   |   |       |       |   |   |       `-- zerovec v0.11.9",
+    "|       |   |   |       |       |   |   |           |-- yoke v0.8.4",
+    "|       |   |   |       |       |   |   |           |   |-- stable_deref_trait v1.2.1",
+    "|       |   |   |       |       |   |   |           |   |-- yoke-derive v0.8.4 (proc-macro)",
+    "|       |   |   |       |       |   |   |           |   |   |-- proc-macro2 feature \"default\"",
+    "|       |   |   |       |       |   |   |           |   |   |-- quote feature \"default\"",
+    "|       |   |   |       |       |   |   |           |   |   |-- syn feature \"default\"",
+    "|       |   |   |       |       |   |   |           |   |   |-- syn feature \"fold\"",
+    "|       |   |   |       |       |   |   |           |   |   |   `-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |           |   |   |-- syn feature \"visit\"",
+    "|       |   |   |       |       |   |   |           |   |   |   `-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |           |   |   `-- synstructure feature \"default\"",
+    "|       |   |   |       |       |   |   |           |   |       |-- synstructure v0.14.0",
+    "|       |   |   |       |       |   |   |           |   |       |   |-- proc-macro2 v1.0.113",
+    "|       |   |   |       |       |   |   |           |   |       |   |-- quote v1.0.47",
+    "|       |   |   |       |       |   |   |           |   |       |   |-- syn feature \"clone-impls\"",
+    "|       |   |   |       |       |   |   |           |   |       |   |-- syn feature \"derive\"",
+    "|       |   |   |       |       |   |   |           |   |       |   |-- syn feature \"extra-traits\"",
+    "|       |   |   |       |       |   |   |           |   |       |   |   `-- syn v3.0.12",
+    "|       |   |   |       |       |   |   |           |   |       |   |-- syn feature \"parsing\"",
+    "|       |   |   |       |       |   |   |           |   |       |   |-- syn feature \"printing\"",
+    "|       |   |   |       |       |   |   |           |   |       |   `-- syn feature \"visit\"",
+    "|       |   |   |       |       |   |   |           |   |       `-- synstructure feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |           |   |           |-- synstructure v0.14.0",
+    "|       |   |   |       |       |   |   |           |   |           |-- proc-macro2 feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |           |   |           |-- quote feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |           |   |           `-- syn feature \"proc-macro\"",
+    "|       |   |   |       |       |   |   |           |   `-- zerofrom v0.1.8",
+    "|       |   |   |       |       |   |   |           |       `-- zerofrom-derive v0.1.8 (proc-macro)",
+    "|       |   |   |       |       |   |   |           |           |-- proc-macro2 feature \"default\"",
+    "|       |   |   |       |       |   |   |           |           |-- quote feature \"default\"",
+    "|       |   |   |       |       |   |   |           |           |-- syn feature \"default\"",
+    "|       |   |   |       |       |   |   |           |           |-- syn feature \"fold\"",
+    "|       |   |   |       |       |   |   |           |           |-- syn feature \"visit\"",
+    "|       |   |   |       |       |   |   |           |           `-- synstructure feature \"default\"",
+    "|       |   |   |       |       |   |   |           |-- zerofrom v0.1.8",
+    "|       |   |   |       |       |   |   |           `-- zerovec-derive v0.11.7 (proc-macro)",
+    "|       |   |   |       |       |   |   |               |-- proc-macro2 feature \"default\"",
+    "|       |   |   |       |       |   |   |               |-- quote feature \"default\"",
+    "|       |   |   |       |       |   |   |               |-- syn feature \"default\"",
+    "|       |   |   |       |       |   |   |               `-- syn feature \"extra-traits\"",
+    "|       |   |   |       |       |   |   |-- zerovec feature \"derive\"",
+    "|       |   |   |       |       |   |   |   `-- zerovec v0.11.9",
+    "|       |   |   |       |       |   |   |-- zerovec feature \"yoke\"",
+    "|       |   |   |       |       |   |   |   `-- zerovec v0.11.9",
+    "|       |   |   |       |       |   |   |-- yoke feature \"derive\"",
+    "|       |   |   |       |       |   |   |   |-- yoke v0.8.4",
+    "|       |   |   |       |       |   |   |   |-- yoke feature \"zerofrom\"",
+    "|       |   |   |       |       |   |   |   |   `-- yoke v0.8.4",
+    "|       |   |   |       |       |   |   |   `-- zerofrom feature \"derive\"",
+    "|       |   |   |       |       |   |   |       `-- zerofrom v0.1.8",
+    "|       |   |   |       |       |   |   `-- zerofrom feature \"derive\"",
+    "|       |   |   |       |       |   |-- icu_normalizer_data v2.4.0",
+    "|       |   |   |       |       |   |-- icu_provider v2.4.0",
+    "|       |   |   |       |       |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|       |   |   |       |       |   |   |-- icu_locale_core v2.4.0",
+    "|       |   |   |       |       |   |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|       |   |   |       |       |   |   |   |-- litemap v0.8.3",
+    "|       |   |   |       |       |   |   |   |-- tinystr v0.8.5",
+    "|       |   |   |       |       |   |   |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|       |   |   |       |       |   |   |   |   `-- zerovec v0.11.9",
+    "|       |   |   |       |       |   |   |   |-- writeable v0.6.4",
+    "|       |   |   |       |       |   |   |   `-- zerovec v0.11.9",
+    "|       |   |   |       |       |   |   |-- writeable v0.6.4",
+    "|       |   |   |       |       |   |   |-- zerotrie v0.2.5",
+    "|       |   |   |       |       |   |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|       |   |   |       |       |   |   |   |-- zerofrom v0.1.8",
+    "|       |   |   |       |       |   |   |   `-- yoke feature \"derive\"",
+    "|       |   |   |       |       |   |   |-- zerovec feature \"derive\"",
+    "|       |   |   |       |       |   |   |-- yoke feature \"derive\"",
+    "|       |   |   |       |       |   |   `-- zerofrom feature \"derive\"",
+    "|       |   |   |       |       |   |-- smallvec v1.16.7",
+    "|       |   |   |       |       |   `-- zerovec v0.11.9",
+    "|       |   |   |       |       `-- icu_properties v2.4.0",
+    "|       |   |   |       |           |-- displaydoc v0.2.7 (proc-macro)",
+    "|       |   |   |       |           |-- icu_collections v2.4.0",
+    "|       |   |   |       |           |-- icu_properties_data v2.4.0",
+    "|       |   |   |       |           |-- icu_provider v2.4.0",
+    "|       |   |   |       |           |-- zerovec feature \"derive\"",
+    "|       |   |   |       |           |-- zerovec feature \"yoke\"",
+    "|       |   |   |       |           |-- icu_locale_core feature \"zerovec\"",
+    "|       |   |   |       |           |   |-- icu_locale_core v2.4.0",
+    "|       |   |   |       |           |   `-- tinystr feature \"zerovec\"",
+    "|       |   |   |       |           |       `-- tinystr v0.8.5",
+    "|       |   |   |       |           |-- zerotrie feature \"yoke\"",
+    "|       |   |   |       |           |   `-- zerotrie v0.2.5",
+    "|       |   |   |       |           `-- zerotrie feature \"zerofrom\"",
+    "|       |   |   |       |               `-- zerotrie v0.2.5",
+    "|       |   |   |       `-- utf8_iter feature \"default\"",
+    "|       |   |   |           `-- utf8_iter v1.1.0",
+    "|       |   |   `-- idna feature \"compiled_data\"",
+    "|       |   |       |-- idna v1.1.0",
+    "|       |   |       `-- idna_adapter feature \"compiled_data\"",
+    "|       |   |           |-- idna_adapter v1.2.2",
+    "|       |   |           |-- icu_normalizer feature \"compiled_data\"",
+    "|       |   |           |   |-- icu_normalizer v2.4.0",
+    "|       |   |           |   `-- icu_provider feature \"baked\"",
+    "|       |   |           |       `-- icu_provider v2.4.0",
+    "|       |   |           `-- icu_properties feature \"compiled_data\"",
+    "|       |   |               |-- icu_properties v2.4.0",
+    "|       |   |               `-- icu_provider feature \"baked\"",
+    "|       |   `-- url feature \"std\"",
+    "|       |       |-- url v2.5.9",
+    "|       |       |-- form_urlencoded feature \"std\"",
+    "|       |       |   |-- form_urlencoded v1.2.3",
+    "|       |       |   |-- form_urlencoded feature \"alloc\"",
+    "|       |       |   `-- percent-encoding feature \"std\"",
+    "|       |       |       |-- percent-encoding v2.3.2",
+    "|       |       |       `-- percent-encoding feature \"alloc\"",
+    "|       |       |-- percent-encoding feature \"std\"",
+    "|       |       `-- idna feature \"std\"",
+    "|       |           |-- idna v1.1.0",
+    "|       |           `-- idna feature \"alloc\"",
+    "|       |-- windows feature \"Win32_Devices_HumanInterfaceDevice\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   |   |-- windows-collections v0.3.2",
+    "|       |   |   |   `-- windows-core v0.62.2",
+    "|       |   |   |       |-- windows-implement v0.60.2 (proc-macro)",
+    "|       |   |   |       |   |-- proc-macro2 v1.0.113",
+    "|       |   |   |       |   |-- quote v1.0.47",
+    "|       |   |   |       |   |-- syn feature \"clone-impls\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   |       |-- proc-macro2 v1.0.113",
+    "|       |   |   |       |   |       |-- quote v1.0.47",
+    "|       |   |   |       |   |       `-- unicode-ident feature \"default\"",
+    "|       |   |   |       |   |-- syn feature \"full\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   |-- syn feature \"parsing\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   |-- syn feature \"printing\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   `-- syn feature \"proc-macro\"",
+    "|       |   |   |       |       |-- syn v2.0.119",
+    "|       |   |   |       |       |-- proc-macro2 feature \"proc-macro\"",
+    "|       |   |   |       |       `-- quote feature \"proc-macro\"",
+    "|       |   |   |       |-- windows-interface v0.59.3 (proc-macro)",
+    "|       |   |   |       |   |-- proc-macro2 v1.0.113",
+    "|       |   |   |       |   |-- quote v1.0.47",
+    "|       |   |   |       |   |-- syn feature \"clone-impls\"",
+    "|       |   |   |       |   |-- syn feature \"full\"",
+    "|       |   |   |       |   |-- syn feature \"parsing\"",
+    "|       |   |   |       |   |-- syn feature \"printing\"",
+    "|       |   |   |       |   `-- syn feature \"proc-macro\"",
+    "|       |   |   |       |-- windows-link v0.2.1",
+    "|       |   |   |       |-- windows-result v0.4.1",
+    "|       |   |   |       |   `-- windows-link v0.2.1",
+    "|       |   |   |       `-- windows-strings v0.5.1",
+    "|       |   |   |           `-- windows-link v0.2.1",
+    "|       |   |   |-- windows-core v0.62.2",
+    "|       |   |   |-- windows-future v0.3.2",
+    "|       |   |   |   |-- windows-core v0.62.2",
+    "|       |   |   |   |-- windows-link v0.2.1",
+    "|       |   |   |   `-- windows-threading v0.2.1",
+    "|       |   |   |       `-- windows-link v0.2.1",
+    "|       |   |   `-- windows-numerics v0.3.1",
+    "|       |   |       |-- windows-core v0.62.2",
+    "|       |   |       `-- windows-link v0.2.1",
+    "|       |   `-- windows feature \"Win32_Devices\"",
+    "|       |       |-- windows v0.62.2",
+    "|       |       `-- windows feature \"Win32\"",
+    "|       |           |-- windows v0.62.2",
+    "|       |           `-- windows feature \"Win32_Foundation\"",
+    "|       |               |-- windows v0.62.2",
+    "|       |               `-- windows feature \"Win32\"",
+    "|       |-- windows feature \"Win32_Foundation\"",
+    "|       |-- windows feature \"Win32_Globalization\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32\"",
+    "|       |-- windows feature \"Win32_Graphics_Dwm\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_Graphics\"",
+    "|       |       |-- windows v0.62.2",
+    "|       |       `-- windows feature \"Win32\"",
+    "|       |-- windows feature \"Win32_Graphics_Gdi\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_Graphics\"",
+    "|       |-- windows feature \"Win32_System_Com\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |       |-- windows v0.62.2",
+    "|       |       `-- windows feature \"Win32\"",
+    "|       |-- windows feature \"Win32_System_Com_StructuredStorage\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System_Com\"",
+    "|       |-- windows feature \"Win32_System_DataExchange\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_Diagnostics_Debug\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System_Diagnostics\"",
+    "|       |       |-- windows v0.62.2",
+    "|       |       `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_LibraryLoader\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_Memory\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_Ole\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_Registry\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_SystemInformation\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_SystemServices\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_Threading\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_System_WindowsProgramming\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_System\"",
+    "|       |-- windows feature \"Win32_UI_Accessibility\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI\"",
+    "|       |       |-- windows v0.62.2",
+    "|       |       `-- windows feature \"Win32\"",
+    "|       |-- windows feature \"Win32_UI_Controls\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI\"",
+    "|       |-- windows feature \"Win32_UI_HiDpi\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI\"",
+    "|       |-- windows feature \"Win32_UI_Input_Ime\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI_Input\"",
+    "|       |       |-- windows v0.62.2",
+    "|       |       `-- windows feature \"Win32_UI\"",
+    "|       |-- windows feature \"Win32_UI_Input_KeyboardAndMouse\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI_Input\"",
+    "|       |-- windows feature \"Win32_UI_Input_Pointer\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI_Input\"",
+    "|       |-- windows feature \"Win32_UI_Input_Touch\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI_Input\"",
+    "|       |-- windows feature \"Win32_UI_Shell\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI\"",
+    "|       |-- windows feature \"Win32_UI_TextServices\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI\"",
+    "|       |-- windows feature \"Win32_UI_WindowsAndMessaging\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"Win32_UI\"",
+    "|       |-- windows feature \"default\"",
+    "|       |   |-- windows v0.62.2",
+    "|       |   `-- windows feature \"std\"",
+    "|       |       |-- windows v0.62.2",
+    "|       |       |-- windows-collections feature \"std\"",
+    "|       |       |   |-- windows-collections v0.3.2",
+    "|       |       |   `-- windows-core feature \"std\"",
+    "|       |       |       |-- windows-core v0.62.2",
+    "|       |       |       |-- windows-result feature \"std\"",
+    "|       |       |       |   `-- windows-result v0.4.1",
+    "|       |       |       `-- windows-strings feature \"std\"",
+    "|       |       |           `-- windows-strings v0.5.1",
+    "|       |       |-- windows-core feature \"std\"",
+    "|       |       |-- windows-future feature \"std\"",
+    "|       |       |   |-- windows-future v0.3.2",
+    "|       |       |   `-- windows-core feature \"std\"",
+    "|       |       `-- windows-numerics feature \"std\"",
+    "|       |           |-- windows-numerics v0.3.1",
+    "|       |           `-- windows-core feature \"std\"",
+    "|       |-- windows-core feature \"default\"",
+    "|       |   |-- windows-core v0.62.2",
+    "|       |   `-- windows-core feature \"std\"",
+    "|       `-- windows-version feature \"default\"",
+    "|           `-- windows-version v0.1.7",
+    "|               `-- windows-link v0.2.1",
+    "|-- windows-sys feature \"Win32_Foundation\"",
+    "|-- windows-sys feature \"Win32_UI_Controls_Dialogs\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_UI_Controls\"",
+    "|       |-- windows-sys v0.61.2",
+    "|       `-- windows-sys feature \"Win32_UI\"",
+    "|           |-- windows-sys v0.61.2",
+    "|           `-- windows-sys feature \"Win32\"",
+    "|-- windows-sys feature \"Win32_UI_WindowsAndMessaging\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_UI\"",
+    "`-- wry feature \"os-webview\"",
+    "    |-- wry v0.58.2",
+    "    |   |-- dpi feature \"default\"",
+    "    |   |-- raw-window-handle feature \"default\"",
+    "    |   |-- raw-window-handle feature \"std\"",
+    "    |   |-- windows feature \"Win32_Foundation\"",
+    "    |   |-- windows feature \"Win32_Globalization\"",
+    "    |   |-- windows feature \"Win32_Graphics_Gdi\"",
+    "    |   |-- windows feature \"Win32_System_Com\"",
+    "    |   |-- windows feature \"Win32_System_Com_StructuredStorage\"",
+    "    |   |-- windows feature \"Win32_System_LibraryLoader\"",
+    "    |   |-- windows feature \"Win32_System_Ole\"",
+    "    |   |-- windows feature \"Win32_System_SystemInformation\"",
+    "    |   |-- windows feature \"Win32_System_SystemServices\"",
+    "    |   |-- windows feature \"Win32_UI_HiDpi\"",
+    "    |   |-- windows feature \"Win32_UI_Input\"",
+    "    |   |-- windows feature \"Win32_UI_Input_KeyboardAndMouse\"",
+    "    |   |-- windows feature \"Win32_UI_Shell\"",
+    "    |   |-- windows feature \"Win32_UI_WindowsAndMessaging\"",
+    "    |   |-- windows feature \"default\"",
+    "    |   |-- windows-core feature \"default\"",
+    "    |   |-- windows-version feature \"default\"",
+    "    |   |-- cookie feature \"default\"",
+    "    |   |   `-- cookie v0.18.4",
+    "    |   |       |-- time feature \"formatting\"",
+    "    |   |       |   |-- time v0.3.55",
+    "    |   |       |   |   |-- powerfmt v0.2.1",
+    "    |   |       |   |   |-- deranged feature \"default\"",
+    "    |   |       |   |   |   `-- deranged v0.5.9",
+    "    |   |       |   |   |-- num-conv feature \"default\"",
+    "    |   |       |   |   |   `-- num-conv v0.2.2",
+    "    |   |       |   |   |-- time-core feature \"default\"",
+    "    |   |       |   |   |   `-- time-core v0.1.9",
+    "    |   |       |   |   `-- time-macros feature \"default\"",
+    "    |   |       |   |       `-- time-macros v0.2.32 (proc-macro)",
+    "    |   |       |   |           |-- num-conv feature \"default\"",
+    "    |   |       |   |           |   `-- num-conv v0.2.2",
+    "    |   |       |   |           `-- time-core feature \"default\"",
+    "    |   |       |   |               `-- time-core v0.1.9",
+    "    |   |       |   |-- time feature \"std\"",
+    "    |   |       |   |   |-- time v0.3.55",
+    "    |   |       |   |   `-- time feature \"alloc\"",
+    "    |   |       |   |       `-- time v0.3.55",
+    "    |   |       |   `-- time-macros feature \"formatting\"",
+    "    |   |       |       `-- time-macros v0.2.32 (proc-macro)",
+    "    |   |       |-- time feature \"macros\"",
+    "    |   |       |   `-- time v0.3.55",
+    "    |   |       |-- time feature \"parsing\"",
+    "    |   |       |   |-- time v0.3.55",
+    "    |   |       |   `-- time-macros feature \"parsing\"",
+    "    |   |       |       `-- time-macros v0.2.32 (proc-macro)",
+    "    |   |       `-- time feature \"std\"",
+    "    |   |       [build-dependencies]",
+    "    |   |       `-- version_check feature \"default\"",
+    "    |   |-- dunce feature \"default\"",
+    "    |   |   `-- dunce v1.0.5",
+    "    |   |-- http feature \"default\"",
+    "    |   |   |-- http v1.6.0",
+    "    |   |   |   |-- itoa feature \"default\"",
+    "    |   |   |   `-- bytes feature \"default\"",
+    "    |   |   |       |-- bytes v1.12.2",
+    "    |   |   |       `-- bytes feature \"std\"",
+    "    |   |   |           `-- bytes v1.12.2",
+    "    |   |   `-- http feature \"std\"",
+    "    |   |       `-- http v1.6.0",
+    "    |   |-- thiserror feature \"default\"",
+    "    |   |   |-- thiserror v2.0.27",
+    "    |   |   |   `-- thiserror-impl feature \"default\"",
+    "    |   |   |       `-- thiserror-impl v2.0.27 (proc-macro)",
+    "    |   |   |           |-- proc-macro2 feature \"default\"",
+    "    |   |   |           |-- unicode-ident feature \"default\"",
+    "    |   |   |           |-- quote feature \"default\"",
+    "    |   |   |           `-- syn feature \"default\"",
+    "    |   |   `-- thiserror feature \"std\"",
+    "    |   |       `-- thiserror v2.0.27",
+    "    |   `-- webview2-com feature \"default\"",
+    "    |       `-- webview2-com v0.39.1",
+    "    |           |-- windows feature \"Win32_Foundation\"",
+    "    |           |-- windows feature \"Win32_Globalization\"",
+    "    |           |-- windows feature \"Win32_System_Com\"",
+    "    |           |-- windows feature \"Win32_System_Ole\"",
+    "    |           |-- windows feature \"Win32_System_Variant\"",
+    "    |           |   |-- windows v0.62.2",
+    "    |           |   `-- windows feature \"Win32_System\"",
+    "    |           |-- windows feature \"Win32_System_WinRT\"",
+    "    |           |   |-- windows v0.62.2",
+    "    |           |   `-- windows feature \"Win32_System\"",
+    "    |           |-- windows feature \"Win32_UI_WindowsAndMessaging\"",
+    "    |           |-- windows feature \"default\"",
+    "    |           |-- windows-core feature \"default\"",
+    "    |           |-- webview2-com-macros feature \"default\"",
+    "    |           |   `-- webview2-com-macros v0.8.1 (proc-macro)",
+    "    |           |       |-- proc-macro2 feature \"default\"",
+    "    |           |       |-- quote feature \"default\"",
+    "    |           |       |-- syn feature \"default\"",
+    "    |           |       |   |-- syn v2.0.119",
+    "    |           |       |   |-- syn feature \"clone-impls\"",
+    "    |           |       |   |-- syn feature \"derive\"",
+    "    |           |       |   |   `-- syn v2.0.119",
+    "    |           |       |   |-- syn feature \"parsing\"",
+    "    |           |       |   |-- syn feature \"printing\"",
+    "    |           |       |   `-- syn feature \"proc-macro\"",
+    "    |           |       `-- syn feature \"full\"",
+    "    |           `-- webview2-com-sys feature \"default\"",
+    "    |               `-- webview2-com-sys v0.39.1",
+    "    |                   |-- windows feature \"Win32_Foundation\"",
+    "    |                   |-- windows feature \"Win32_Globalization\"",
+    "    |                   |-- windows feature \"Win32_System_Com\"",
+    "    |                   |-- windows feature \"Win32_System_Ole\"",
+    "    |                   |-- windows feature \"Win32_System_Variant\"",
+    "    |                   |-- windows feature \"Win32_System_WinRT\"",
+    "    |                   |-- windows feature \"Win32_UI_WindowsAndMessaging\"",
+    "    |                   |-- windows feature \"default\"",
+    "    |                   `-- windows-core feature \"default\"",
+    "    |                   [build-dependencies]",
+    "    |                   `-- thiserror feature \"default\"",
+    "    |                       |-- thiserror v2.0.27",
+    "    |                       |   `-- thiserror-impl feature \"default\"",
+    "    |                       `-- thiserror feature \"std\"",
+    "    |                           `-- thiserror v2.0.27",
+    "    |-- wry feature \"javascriptcore-rs\"",
+    "    |   `-- wry v0.58.2",
+    "    |-- wry feature \"soup3\"",
+    "    |   `-- wry v0.58.2",
+    "    |-- wry feature \"webkit2gtk\"",
+    "    |   `-- wry v0.58.2",
+    "    `-- wry feature \"webkit2gtk-sys\"",
+    "        `-- wry v0.58.2"
+  ],
+  "packages": [
+    {
+      "package": "adler2 v2.0.1",
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "ascii v1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "d92bec98840b8f03a5ff5413de5293bfcd8bf96467cf5452609f939ec6f5de16",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2023-0015",
+          ">= 0.9.3"
+        ]
+      ]
+    },
+    {
+      "package": "base64 v0.22.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc"
+      ],
+      "archiveSha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2017-0004",
+          ">= 0.5.2"
+        ]
+      ]
+    },
+    {
+      "package": "bitflags v2.13.3",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3b5a669bcc736fea33ebf6dd91582933f8a3a409fec6b08e0a36d401736a86a6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "block-buffer v0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "bytes v1.12.2",
+      "license": "MIT",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0007",
+          ">= 1.11.1"
+        ]
+      ]
+    },
+    {
+      "package": "cfg-if v1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "chunked_transfer v1.6.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "ca88cad621b9f8599c2654cdff6ac6b9bf737c51afbc9170b2c5be8665ba7658",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "cookie v0.18.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2017-0005",
+          ">= 0.7.6"
+        ],
+        [
+          "RUSTSEC-2026-0594",
+          ">= 0.18.3"
+        ]
+      ]
+    },
+    {
+      "package": "cpufeatures v0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "crc32fast v1.5.6",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "crossbeam-channel v0.5.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "98b0cc327b5bc766e7fda9c9260cc0fa81b43a8e240440422dff70788e3f9ef1",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0052",
+          ">= 0.4.4"
+        ],
+        [
+          "RUSTSEC-2022-0019",
+          ">= 0.4.3"
+        ],
+        [
+          "RUSTSEC-2025-0024",
+          ">= 0.5.15"
+        ]
+      ]
+    },
+    {
+      "package": "crossbeam-utils v0.8.23",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2022-0041",
+          ">= 0.8.7"
+        ]
+      ]
+    },
+    {
+      "package": "crypto-common v0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "deranged v0.5.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "digest v0.10.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "block-buffer",
+        "core-api",
+        "default"
+      ],
+      "archiveSha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "displaydoc v0.2.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "dpi v0.1.2",
+      "license": "Apache-2.0 AND MIT",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "dunce v1.0.5",
+      "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "fdeflate v0.3.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "flate2 v1.1.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "any_impl",
+        "default",
+        "miniz_oxide",
+        "rust_backend"
+      ],
+      "archiveSha256": "843fba2746e448b37e26a819579957415c8cef339bf08564fe8b7ddbd959573c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "form_urlencoded v1.2.3",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "generic-array v0.14.7",
+      "license": "MIT",
+      "features": [
+        "more_lengths"
+      ],
+      "archiveSha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0146",
+          ">= 0.13.3"
+        ]
+      ]
+    },
+    {
+      "package": "getrandom v0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "http v1.6.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2019-0033",
+          ">= 0.1.20"
+        ],
+        [
+          "RUSTSEC-2019-0034",
+          ">= 0.1.20"
+        ]
+      ]
+    },
+    {
+      "package": "httpdate v1.0.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_collections v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "fe090a42a0d3140fed8c63263ed1fecc02422cb2f4bfe55cd8de2de1b8e105dd",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_locale_core v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "zerovec"
+      ],
+      "archiveSha256": "25d29b57c17c6528d0dc4c2141cfa2d08200465acb537a3909c8b9b8a4a984c0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_normalizer v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "compiled_data"
+      ],
+      "archiveSha256": "404a3b8c486f205c87fe7f23ab6894d84a4ad76d6e4671ae1981ba7def87c599",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_normalizer_data v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "20f0088bfb7441f7a37fa0c9e20cb1e9cba1cac6b9ce8cd2a6dc44294f8e8cbc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_properties v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "compiled_data"
+      ],
+      "archiveSha256": "2ea83d991c56158f7cf898bf86436c1dfe7c07ee82fe88951f2695c9f37a379f",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_properties_data v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "b98f29af82d02b163fe50161388350e743bb3107cc8e8c2f7314cb505faddfcf",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_provider v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "baked"
+      ],
+      "archiveSha256": "413099315636c588ee8f011190b329b971a09a8fae9d157e01dcae8379468514",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "idna v1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "compiled_data",
+        "std"
+      ],
+      "archiveSha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2024-0421",
+          ">= 1.0.0"
+        ]
+      ]
+    },
+    {
+      "package": "idna_adapter v1.2.2",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "compiled_data"
+      ],
+      "archiveSha256": "cb68373c0d6620ef8105e855e7745e18b0d00d3bdb07fb532e434244cdb9a714",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "itoa v1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "libc v0.2.192",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "litemap v0.8.3",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "lock_api v0.4.14",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "atomic_usize",
+        "default"
+      ],
+      "archiveSha256": "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0070",
+          ">= 0.4.2"
+        ]
+      ]
+    },
+    {
+      "package": "log v0.4.35",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "memchr v2.8.4",
+      "license": "Unlicense OR MIT",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "miniz_oxide v0.8.9",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "features": [
+        "default",
+        "simd",
+        "simd-adler32",
+        "with-alloc"
+      ],
+      "archiveSha256": "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "num-conv v0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "parking_lot v0.12.5",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "parking_lot_core v0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "percent-encoding v2.3.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "png v0.18.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "potential_utf v0.1.6",
+      "license": "Unicode-3.0",
+      "features": [
+        "zerovec"
+      ],
+      "archiveSha256": "d83eb9bc6d8e5cf568e7a1101d60ee05e81ed50ea106026f3d18deeb046d7661",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "powerfmt v0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "proc-macro2 v1.0.113",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "archiveSha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "quote v1.0.47",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "archiveSha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "raw-window-handle v0.6.2",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "scopeguard v1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "serde_core v1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "serde_json v1.0.157",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "arbitrary_precision",
+        "std"
+      ],
+      "archiveSha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0649",
+          ">= 1.0.157"
+        ],
+        [
+          "RUSTSEC-2026-0650",
+          ">= 1.0.157"
+        ],
+        [
+          "RUSTSEC-2026-0659",
+          ">= 1.0.156"
+        ]
+      ]
+    },
+    {
+      "package": "sha2 v0.10.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2021-0100",
+          ">= 0.9.8"
+        ]
+      ]
+    },
+    {
+      "package": "simd-adler32 v0.3.10",
+      "license": "MIT",
+      "features": [
+        "const-generics",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "smallvec v1.16.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "const_generics"
+      ],
+      "archiveSha256": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2018-0003",
+          ">= 0.6.3"
+        ],
+        [
+          "RUSTSEC-2018-0018",
+          ">= 0.6.13"
+        ],
+        [
+          "RUSTSEC-2019-0009",
+          ">= 0.6.10"
+        ],
+        [
+          "RUSTSEC-2019-0012",
+          ">= 0.6.10"
+        ],
+        [
+          "RUSTSEC-2021-0003",
+          ">= 1.6.1"
+        ]
+      ]
+    },
+    {
+      "package": "stable_deref_trait v1.2.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "syn v2.0.119",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "clone-impls",
+        "default",
+        "derive",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro"
+      ],
+      "archiveSha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "syn v3.0.12",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "clone-impls",
+        "default",
+        "derive",
+        "extra-traits",
+        "fold",
+        "parsing",
+        "printing",
+        "proc-macro",
+        "visit"
+      ],
+      "archiveSha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "synstructure v0.14.0",
+      "license": "MIT",
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "archiveSha256": "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "tao v0.38.0",
+      "license": "Apache-2.0",
+      "features": [
+        "rwh_06"
+      ],
+      "archiveSha256": "018765afffb658648fbdfa825af8f117ceee0499296811802d8359663932e7b7",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0717",
+          ">= 0.37.2"
+        ]
+      ]
+    },
+    {
+      "package": "thiserror v2.0.27",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "thiserror-impl v2.0.27",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "time v0.3.55",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "formatting",
+        "macros",
+        "parsing",
+        "std"
+      ],
+      "archiveSha256": "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0071",
+          ">= 0.2.23"
+        ],
+        [
+          "RUSTSEC-2026-0009",
+          ">= 0.3.47"
+        ]
+      ]
+    },
+    {
+      "package": "time-core v0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "time-macros v0.2.32",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "formatting",
+        "parsing"
+      ],
+      "archiveSha256": "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "tiny_http v0.12.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "22826deb6e42ee87fd85d2a0a786edcfe5038beadc483f9ad4b5c51dba37e215",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0031",
+          ">= 0.8.0"
+        ],
+        [
+          "RUSTSEC-2026-0729",
+          ">= 0.12.2"
+        ],
+        [
+          "RUSTSEC-2026-0730",
+          ">= 0.12.2"
+        ]
+      ]
+    },
+    {
+      "package": "tinystr v0.8.5",
+      "license": "Unicode-3.0",
+      "features": [
+        "zerovec"
+      ],
+      "archiveSha256": "abc840c238154d58f9e86b2792261edfde565a17696e1cda1a449de27979801a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "typenum v1.20.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "unicode-ident v1.0.27",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "features": [],
+      "archiveSha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "unicode-segmentation v1.14.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "url v2.5.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0592",
+          ">= 2.5.9"
+        ]
+      ]
+    },
+    {
+      "package": "utf8_iter v1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "utf_types v1.0.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "version_check v0.9.5",
+      "license": "MIT/Apache-2.0",
+      "features": [],
+      "archiveSha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "webview2-com v0.39.1",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "3f89fca7a704cee10dcb3654c1dbb8941d1783132f1917358af75bec37a7d7e6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "webview2-com-macros v0.8.1",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "67a921c1b6914c367b2b823cd4cde6f96beec77d30a939c8199bb377cf9b9b54",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "webview2-com-sys v0.39.1",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "b3a07132775117d6065853d9d1178157b8c90e228de47129d6bce2c7edebedfb",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows v0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "Win32",
+        "Win32_Devices",
+        "Win32_Devices_HumanInterfaceDevice",
+        "Win32_Foundation",
+        "Win32_Globalization",
+        "Win32_Graphics",
+        "Win32_Graphics_Dwm",
+        "Win32_Graphics_Gdi",
+        "Win32_System",
+        "Win32_System_Com",
+        "Win32_System_Com_StructuredStorage",
+        "Win32_System_DataExchange",
+        "Win32_System_Diagnostics",
+        "Win32_System_Diagnostics_Debug",
+        "Win32_System_LibraryLoader",
+        "Win32_System_Memory",
+        "Win32_System_Ole",
+        "Win32_System_Registry",
+        "Win32_System_SystemInformation",
+        "Win32_System_SystemServices",
+        "Win32_System_Threading",
+        "Win32_System_Variant",
+        "Win32_System_WinRT",
+        "Win32_System_WindowsProgramming",
+        "Win32_UI",
+        "Win32_UI_Accessibility",
+        "Win32_UI_Controls",
+        "Win32_UI_HiDpi",
+        "Win32_UI_Input",
+        "Win32_UI_Input_Ime",
+        "Win32_UI_Input_KeyboardAndMouse",
+        "Win32_UI_Input_Pointer",
+        "Win32_UI_Input_Touch",
+        "Win32_UI_Shell",
+        "Win32_UI_TextServices",
+        "Win32_UI_WindowsAndMessaging",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2022-0008",
+          ">= 0.32.0"
+        ]
+      ]
+    },
+    {
+      "package": "windows-collections v0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "23b2d95af1a8a14a3c7367e1ed4fc9c20e0a26e79551b1454d72583c97cc6610",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-core v0.62.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-future v0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-implement v0.60.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "windows-interface v0.59.3",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "windows-link v0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-numerics v0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-result v0.4.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-strings v0.5.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-sys v0.61.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "Win32",
+        "Win32_Foundation",
+        "Win32_Storage",
+        "Win32_Storage_FileSystem",
+        "Win32_UI",
+        "Win32_UI_Controls",
+        "Win32_UI_Controls_Dialogs",
+        "Win32_UI_WindowsAndMessaging"
+      ],
+      "archiveSha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-threading v0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-version v0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "e4060a1da109b9d0326b7262c8e12c84df67cc0dbc9e33cf49e01ccc2eb63631",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "writeable v0.6.4",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "wry v0.58.2",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "javascriptcore-rs",
+        "os-webview",
+        "soup3",
+        "webkit2gtk",
+        "webkit2gtk-sys"
+      ],
+      "archiveSha256": "a9fadb3ce0a4ec6f7acddf364af8bbf14f5a1e532e5d5eed3b8141cdd3b3a774",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "yoke v0.8.4",
+      "license": "Unicode-3.0",
+      "features": [
+        "derive",
+        "zerofrom"
+      ],
+      "archiveSha256": "417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "yoke-derive v0.8.4",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "zerofrom v0.1.8",
+      "license": "Unicode-3.0",
+      "features": [
+        "derive"
+      ],
+      "archiveSha256": "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "zerofrom-derive v0.1.8",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "zerotrie v0.2.5",
+      "license": "Unicode-3.0",
+      "features": [
+        "yoke",
+        "zerofrom"
+      ],
+      "archiveSha256": "4ea269c3bd32f0a32c321907a2ae912ba6f4649bb0fc764a15627e99a7095a3f",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "zerovec v0.11.9",
+      "license": "Unicode-3.0",
+      "features": [
+        "derive",
+        "yoke"
+      ],
+      "archiveSha256": "f58a2799cfe9a1670c7ea8edbd52ef8edb93cb37a7f83bf31ba9e35d9dae6a40",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2024-0347",
+          ">= 0.10.4"
+        ]
+      ]
+    },
+    {
+      "package": "zerovec-derive v0.11.7",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": [
+        [
+          "RUSTSEC-2024-0346",
+          ">= 0.10.3"
+        ]
+      ]
+    },
+    {
+      "package": "zmij v1.0.23",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    }
+  ],
+  "format": "utm.dependencies.2",
+  "rustsec": "3231c6234257742c4c9db43aa07cf9eaad7f9279",
+  "archiveSha256": "3cab603cb9b184d0b48b44bed1bd4cbf346a699182adffa58bd12a039975a16d",
+  "scope": "locked production and build features, excluding tests and the acceptance harness"
+}

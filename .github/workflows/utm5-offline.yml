@@ -1,0 +1,170 @@
+name: UTM 5 offline verification
+on:
+  workflow_call:
+    inputs:
+      descriptor_sha256:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      descriptor_sha256:
+        description: Independently reviewed SHA-256 of scripts/utm5-release/candidate.json
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            binary: target/release/utm.exe
+            target: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04
+            binary: target/release/utm
+            target: x86_64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 85
+    env:
+      CARGO_BUILD_JOBS: 1
+      RUST_TEST_THREADS: 1
+      PYTHONDONTWRITEBYTECODE: 1
+      PYTHONUTF8: 1
+      UEM_TEST_NO_GLOBAL_UEFN_PROBE: 1
+    defaults:
+      run:
+        working-directory: next
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Match the exact reviewed checkout and every source manifest entry
+        shell: bash
+        env:
+          REVIEWED_DESCRIPTOR: ${{ inputs.descriptor_sha256 }}
+        run: |
+          set -eu
+          python -B ../scripts/utm5-release/check_dispatch.py --descriptor-sha256 "$REVIEWED_DESCRIPTOR"
+          python -B -m unittest discover -s ../scripts/utm5-release -p test_windows_manual.py
+          python -B -m unittest discover -s ../scripts/utm5-release -p test_manual.py
+          python -B -m unittest discover -s ../scripts/utm5-release -p test_phase_review.py
+      - name: Resolve the reviewed compiler for this disposable runner
+        run: |
+          rustup toolchain install 1.101.0 --profile minimal
+          rustup override set 1.101.0
+          rustc -vV
+      - name: Fetch only the locked inputs for this target and check the production features
+        shell: bash
+        run: |
+          set -eu
+          target=$(rustc -vV | sed -n 's/^host: //p' | tr -d '\r')
+          for input in Cargo.toml desktop/Cargo.toml studio/Cargo.toml; do
+            cargo fetch --locked --target "$target" --manifest-path "$input"
+          done
+          python -B tests/locked_graph.py "$target"
+          python -B launch/pass-review/workflow/test_agent_review.py
+          echo "CARGO_NET_OFFLINE=true" >> "$GITHUB_ENV"
+      - run: cargo test --locked --release
+      - run: python tests/build_paths.py
+      - run: python release_build.py cli
+      - run: python tests/offline.py ${{ matrix.binary }}
+      - run: python tests/skill.py ${{ matrix.binary }}
+      - run: python tests/tagged_preset.py --cli ${{ matrix.binary }}
+      - run: python tests/tagged_matrix.py ${{ matrix.binary }}
+      - run: python tests/tagged_icons.py
+      - run: python tests/parity_inventory.py
+      - run: python tests/notices.py
+      - run: python tests/linux_distribution.py
+      - run: python tests/parity.py ${{ matrix.binary }}
+      - run: python tests/catalog.py ${{ matrix.binary }}
+      - run: python tests/sync.py ${{ matrix.binary }}
+      - run: python tests/tagged_validation.py --offline --cli ${{ matrix.binary }}
+      - run: python tests/replay.py --cli ${{ matrix.binary }}
+      - run: python tests/editor_script.py
+      - run: python tests/agent.py ${{ matrix.binary }}
+      - run: python -B tests/catalog_review.py ${{ matrix.binary }}
+      - run: python tests/recovery.py ${{ matrix.binary }}
+      - run: python tests/guide_history.py
+      - run: python tests/tagged_backup.py --verify
+      - if: runner.os == 'Windows'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '26'
+      - if: runner.os == 'Windows'
+        run: python tests/portable.py target/release/utm.exe
+      - if: runner.os == 'Windows'
+        run: ./bench.ps1 target/release/utm.exe
+      - run: cargo test --lib --manifest-path desktop/Cargo.toml --locked
+      - if: runner.os == 'Linux'
+        name: System GTK and WebKit development libraries for this disposable runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev \
+            xvfb xauth dbus-daemon weston fonts-dejavu-core python3-gi gir1.2-atspi-2.0 at-spi2-core xdotool \
+            imagemagick desktop-file-utils libglib2.0-bin bubblewrap xdg-dbus-proxy
+          pkg-config --modversion gtk+-3.0 webkit2gtk-4.1 javascriptcoregtk-4.1 libsoup-3.0
+          python bench_linux.py target/release/utm
+      - run: cargo test --manifest-path studio/Cargo.toml --locked
+      - run: cargo build --manifest-path studio/Cargo.toml --locked --features acceptance
+      - if: runner.os == 'Linux'
+        name: Real embedded interface on virtual X11
+        run: |
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1600x1050x24' \
+            python3 tests/linux_studio.py studio/target/debug/utm-desktop --backend x11 --out target/x11 --all
+      - if: runner.os == 'Linux'
+        name: Real embedded interface under a headless Wayland compositor
+        run: dbus-run-session -- sh tests/wayland.sh studio/target/debug/utm-desktop target/wayland --all
+      - if: runner.os == 'Windows'
+        name: Windows host, isolated fixtures and layout receipts
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference=$true
+          $modes=@(python tests/studio_modes.py windows)
+          if(!$modes.Count){throw 'Missing Windows acceptance inventory'}
+          foreach($mode in $modes){
+            $file=if($mode -eq 'ui'){'home'}else{'--example'}
+            ./studio/capture.ps1 -Mode $mode -File $file -Name "ci-$mode" -Timeout 75
+          }
+      - run: python release_build.py studio
+      - name: Recheck source, verify the built pair and exercise rollback after relocation
+        shell: bash
+        env:
+          REVIEWED_DESCRIPTOR: ${{ inputs.descriptor_sha256 }}
+          EXPECTED_TARGET: ${{ matrix.target }}
+        run: |
+          set -eu
+          python -B package_native.py
+          python -B ../scripts/utm5-release/check_dispatch.py --descriptor-sha256 "$REVIEWED_DESCRIPTOR" --native "$EXPECTED_TARGET"
+          python -B tests/native_pair.py
+      - if: runner.os == 'Linux' && github.event_name == 'push'
+        name: Reproduce the Linux download and exercise its menu, CLI, agent and displays
+        env:
+          REVIEWED_DESCRIPTOR: ${{ inputs.descriptor_sha256 }}
+          RUSTUP_TOOLCHAIN: '1.101.0'
+        run: |
+          /usr/bin/python3 -B ../scripts/utm5-release/ci_linux.py
+      - if: runner.os == 'Linux' && github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: utm5-verified-linux-${{ github.sha }}
+          path: next/target/checked-download/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+      - if: runner.os == 'Windows'
+        name: Confirm MSVC static linkage and test the compatibility handoff
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference=$true
+          if(!(rustc -vV | Select-String 'host: x86_64-pc-windows-msvc')){throw 'Unexpected CI target'}
+          if(Test-Path -LiteralPath studio/target/release/WebView2Loader.dll){throw 'MSVC must use the linked loader'}
+          node tests/bridge_receipts.cjs
+          node tests/legacy_config.cjs
+          node tests/payload.cjs
+          node tests/authorization.cjs
+          python tests/handoff.py

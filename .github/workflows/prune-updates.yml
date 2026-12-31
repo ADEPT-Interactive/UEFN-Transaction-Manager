@@ -25,6 +25,10 @@ jobs:
         with:
           node-version-file: '.node-version'
           cache: npm
+      - name: Restrict legacy cleanup to published 4.x versions
+        env:
+          VERSION: ${{ inputs.version }}
+        run: node scripts/legacy-release-guard.mjs prune "$VERSION"
       - run: npm ci
       - name: Verify current payload and prune obsolete R2 files
         env:

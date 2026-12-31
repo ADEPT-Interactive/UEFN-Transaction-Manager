@@ -1,0 +1,51 @@
+#!/bin/sh
+set -eu
+fail() {
+    printf '%s\n' "UEFN Transaction Manager: $*" >&2
+    exit 1
+}
+here=$(dirname "$(readlink -f -- "$0")")
+[ "$(uname -sm)" = "Linux x86_64" ] || fail 'Requires x86-64 GNU/Linux.'
+[ "$(id -u)" != 0 ] || fail 'Run as your normal desktop user.'
+[ -x "$here/native/utm-desktop" ] || fail 'Missing or non-executable utm-desktop. Extract the original tar.xz with permissions preserved.'
+version=$(getconf GNU_LIBC_VERSION 2>/dev/null) || fail 'GNU libc is required.'
+case "$version" in
+  'glibc '*) ;;
+  *) fail 'GNU libc is required.' ;;
+esac
+if ! printf '%s\n' 2.34 "${version#glibc }" | sort -VC; then
+    fail 'Requires glibc 2.34 or later. Use a compatible distribution.'
+fi
+hint='Debian 13: libwebkit2gtk-4.1-0 libjavascriptcoregtk-4.1-0 libgtk-3-0t64 libsoup-3.0-0. Arch/CachyOS: webkit2gtk-4.1 gtk3 libsoup3. See README.md.'
+check() {
+    status=0
+    report=$(LC_ALL=C ldd -r "$1" 2>&1) || status=$?
+    if [ "$status" != 0 ] || printf '%s\n' "$report" | grep -Eq 'not found|undefined symbol|cannot open'; then
+        if printf '%s\n' "$report" | grep -Eq 'not found|cannot open'; then
+            printf '%s\n' "$report" | grep -E 'not found|cannot open' >&2
+        else
+            printf '%s\n' "$report" | grep 'undefined symbol' | head -n 5 >&2
+        fi
+        fail "Unresolved runtime for ${1##*/}. $hint"
+    fi
+}
+check "$here/native/utm-desktop"
+helpers=
+for dir in /usr/lib/x86_64-linux-gnu/webkit2gtk-4.1 /usr/lib/webkit2gtk-4.1 /usr/libexec/webkit2gtk-4.1; do
+    if [ -x "$dir/WebKitNetworkProcess" ] && [ -x "$dir/WebKitWebProcess" ]; then
+        helpers=$dir
+        break
+    fi
+done
+[ -n "$helpers" ] || fail "Missing WebKitGTK 4.1 helper processes. $hint"
+if [ "${1-}" = --check ]; then
+    check "$helpers/WebKitNetworkProcess"
+    check "$helpers/WebKitWebProcess"
+    printf 'Runtime links resolved (%s), helpers in %s\n' "$version" "$helpers"
+    if [ -z "${DISPLAY-}${WAYLAND_DISPLAY-}" ]; then
+        printf 'No display variables set. Start the GUI in a desktop session.\n'
+    fi
+    exit 0
+fi
+[ -n "${DISPLAY-}${WAYLAND_DISPLAY-}" ] || fail 'No display. Open a terminal in a Wayland or X11 desktop session, or use ./native/utm for CLI operations.'
+exec "$here/native/utm-desktop" "$@"

@@ -1,0 +1,54 @@
+.guideCard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 15px;align-items:start;background:linear-gradient(128deg,var(--tint),var(--panel) 67%)}
+.guideCard h3{font:660 18px/1.25 var(--headline);margin:0 0 5px;letter-spacing:-.35px}
+.guideCard p{margin:0;line-height:1.53;color:var(--secondary);font-size:13px}
+.guideEmblem,.guideResult{display:flex;align-items:center;color:var(--mint);background:var(--mintbg);border-radius:11px;padding:10px;gap:10px}
+.guideCard>.line{grid-column:1/-1}
+.guideDialog{width:min(670px,94vw);max-height:92vh}
+.guideDialog:has(.guideLibrary){width:min(920px,95vw)}
+.guideDialog .pillBar{display:flex;flex-wrap:wrap;width:fit-content}
+.guideDialog .dialogBody{min-height:0;scroll-padding:16px}
+.guideDialog .dialogBody p{line-height:1.55;margin:7px 0 12px}
+.guideDialog .dialogBody>.guideIntro{margin:0 0 18px;font-size:15px}
+.guideResult{margin:14px 0 0;font-weight:620}
+.guidePick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.guidePick button{justify-content:space-between;flex-direction:row-reverse;min-width:0;flex:1 1 137px;padding:15px;font-size:14px}
+.guidePick svg{color:var(--accent)}
+.guideStatus{margin:14px 0;background:var(--fill);border:1px solid var(--line);padding:17px 19px;border-radius:12px}
+.guideStatus strong{font:660 18px/1.26 var(--headline)}
+.guideStatus details{margin-top:14px;font-size:13px}
+.guideStatus summary{cursor:pointer;color:var(--accent)}
+.guideStatus ul{list-style:none;padding:0;margin:10px 0 0;line-height:1.65}
+.guideStatus code{font-size:12px;white-space:normal;overflow-wrap:anywhere;color:var(--secondary);user-select:text}
+.guidePath{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding-top:12px;margin-top:12px;border-top:1px solid var(--hard)}
+.guidePath b{color:var(--sub);font-size:12px}
+.guidePath .tool,.guidePath button{grid-area:1/2/3/3}
+.guideLibrary{display:grid;grid-template-columns:minmax(145px,23%) minmax(0,1fr);gap:18px}
+.guideLibrary nav{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.guideLibrary nav button{border-radius:7px;color:var(--secondary);text-align:left;padding:9px 11px;line-height:1.3}
+.guideLibrary nav button:hover{background:var(--layer)}
+.guideLibrary nav button[aria-current=page]{font-weight:640;background:var(--tint);color:var(--accent)}
+.guideDocument{min-width:0}
+.guideDocument article{user-select:text;max-height:59vh;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding:18px;background:var(--fill);color:var(--secondary);font-size:13px;line-height:1.63;border-radius:11px;border:1px solid var(--line);margin:10px 0 0}
+@media(max-width:690px){
+ .guideLibrary{display:block}
+ .guideLibrary nav{flex-direction:row;overflow-x:auto;padding:4px;margin-bottom:12px}
+ .guideLibrary nav button{flex-shrink:0}
+ .guideDialog .dialogBody{padding:5px 15px 18px}
+ .guideStatus{padding:13px}
+ .guideDialog .pillBar button{padding-inline:8px}
+}
+.guideDocument article{white-space:normal;font:14px/1.63 var(--headline);scroll-padding:15px}
+.guideDocument article h3{font:660 23px/1.19 var(--headline);color:var(--ink);margin:0 0 17px;letter-spacing:-.5px}
+.guideDocument article li{margin:0 0 12px;padding-inline-start:4px}
+.guideDocument article li::marker,.guideCross{color:var(--accent)}
+.guideDocument article ol,.guideDocument article ul{padding-inline-start:22px}
+.guideCross{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.guideDocument article code,.guideDocument article dt{font:600 13px/1.55 ui-monospace,Consolas,monospace;color:var(--accent)}
+.guideDocument article dl{grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:0 12px;align-items:baseline}
+.guideDocument article dt,.guideDocument article dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+.guideDocument article dd{font:14px/1.45 var(--headline)}
+@media(max-width:815px){
+ .guideDocument article dl{display:block}
+ .guideDocument article dt{padding-bottom:1px}
+ .guideDocument article dd{padding-top:3px;border-top:none}
+}

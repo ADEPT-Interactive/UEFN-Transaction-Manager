@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   promote:
-    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft && startsWith(github.event.release.tag_name, 'v4.') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -22,6 +22,10 @@ jobs:
         with:
           node-version-file: '.node-version'
           cache: npm
+      - name: Check the published tag against the legacy source pins
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/legacy-release-guard.mjs tag "$RELEASE_TAG"
       - run: npm ci
       - name: Verify, promote feeds, and prune obsolete R2 update files
         env:
@@ -30,9 +34,12 @@ jobs:
           ADEPT_UPDATES_R2_SECRET_ACCESS_KEY: ${{ secrets.ADEPT_UPDATES_R2_SECRET_ACCESS_KEY }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
+          TAGGED_ASSETS="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/$GITHUB_REF_NAME"
           node scripts/publish-updates.mjs promote \
+            --source-revision "$(git rev-parse HEAD)" \
             --version "$VERSION" \
             --bucket adept-software-updates \
             --prefix uem/stable \
             --public-url https://updates.adeptinteractive.net/ \
-            --github-installer-url "https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/latest/download/UEFN-Transaction-Manager-Installer.exe"
+            --github-installer-url "$TAGGED_ASSETS/UEFN-Transaction-Manager-Installer.exe" \
+            --github-portable-url "$TAGGED_ASSETS/UEFN-Transaction-Manager-Portable.zip"

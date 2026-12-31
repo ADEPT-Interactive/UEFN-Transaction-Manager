@@ -3,7 +3,7 @@ name: Build UEFN Transaction Manager release
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - 'v4.*.*'
 
 permissions:
   contents: write
@@ -26,6 +26,17 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Require the exact 4.x source tag before staging
+        shell: pwsh
+        run: node scripts/legacy-release-guard.mjs tag "$env:GITHUB_REF_NAME"
+      - name: Stop a rerun of a public tag before any update storage access
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tags = @(gh api --paginate "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name')
+          if ($LASTEXITCODE -ne 0) { throw "Cannot verify existing public releases." }
+          if ($tags -contains $env:GITHUB_REF_NAME) { throw "A public release already exists for $env:GITHUB_REF_NAME." }
       - run: npm ci
       - run: npm run install:electron-runtime
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1
@@ -38,7 +49,7 @@ jobs:
           ADEPT_UPDATES_R2_SECRET_ACCESS_KEY: ${{ secrets.ADEPT_UPDATES_R2_SECRET_ACCESS_KEY }}
         run: |
           $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
-          node scripts/publish-updates.mjs stage --version $version --bucket adept-software-updates --prefix uem/stable --public-url https://updates.adeptinteractive.net/ --release-directory release
+          node scripts/publish-updates.mjs stage --version $version --source-revision (git rev-parse HEAD) --bucket adept-software-updates --prefix uem/stable --public-url https://updates.adeptinteractive.net/ --release-directory release
       - name: Create draft GitHub Release
         shell: pwsh
         env:

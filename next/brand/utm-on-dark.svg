@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 978 256" width="978" height="256" role="img" aria-label="UTM">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" aria-hidden="true">
+  <defs>
+    <linearGradient id="ut-rim" x1="35" y1="0" x2="202" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#82F8FF"/><stop offset=".23" stop-color="#45ABCB"/><stop offset=".62" stop-color="#305582"/><stop offset="1" stop-color="#134889"/>
+    </linearGradient>
+    <radialGradient id="ut-base" cx="0" cy="0" r="1" gradientTransform="translate(49 4) rotate(61) scale(274 311)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#194561"/><stop offset=".52" stop-color="#0C2137"/><stop offset="1" stop-color="#06111F"/>
+    </radialGradient>
+    <linearGradient id="ut-left" x1="51" y1="45" x2="108" y2="201" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B0FFFF"/><stop offset=".34" stop-color="#4DDBF7"/><stop offset="1" stop-color="#2476F2"/>
+    </linearGradient>
+    <linearGradient id="ut-right" x1="201" y1="96" x2="117" y2="219" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#49DFF4"/><stop offset=".55" stop-color="#308CFF"/><stop offset="1" stop-color="#2857CE"/>
+    </linearGradient>
+    <linearGradient id="ut-fold" x1="94" y1="149" x2="126" y2="213" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A5AE4"/><stop offset="1" stop-color="#1337A0"/>
+    </linearGradient>
+    <linearGradient id="ut-stub" x1="162" y1="40" x2="210" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE9A1"/><stop offset=".5" stop-color="#FFC46B"/><stop offset="1" stop-color="#F78A40"/>
+    </linearGradient>
+  </defs>
+  <g id="ut-tile">
+    <rect x="2" y="2" width="252" height="252" rx="59" fill="url(#ut-base)" stroke="url(#ut-rim)" stroke-width="4"/>
+    <path d="M14 61A47 47 0 0 1 61 14H195A47 47 0 0 1 242 61V73" fill="none" stroke="#ABF8FF" stroke-opacity=".09" stroke-width="1.7"/>
+  </g>
+  <g id="ut-folded-ticket">
+    <path id="ut-shadow" d="M44 72Q44 65 51 62L91 45Q98 42 98 50V145L129 166 159 147V72Q159 65 166 62L206 45Q213 42 213 50V150Q213 175 192 188L140 219Q128 226 116 219L65 188Q44 175 44 150Z" fill="#020C1E" fill-opacity=".54" transform="translate(0 6)"/>
+    <path id="ut-spine" d="M44 142H98Q98 148 104 151L141 172 186 187 139 215Q128 222 117 215L63 184Q44 173 44 150Z" fill="url(#ut-fold)"/>
+    <path id="ut-wind" d="M44 67Q44 61 50 58L91 40Q98 37 98 45V142Q98 150 91 154L55 177Q44 166 44 150V124A16 16 0 0 0 44 92Z" fill="url(#ut-left)"/>
+    <path d="M48 87V68Q48 64 54 61L92 44" stroke="#D6FFFF" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path id="ut-rise" d="M158 115L196 99Q197 113 212 116V150Q212 173 192 184L139 215Q128 222 117 215L79 193 152 151Q158 148 158 141Z" fill="url(#ut-right)"/>
+    <path d="M82 194L154 152Q161 148 161 141V117L195 102" fill="none" stroke="#A6EEFF" stroke-width="2.3" opacity=".52"/>
+    <path id="ut-stub-gold" d="M158 67Q158 61 164 58L205 40Q212 37 212 45V82Q202 82 197 91L158 108Z" fill="url(#ut-stub)"/>
+    <path d="M162 75V67Q162 63 168 61L205 44" fill="none" stroke="#FFFFDB" stroke-width="2.7" stroke-linecap="round" opacity=".76"/>
+  </g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 100" width="676" height="190" fill="#F4F9FF" x="301" y="33" aria-hidden="true">
+  <path d="M0 7 28 0V56C28 69 35 75 49 75S70 69 70 56V7L98 0V57Q98 100 49 100T0 57Z"/>
+  <path d="M109 2H208V26H173V98H144V26H109Z"/>
+  <path d="M219 98V2H250L287 55 324 2H355V98H327V44L297 86H277L247 44V98Z"/>
+</svg>
+</svg>

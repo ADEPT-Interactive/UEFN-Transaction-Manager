@@ -1,0 +1,2926 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "lockSha256": "294d93232a13f28a12d0dd59722695108c532479a6a11a65ceaf705b0a1350d6",
+  "tree": [
+    "utm-studio v5.0.0",
+    "|-- gtk v0.19.0",
+    "|   |-- atk feature \"default\"",
+    "|   |   `-- atk v0.19.0",
+    "|   |       |-- atk-sys feature \"default\"",
+    "|   |       |   `-- atk-sys v0.19.0",
+    "|   |       |       |-- glib-sys feature \"default\"",
+    "|   |       |       |   `-- glib-sys v0.22.11",
+    "|   |       |       |       `-- libc feature \"default\"",
+    "|   |       |       |           |-- libc v0.2.192",
+    "|   |       |       |           `-- libc feature \"std\"",
+    "|   |       |       |               `-- libc v0.2.192",
+    "|   |       |       |       [build-dependencies]",
+    "|   |       |       |       `-- system-deps feature \"default\"",
+    "|   |       |       |           `-- system-deps v9.0.1",
+    "|   |       |       |               |-- cfg-expr feature \"default\"",
+    "|   |       |       |               |   `-- cfg-expr v0.20.11",
+    "|   |       |       |               |       |-- smallvec feature \"default\"",
+    "|   |       |       |               |       |   `-- smallvec v1.16.7",
+    "|   |       |       |               |       `-- target-lexicon feature \"default\"",
+    "|   |       |       |               |           `-- target-lexicon v0.13.5",
+    "|   |       |       |               |-- cfg-expr feature \"targets\"",
+    "|   |       |       |               |   |-- cfg-expr v0.20.11",
+    "|   |       |       |               |   `-- cfg-expr feature \"target-lexicon\"",
+    "|   |       |       |               |       `-- cfg-expr v0.20.11",
+    "|   |       |       |               |-- heck feature \"default\"",
+    "|   |       |       |               |   `-- heck v0.5.0",
+    "|   |       |       |               |-- pkg-config feature \"default\"",
+    "|   |       |       |               |   `-- pkg-config v0.3.34",
+    "|   |       |       |               |-- toml feature \"parse\"",
+    "|   |       |       |               |   `-- toml v1.2.3+spec-1.1.0",
+    "|   |       |       |               |       |-- winnow v1.0.5",
+    "|   |       |       |               |       |-- serde_spanned feature \"alloc\"",
+    "|   |       |       |               |       |   `-- serde_spanned v1.1.3",
+    "|   |       |       |               |       |-- toml_datetime feature \"alloc\"",
+    "|   |       |       |               |       |   `-- toml_datetime v1.1.3+spec-1.1.0",
+    "|   |       |       |               |       `-- toml_parser feature \"alloc\"",
+    "|   |       |       |               |           `-- toml_parser v1.1.7+spec-1.1.0",
+    "|   |       |       |               |               `-- winnow v1.0.5",
+    "|   |       |       |               |-- toml feature \"std\"",
+    "|   |       |       |               |   |-- toml v1.2.3+spec-1.1.0",
+    "|   |       |       |               |   |-- serde_spanned feature \"std\"",
+    "|   |       |       |               |   |   |-- serde_spanned v1.1.3",
+    "|   |       |       |               |   |   `-- serde_spanned feature \"alloc\"",
+    "|   |       |       |               |   |-- toml_datetime feature \"std\"",
+    "|   |       |       |               |   |   |-- toml_datetime v1.1.3+spec-1.1.0",
+    "|   |       |       |               |   |   `-- toml_datetime feature \"alloc\"",
+    "|   |       |       |               |   `-- toml_parser feature \"std\"",
+    "|   |       |       |               |       |-- toml_parser v1.1.7+spec-1.1.0",
+    "|   |       |       |               |       `-- toml_parser feature \"alloc\"",
+    "|   |       |       |               `-- version-compare feature \"default\"",
+    "|   |       |       |                   `-- version-compare v0.2.2",
+    "|   |       |       |-- libc feature \"default\"",
+    "|   |       |       `-- gobject-sys feature \"default\"",
+    "|   |       |           `-- gobject-sys v0.22.9",
+    "|   |       |               |-- glib-sys feature \"default\"",
+    "|   |       |               `-- libc feature \"default\"",
+    "|   |       |               [build-dependencies]",
+    "|   |       |               `-- system-deps feature \"default\"",
+    "|   |       |       [build-dependencies]",
+    "|   |       |       `-- system-deps feature \"default\"",
+    "|   |       |-- libc feature \"default\"",
+    "|   |       `-- glib feature \"default\"",
+    "|   |           |-- glib v0.22.11",
+    "|   |           |   |-- futures-core v0.3.34",
+    "|   |           |   |-- futures-task v0.3.34",
+    "|   |           |   |-- glib-macros v0.22.11 (proc-macro)",
+    "|   |           |   |   |-- heck feature \"default\"",
+    "|   |           |   |   |-- proc-macro2 feature \"default\"",
+    "|   |           |   |   |   |-- proc-macro2 v1.0.113",
+    "|   |           |   |   |   |   `-- unicode-ident feature \"default\"",
+    "|   |           |   |   |   |       `-- unicode-ident v1.0.27",
+    "|   |           |   |   |   `-- proc-macro2 feature \"proc-macro\"",
+    "|   |           |   |   |       `-- proc-macro2 v1.0.113",
+    "|   |           |   |   |-- quote feature \"default\"",
+    "|   |           |   |   |   |-- quote v1.0.47",
+    "|   |           |   |   |   |   `-- proc-macro2 v1.0.113",
+    "|   |           |   |   |   `-- quote feature \"proc-macro\"",
+    "|   |           |   |   |       |-- quote v1.0.47",
+    "|   |           |   |   |       `-- proc-macro2 feature \"proc-macro\"",
+    "|   |           |   |   |-- syn feature \"default\"",
+    "|   |           |   |   |   |-- syn v3.0.12",
+    "|   |           |   |   |   |   |-- proc-macro2 v1.0.113",
+    "|   |           |   |   |   |   |-- quote v1.0.47",
+    "|   |           |   |   |   |   `-- unicode-ident feature \"default\"",
+    "|   |           |   |   |   |-- syn feature \"clone-impls\"",
+    "|   |           |   |   |   |   `-- syn v3.0.12",
+    "|   |           |   |   |   |-- syn feature \"derive\"",
+    "|   |           |   |   |   |   `-- syn v3.0.12",
+    "|   |           |   |   |   |-- syn feature \"parsing\"",
+    "|   |           |   |   |   |   `-- syn v3.0.12",
+    "|   |           |   |   |   |-- syn feature \"printing\"",
+    "|   |           |   |   |   |   `-- syn v3.0.12",
+    "|   |           |   |   |   `-- syn feature \"proc-macro\"",
+    "|   |           |   |   |       |-- syn v3.0.12",
+    "|   |           |   |   |       |-- proc-macro2 feature \"proc-macro\"",
+    "|   |           |   |   |       `-- quote feature \"proc-macro\"",
+    "|   |           |   |   `-- syn feature \"full\"",
+    "|   |           |   |       `-- syn v3.0.12",
+    "|   |           |   |-- glib-sys feature \"default\"",
+    "|   |           |   |-- libc feature \"default\"",
+    "|   |           |   |-- gobject-sys feature \"default\"",
+    "|   |           |   |-- bitflags feature \"default\"",
+    "|   |           |   |   `-- bitflags v2.13.3",
+    "|   |           |   |-- futures-channel feature \"default\"",
+    "|   |           |   |   |-- futures-channel v0.3.34",
+    "|   |           |   |   |   `-- futures-core v0.3.34",
+    "|   |           |   |   `-- futures-channel feature \"std\"",
+    "|   |           |   |       |-- futures-channel v0.3.34",
+    "|   |           |   |       |-- futures-channel feature \"alloc\"",
+    "|   |           |   |       |   |-- futures-channel v0.3.34",
+    "|   |           |   |       |   `-- futures-core feature \"alloc\"",
+    "|   |           |   |       |       `-- futures-core v0.3.34",
+    "|   |           |   |       `-- futures-core feature \"std\"",
+    "|   |           |   |           |-- futures-core v0.3.34",
+    "|   |           |   |           `-- futures-core feature \"alloc\"",
+    "|   |           |   |-- futures-executor feature \"default\"",
+    "|   |           |   |   |-- futures-executor v0.3.34",
+    "|   |           |   |   |   |-- futures-core v0.3.34",
+    "|   |           |   |   |   |-- futures-task v0.3.34",
+    "|   |           |   |   |   `-- futures-util v0.3.34",
+    "|   |           |   |   |       |-- futures-core v0.3.34",
+    "|   |           |   |   |       |-- futures-macro v0.3.34 (proc-macro)",
+    "|   |           |   |   |       |   |-- proc-macro2 feature \"default\"",
+    "|   |           |   |   |       |   |-- quote feature \"default\"",
+    "|   |           |   |   |       |   |-- syn feature \"default\"",
+    "|   |           |   |   |       |   `-- syn feature \"full\"",
+    "|   |           |   |   |       |-- futures-task v0.3.34",
+    "|   |           |   |   |       |-- slab v0.4.12",
+    "|   |           |   |   |       `-- pin-project-lite feature \"default\"",
+    "|   |           |   |   |           `-- pin-project-lite v0.2.19",
+    "|   |           |   |   `-- futures-executor feature \"std\"",
+    "|   |           |   |       |-- futures-executor v0.3.34",
+    "|   |           |   |       |-- futures-core feature \"std\"",
+    "|   |           |   |       |-- futures-task feature \"std\"",
+    "|   |           |   |       |   |-- futures-task v0.3.34",
+    "|   |           |   |       |   `-- futures-task feature \"alloc\"",
+    "|   |           |   |       |       `-- futures-task v0.3.34",
+    "|   |           |   |       `-- futures-util feature \"std\"",
+    "|   |           |   |           |-- futures-util v0.3.34",
+    "|   |           |   |           |-- futures-core feature \"std\"",
+    "|   |           |   |           |-- futures-task feature \"std\"",
+    "|   |           |   |           |-- futures-util feature \"alloc\"",
+    "|   |           |   |           |   |-- futures-util v0.3.34",
+    "|   |           |   |           |   |-- futures-core feature \"alloc\"",
+    "|   |           |   |           |   |-- futures-task feature \"alloc\"",
+    "|   |           |   |           |   `-- futures-util feature \"slab\"",
+    "|   |           |   |           |       `-- futures-util v0.3.34",
+    "|   |           |   |           |-- futures-util feature \"slab\"",
+    "|   |           |   |           `-- slab feature \"std\"",
+    "|   |           |   |               `-- slab v0.4.12",
+    "|   |           |   |-- futures-util feature \"default\"",
+    "|   |           |   |   |-- futures-util v0.3.34",
+    "|   |           |   |   |-- futures-util feature \"async-await\"",
+    "|   |           |   |   |   `-- futures-util v0.3.34",
+    "|   |           |   |   |-- futures-util feature \"async-await-macro\"",
+    "|   |           |   |   |   |-- futures-util v0.3.34",
+    "|   |           |   |   |   |-- futures-util feature \"async-await\"",
+    "|   |           |   |   |   `-- futures-util feature \"futures-macro\"",
+    "|   |           |   |   |       `-- futures-util v0.3.34",
+    "|   |           |   |   `-- futures-util feature \"std\"",
+    "|   |           |   |-- gio-sys feature \"default\"",
+    "|   |           |   |   `-- gio-sys v0.22.11",
+    "|   |           |   |       |-- glib-sys feature \"default\"",
+    "|   |           |   |       |-- libc feature \"default\"",
+    "|   |           |   |       `-- gobject-sys feature \"default\"",
+    "|   |           |   |       [build-dependencies]",
+    "|   |           |   |       `-- system-deps feature \"default\"",
+    "|   |           |   |-- memchr feature \"default\"",
+    "|   |           |   |   |-- memchr v2.8.4",
+    "|   |           |   |   `-- memchr feature \"std\"",
+    "|   |           |   |       |-- memchr v2.8.4",
+    "|   |           |   |       `-- memchr feature \"alloc\"",
+    "|   |           |   |           `-- memchr v2.8.4",
+    "|   |           |   |-- smallvec feature \"const_generics\"",
+    "|   |           |   |   `-- smallvec v1.16.7",
+    "|   |           |   |-- smallvec feature \"const_new\"",
+    "|   |           |   |   |-- smallvec v1.16.7",
+    "|   |           |   |   `-- smallvec feature \"const_generics\"",
+    "|   |           |   |-- smallvec feature \"default\"",
+    "|   |           |   |   `-- smallvec v1.16.7",
+    "|   |           |   `-- smallvec feature \"union\"",
+    "|   |           |       `-- smallvec v1.16.7",
+    "|   |           |-- glib feature \"futures\"",
+    "|   |           |   |-- glib v0.22.11",
+    "|   |           |   |-- glib feature \"futures-channel\"",
+    "|   |           |   |   `-- glib v0.22.11",
+    "|   |           |   |-- glib feature \"futures-core\"",
+    "|   |           |   |   `-- glib v0.22.11",
+    "|   |           |   |-- glib feature \"futures-executor\"",
+    "|   |           |   |   `-- glib v0.22.11",
+    "|   |           |   |-- glib feature \"futures-task\"",
+    "|   |           |   |   `-- glib v0.22.11",
+    "|   |           |   `-- glib feature \"futures-util\"",
+    "|   |           |       `-- glib v0.22.11",
+    "|   |           `-- glib feature \"gio\"",
+    "|   |               |-- glib v0.22.11",
+    "|   |               |-- glib feature \"futures\"",
+    "|   |               `-- glib feature \"gio-sys\"",
+    "|   |                   `-- glib v0.22.11",
+    "|   |-- libc feature \"default\"",
+    "|   |-- glib feature \"default\"",
+    "|   |-- futures-channel feature \"default\"",
+    "|   |-- cairo-rs feature \"default\"",
+    "|   |   |-- cairo-rs v0.22.11",
+    "|   |   |   |-- glib v0.22.11",
+    "|   |   |   |-- libc feature \"default\"",
+    "|   |   |   |-- bitflags feature \"default\"",
+    "|   |   |   `-- cairo-sys-rs feature \"default\"",
+    "|   |   |       `-- cairo-sys-rs v0.22.9",
+    "|   |   |           |-- glib-sys feature \"default\"",
+    "|   |   |           `-- libc feature \"default\"",
+    "|   |   |           [build-dependencies]",
+    "|   |   |           `-- system-deps feature \"default\"",
+    "|   |   `-- cairo-rs feature \"use_glib\"",
+    "|   |       |-- cairo-rs v0.22.11",
+    "|   |       |-- cairo-rs feature \"glib\"",
+    "|   |       |   `-- cairo-rs v0.22.11",
+    "|   |       `-- cairo-sys-rs feature \"use_glib\"",
+    "|   |           |-- cairo-sys-rs v0.22.9",
+    "|   |           `-- cairo-sys-rs feature \"glib-sys\"",
+    "|   |               `-- cairo-sys-rs v0.22.9",
+    "|   |-- field-offset feature \"default\"",
+    "|   |   `-- field-offset v0.3.8",
+    "|   |       `-- memoffset feature \"default\"",
+    "|   |           `-- memoffset v0.9.1",
+    "|   |               [build-dependencies]",
+    "|   |               `-- autocfg feature \"default\"",
+    "|   |                   `-- autocfg v1.5.2",
+    "|   |-- gdk feature \"default\"",
+    "|   |   `-- gdk v0.19.0",
+    "|   |       |-- libc feature \"default\"",
+    "|   |       |-- glib feature \"default\"",
+    "|   |       |-- cairo-rs feature \"default\"",
+    "|   |       |-- gdk-pixbuf feature \"default\"",
+    "|   |       |   `-- gdk-pixbuf v0.22.11",
+    "|   |       |       |-- glib v0.22.11",
+    "|   |       |       |-- libc feature \"default\"",
+    "|   |       |       |-- gdk-pixbuf-sys feature \"default\"",
+    "|   |       |       |   `-- gdk-pixbuf-sys v0.22.9",
+    "|   |       |       |       |-- glib-sys feature \"default\"",
+    "|   |       |       |       |-- libc feature \"default\"",
+    "|   |       |       |       |-- gobject-sys feature \"default\"",
+    "|   |       |       |       `-- gio-sys feature \"default\"",
+    "|   |       |       |       [build-dependencies]",
+    "|   |       |       |       `-- system-deps feature \"default\"",
+    "|   |       |       `-- gio feature \"default\"",
+    "|   |       |           `-- gio v0.22.11",
+    "|   |       |               |-- futures-core v0.3.34",
+    "|   |       |               |-- futures-util v0.3.34",
+    "|   |       |               |-- libc feature \"default\"",
+    "|   |       |               |-- glib feature \"futures\"",
+    "|   |       |               |-- futures-channel feature \"default\"",
+    "|   |       |               |-- pin-project-lite feature \"default\"",
+    "|   |       |               |-- gio-sys feature \"default\"",
+    "|   |       |               |-- smallvec feature \"default\"",
+    "|   |       |               `-- futures-io feature \"default\"",
+    "|   |       |                   |-- futures-io v0.3.34",
+    "|   |       |                   `-- futures-io feature \"std\"",
+    "|   |       |                       `-- futures-io v0.3.34",
+    "|   |       |-- gio feature \"default\"",
+    "|   |       |-- gdk-sys feature \"default\"",
+    "|   |       |   `-- gdk-sys v0.19.0",
+    "|   |       |       |-- glib-sys feature \"default\"",
+    "|   |       |       |-- libc feature \"default\"",
+    "|   |       |       |-- gobject-sys feature \"default\"",
+    "|   |       |       |-- gio-sys feature \"default\"",
+    "|   |       |       |-- cairo-sys-rs feature \"default\"",
+    "|   |       |       |-- gdk-pixbuf-sys feature \"default\"",
+    "|   |       |       `-- pango-sys feature \"default\"",
+    "|   |       |           `-- pango-sys v0.22.11",
+    "|   |       |               |-- glib-sys feature \"default\"",
+    "|   |       |               |-- libc feature \"default\"",
+    "|   |       |               `-- gobject-sys feature \"default\"",
+    "|   |       |               [build-dependencies]",
+    "|   |       |               `-- system-deps feature \"default\"",
+    "|   |       |       [build-dependencies]",
+    "|   |       |       |-- system-deps feature \"default\"",
+    "|   |       |       `-- pkg-config feature \"default\"",
+    "|   |       `-- pango feature \"default\"",
+    "|   |           `-- pango v0.22.9",
+    "|   |               |-- glib v0.22.11",
+    "|   |               |-- gio feature \"default\"",
+    "|   |               `-- pango-sys feature \"default\"",
+    "|   |-- gdk-pixbuf feature \"default\"",
+    "|   |-- gio feature \"default\"",
+    "|   |-- pango feature \"default\"",
+    "|   |-- gtk-sys feature \"default\"",
+    "|   |   `-- gtk-sys v0.19.0",
+    "|   |       |-- atk-sys feature \"default\"",
+    "|   |       |-- glib-sys feature \"default\"",
+    "|   |       |-- libc feature \"default\"",
+    "|   |       |-- gobject-sys feature \"default\"",
+    "|   |       |-- gio-sys feature \"default\"",
+    "|   |       |-- cairo-sys-rs feature \"default\"",
+    "|   |       |-- gdk-pixbuf-sys feature \"default\"",
+    "|   |       |-- gdk-sys feature \"default\"",
+    "|   |       `-- pango-sys feature \"default\"",
+    "|   |       [build-dependencies]",
+    "|   |       `-- system-deps feature \"default\"",
+    "|   `-- gtk3-macros feature \"default\"",
+    "|       `-- gtk3-macros v0.19.0 (proc-macro)",
+    "|           |-- proc-macro2 feature \"default\"",
+    "|           |-- quote feature \"default\"",
+    "|           |-- syn feature \"default\"",
+    "|           |-- syn feature \"full\"",
+    "|           `-- proc-macro-crate feature \"default\"",
+    "|               `-- proc-macro-crate v3.5.0",
+    "|                   `-- toml_edit feature \"parse\"",
+    "|                       `-- toml_edit v0.25.22+spec-1.1.0",
+    "|                           |-- toml_datetime feature \"default\"",
+    "|                           |   |-- toml_datetime v1.1.3+spec-1.1.0",
+    "|                           |   `-- toml_datetime feature \"std\"",
+    "|                           |-- toml_parser feature \"default\"",
+    "|                           |   |-- toml_parser v1.1.7+spec-1.1.0",
+    "|                           |   `-- toml_parser feature \"std\"",
+    "|                           |-- winnow feature \"default\"",
+    "|                           |   |-- winnow v1.0.5",
+    "|                           |   |-- winnow feature \"ascii\"",
+    "|                           |   |   |-- winnow v1.0.5",
+    "|                           |   |   `-- winnow feature \"parser\"",
+    "|                           |   |       `-- winnow v1.0.5",
+    "|                           |   |-- winnow feature \"binary\"",
+    "|                           |   |   |-- winnow v1.0.5",
+    "|                           |   |   `-- winnow feature \"parser\"",
+    "|                           |   `-- winnow feature \"std\"",
+    "|                           |       |-- winnow v1.0.5",
+    "|                           |       `-- winnow feature \"alloc\"",
+    "|                           |           `-- winnow v1.0.5",
+    "|                           |-- indexmap feature \"default\"",
+    "|                           |   |-- indexmap v2.15.0",
+    "|                           |   |   |-- equivalent v1.0.3",
+    "|                           |   |   `-- hashbrown v0.17.2",
+    "|                           |   `-- indexmap feature \"std\"",
+    "|                           |       `-- indexmap v2.15.0",
+    "|                           `-- indexmap feature \"std\"",
+    "|   [build-dependencies]",
+    "|   `-- pkg-config feature \"default\"",
+    "|-- png v0.18.1",
+    "|   |-- bitflags feature \"default\"",
+    "|   |-- crc32fast feature \"default\"",
+    "|   |   |-- crc32fast v1.5.6",
+    "|   |   |   `-- cfg-if feature \"default\"",
+    "|   |   |       `-- cfg-if v1.0.5",
+    "|   |   `-- crc32fast feature \"std\"",
+    "|   |       `-- crc32fast v1.5.6",
+    "|   |-- fdeflate feature \"default\"",
+    "|   |   `-- fdeflate v0.3.7",
+    "|   |       `-- simd-adler32 feature \"default\"",
+    "|   |           |-- simd-adler32 v0.3.10",
+    "|   |           |-- simd-adler32 feature \"const-generics\"",
+    "|   |           |   `-- simd-adler32 v0.3.10",
+    "|   |           `-- simd-adler32 feature \"std\"",
+    "|   |               `-- simd-adler32 v0.3.10",
+    "|   |-- flate2 feature \"default\"",
+    "|   |   |-- flate2 v1.1.9",
+    "|   |   |   |-- crc32fast feature \"default\"",
+    "|   |   |   |-- miniz_oxide feature \"simd\"",
+    "|   |   |   |   |-- miniz_oxide v0.8.9",
+    "|   |   |   |   |   |-- adler2 v2.0.1",
+    "|   |   |   |   |   `-- simd-adler32 v0.3.10",
+    "|   |   |   |   `-- miniz_oxide feature \"simd-adler32\"",
+    "|   |   |   |       `-- miniz_oxide v0.8.9",
+    "|   |   |   `-- miniz_oxide feature \"with-alloc\"",
+    "|   |   |       `-- miniz_oxide v0.8.9",
+    "|   |   `-- flate2 feature \"rust_backend\"",
+    "|   |       |-- flate2 v1.1.9",
+    "|   |       |-- flate2 feature \"any_impl\"",
+    "|   |       |   `-- flate2 v1.1.9",
+    "|   |       `-- flate2 feature \"miniz_oxide\"",
+    "|   |           |-- flate2 v1.1.9",
+    "|   |           `-- flate2 feature \"any_impl\"",
+    "|   |-- miniz_oxide feature \"default\"",
+    "|   |   |-- miniz_oxide v0.8.9",
+    "|   |   `-- miniz_oxide feature \"with-alloc\"",
+    "|   `-- miniz_oxide feature \"simd\"",
+    "|-- sha2 v0.10.9",
+    "|   |-- cfg-if feature \"default\"",
+    "|   |-- cpufeatures feature \"default\"",
+    "|   |   `-- cpufeatures v0.2.17",
+    "|   `-- digest feature \"default\"",
+    "|       |-- digest v0.10.7",
+    "|       |   |-- block-buffer feature \"default\"",
+    "|       |   |   `-- block-buffer v0.10.4",
+    "|       |   |       `-- generic-array feature \"default\"",
+    "|       |   |           `-- generic-array v0.14.7",
+    "|       |   |               `-- typenum feature \"default\"",
+    "|       |   |                   `-- typenum v1.20.1",
+    "|       |   |               [build-dependencies]",
+    "|       |   |               `-- version_check feature \"default\"",
+    "|       |   |                   `-- version_check v0.9.5",
+    "|       |   `-- crypto-common feature \"default\"",
+    "|       |       `-- crypto-common v0.1.7",
+    "|       |           |-- generic-array feature \"default\"",
+    "|       |           |-- generic-array feature \"more_lengths\"",
+    "|       |           |   `-- generic-array v0.14.7",
+    "|       |           `-- typenum feature \"default\"",
+    "|       `-- digest feature \"core-api\"",
+    "|           |-- digest v0.10.7",
+    "|           `-- digest feature \"block-buffer\"",
+    "|               `-- digest v0.10.7",
+    "|-- utm-desktop v5.0.0",
+    "|   |-- getrandom v0.2.17",
+    "|   |   |-- libc v0.2.192",
+    "|   |   `-- cfg-if feature \"default\"",
+    "|   |-- sha2 v0.10.9",
+    "|   |-- tiny_http v0.12.2",
+    "|   |   |-- ascii feature \"default\"",
+    "|   |   |   |-- ascii v1.1.0",
+    "|   |   |   `-- ascii feature \"std\"",
+    "|   |   |       |-- ascii v1.1.0",
+    "|   |   |       `-- ascii feature \"alloc\"",
+    "|   |   |           `-- ascii v1.1.0",
+    "|   |   |-- chunked_transfer feature \"default\"",
+    "|   |   |   `-- chunked_transfer v1.6.0",
+    "|   |   `-- httpdate feature \"default\"",
+    "|   |       `-- httpdate v1.0.4",
+    "|   `-- utm feature \"packages\"",
+    "|       `-- utm v5.0.0",
+    "|           |-- sha2 v0.10.9",
+    "|           |-- base64 feature \"alloc\"",
+    "|           |   `-- base64 v0.22.1",
+    "|           |-- serde_json feature \"arbitrary_precision\"",
+    "|           |   `-- serde_json v1.0.157",
+    "|           |       |-- memchr v2.8.4",
+    "|           |       |-- serde_core v1.0.230",
+    "|           |       |-- itoa feature \"default\"",
+    "|           |       |   `-- itoa v1.0.19",
+    "|           |       `-- zmij feature \"default\"",
+    "|           |           `-- zmij v1.0.23",
+    "|           `-- serde_json feature \"std\"",
+    "|               |-- serde_json v1.0.157",
+    "|               |-- memchr feature \"std\"",
+    "|               `-- serde_core feature \"std\"",
+    "|                   `-- serde_core v1.0.230",
+    "|-- base64 feature \"alloc\"",
+    "|-- tao feature \"rwh_06\"",
+    "|   `-- tao v0.38.0",
+    "|       |-- gtk feature \"default\"",
+    "|       |   `-- gtk v0.19.0",
+    "|       |-- libc feature \"default\"",
+    "|       |-- bitflags feature \"default\"",
+    "|       |-- async-channel feature \"default\"",
+    "|       |   |-- async-channel v2.5.0",
+    "|       |   |   |-- concurrent-queue v2.5.0",
+    "|       |   |   |   `-- crossbeam-utils v0.8.23",
+    "|       |   |   |-- event-listener-strategy v0.5.4",
+    "|       |   |   |   |-- event-listener v5.4.2",
+    "|       |   |   |   |   |-- pin-project-lite feature \"default\"",
+    "|       |   |   |   |   `-- parking feature \"default\"",
+    "|       |   |   |   |       `-- parking v2.2.1",
+    "|       |   |   |   `-- pin-project-lite feature \"default\"",
+    "|       |   |   |-- futures-core v0.3.34",
+    "|       |   |   `-- pin-project-lite feature \"default\"",
+    "|       |   `-- async-channel feature \"std\"",
+    "|       |       |-- async-channel v2.5.0",
+    "|       |       |-- concurrent-queue feature \"std\"",
+    "|       |       |   `-- concurrent-queue v2.5.0",
+    "|       |       `-- event-listener-strategy feature \"std\"",
+    "|       |           |-- event-listener-strategy v0.5.4",
+    "|       |           `-- event-listener feature \"std\"",
+    "|       |               |-- event-listener v5.4.2",
+    "|       |               `-- event-listener feature \"parking\"",
+    "|       |                   `-- event-listener v5.4.2",
+    "|       |-- crossbeam-channel feature \"default\"",
+    "|       |   |-- crossbeam-channel v0.5.17",
+    "|       |   |   `-- crossbeam-utils v0.8.23",
+    "|       |   `-- crossbeam-channel feature \"std\"",
+    "|       |       |-- crossbeam-channel v0.5.17",
+    "|       |       `-- crossbeam-utils feature \"std\"",
+    "|       |           `-- crossbeam-utils v0.8.23",
+    "|       |-- dlopen2 feature \"default\"",
+    "|       |   |-- dlopen2 v0.8.2",
+    "|       |   |   |-- libc feature \"default\"",
+    "|       |   |   |-- dlopen2_derive feature \"default\"",
+    "|       |   |   |   `-- dlopen2_derive v0.4.3 (proc-macro)",
+    "|       |   |   |       |-- proc-macro2 feature \"default\"",
+    "|       |   |   |       |-- quote feature \"default\"",
+    "|       |   |   |       |-- syn feature \"default\"",
+    "|       |   |   |       |   |-- syn v2.0.119",
+    "|       |   |   |       |   |   |-- proc-macro2 v1.0.113",
+    "|       |   |   |       |   |   |-- quote v1.0.47",
+    "|       |   |   |       |   |   `-- unicode-ident feature \"default\"",
+    "|       |   |   |       |   |-- syn feature \"clone-impls\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   |-- syn feature \"derive\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   |-- syn feature \"parsing\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   |-- syn feature \"printing\"",
+    "|       |   |   |       |   |   `-- syn v2.0.119",
+    "|       |   |   |       |   `-- syn feature \"proc-macro\"",
+    "|       |   |   |       |       |-- syn v2.0.119",
+    "|       |   |   |       |       |-- proc-macro2 feature \"proc-macro\"",
+    "|       |   |   |       |       `-- quote feature \"proc-macro\"",
+    "|       |   |   |       `-- syn feature \"extra-traits\"",
+    "|       |   |   |           `-- syn v2.0.119",
+    "|       |   |   `-- once_cell feature \"default\"",
+    "|       |   |       |-- once_cell v1.21.4",
+    "|       |   |       `-- once_cell feature \"std\"",
+    "|       |   |           |-- once_cell v1.21.4",
+    "|       |   |           `-- once_cell feature \"alloc\"",
+    "|       |   |               |-- once_cell v1.21.4",
+    "|       |   |               `-- once_cell feature \"race\"",
+    "|       |   |                   `-- once_cell v1.21.4",
+    "|       |   |-- dlopen2 feature \"derive\"",
+    "|       |   |   |-- dlopen2 v0.8.2",
+    "|       |   |   `-- dlopen2 feature \"dlopen2_derive\"",
+    "|       |   |       `-- dlopen2 v0.8.2",
+    "|       |   |-- dlopen2 feature \"symbor\"",
+    "|       |   |   `-- dlopen2 v0.8.2",
+    "|       |   `-- dlopen2 feature \"wrapper\"",
+    "|       |       `-- dlopen2 v0.8.2",
+    "|       |-- dpi feature \"default\"",
+    "|       |   |-- dpi v0.1.2",
+    "|       |   `-- dpi feature \"std\"",
+    "|       |       `-- dpi v0.1.2",
+    "|       |-- gdkwayland-sys feature \"default\"",
+    "|       |   `-- gdkwayland-sys v0.19.0",
+    "|       |       |-- glib-sys feature \"default\"",
+    "|       |       |-- libc feature \"default\"",
+    "|       |       |-- gobject-sys feature \"default\"",
+    "|       |       `-- gdk-sys feature \"default\"",
+    "|       |       [build-dependencies]",
+    "|       |       |-- system-deps feature \"default\"",
+    "|       |       `-- pkg-config feature \"default\"",
+    "|       |-- log feature \"default\"",
+    "|       |   `-- log v0.4.35",
+    "|       |-- parking_lot feature \"default\"",
+    "|       |   `-- parking_lot v0.12.5",
+    "|       |       |-- lock_api feature \"default\"",
+    "|       |       |   |-- lock_api v0.4.14",
+    "|       |       |   |   `-- scopeguard v1.2.0",
+    "|       |       |   `-- lock_api feature \"atomic_usize\"",
+    "|       |       |       `-- lock_api v0.4.14",
+    "|       |       `-- parking_lot_core feature \"default\"",
+    "|       |           `-- parking_lot_core v0.9.12",
+    "|       |               |-- libc feature \"default\"",
+    "|       |               |-- smallvec feature \"default\"",
+    "|       |               `-- cfg-if feature \"default\"",
+    "|       |-- raw-window-handle feature \"default\"",
+    "|       |   `-- raw-window-handle v0.6.2",
+    "|       |-- raw-window-handle feature \"std\"",
+    "|       |   |-- raw-window-handle v0.6.2",
+    "|       |   `-- raw-window-handle feature \"alloc\"",
+    "|       |       `-- raw-window-handle v0.6.2",
+    "|       `-- url feature \"default\"",
+    "|           |-- url v2.5.9",
+    "|           |   |-- form_urlencoded feature \"alloc\"",
+    "|           |   |   |-- form_urlencoded v1.2.3",
+    "|           |   |   |   `-- percent-encoding v2.3.2",
+    "|           |   |   `-- percent-encoding feature \"alloc\"",
+    "|           |   |       `-- percent-encoding v2.3.2",
+    "|           |   |-- percent-encoding feature \"alloc\"",
+    "|           |   |-- idna feature \"alloc\"",
+    "|           |   |   `-- idna v1.1.0",
+    "|           |   |       |-- smallvec feature \"const_generics\"",
+    "|           |   |       |-- smallvec feature \"default\"",
+    "|           |   |       |-- idna_adapter feature \"default\"",
+    "|           |   |       |   `-- idna_adapter v1.2.2",
+    "|           |   |       |       |-- icu_normalizer v2.4.0",
+    "|           |   |       |       |   |-- icu_collections v2.4.0",
+    "|           |   |       |       |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|           |   |       |       |   |   |   |-- proc-macro2 feature \"default\"",
+    "|           |   |       |       |   |   |   |-- quote feature \"default\"",
+    "|           |   |       |       |   |   |   `-- syn feature \"default\"",
+    "|           |   |       |       |   |   |-- utf8_iter v1.1.0",
+    "|           |   |       |       |   |   |   `-- utf_types feature \"default\"",
+    "|           |   |       |       |   |   |       `-- utf_types v1.0.0",
+    "|           |   |       |       |   |   |-- potential_utf feature \"zerovec\"",
+    "|           |   |       |       |   |   |   `-- potential_utf v0.1.6",
+    "|           |   |       |       |   |   |       `-- zerovec v0.11.9",
+    "|           |   |       |       |   |   |           |-- yoke v0.8.4",
+    "|           |   |       |       |   |   |           |   |-- stable_deref_trait v1.2.1",
+    "|           |   |       |       |   |   |           |   |-- yoke-derive v0.8.4 (proc-macro)",
+    "|           |   |       |       |   |   |           |   |   |-- proc-macro2 feature \"default\"",
+    "|           |   |       |       |   |   |           |   |   |-- quote feature \"default\"",
+    "|           |   |       |       |   |   |           |   |   |-- syn feature \"default\"",
+    "|           |   |       |       |   |   |           |   |   |-- syn feature \"fold\"",
+    "|           |   |       |       |   |   |           |   |   |   `-- syn v3.0.12",
+    "|           |   |       |       |   |   |           |   |   |-- syn feature \"visit\"",
+    "|           |   |       |       |   |   |           |   |   |   `-- syn v3.0.12",
+    "|           |   |       |       |   |   |           |   |   `-- synstructure feature \"default\"",
+    "|           |   |       |       |   |   |           |   |       |-- synstructure v0.14.0",
+    "|           |   |       |       |   |   |           |   |       |   |-- proc-macro2 v1.0.113",
+    "|           |   |       |       |   |   |           |   |       |   |-- quote v1.0.47",
+    "|           |   |       |       |   |   |           |   |       |   |-- syn feature \"clone-impls\"",
+    "|           |   |       |       |   |   |           |   |       |   |-- syn feature \"derive\"",
+    "|           |   |       |       |   |   |           |   |       |   |-- syn feature \"extra-traits\"",
+    "|           |   |       |       |   |   |           |   |       |   |   `-- syn v3.0.12",
+    "|           |   |       |       |   |   |           |   |       |   |-- syn feature \"parsing\"",
+    "|           |   |       |       |   |   |           |   |       |   |-- syn feature \"printing\"",
+    "|           |   |       |       |   |   |           |   |       |   `-- syn feature \"visit\"",
+    "|           |   |       |       |   |   |           |   |       `-- synstructure feature \"proc-macro\"",
+    "|           |   |       |       |   |   |           |   |           |-- synstructure v0.14.0",
+    "|           |   |       |       |   |   |           |   |           |-- proc-macro2 feature \"proc-macro\"",
+    "|           |   |       |       |   |   |           |   |           |-- quote feature \"proc-macro\"",
+    "|           |   |       |       |   |   |           |   |           `-- syn feature \"proc-macro\"",
+    "|           |   |       |       |   |   |           |   `-- zerofrom v0.1.8",
+    "|           |   |       |       |   |   |           |       `-- zerofrom-derive v0.1.8 (proc-macro)",
+    "|           |   |       |       |   |   |           |           |-- proc-macro2 feature \"default\"",
+    "|           |   |       |       |   |   |           |           |-- quote feature \"default\"",
+    "|           |   |       |       |   |   |           |           |-- syn feature \"default\"",
+    "|           |   |       |       |   |   |           |           |-- syn feature \"fold\"",
+    "|           |   |       |       |   |   |           |           |-- syn feature \"visit\"",
+    "|           |   |       |       |   |   |           |           `-- synstructure feature \"default\"",
+    "|           |   |       |       |   |   |           |-- zerofrom v0.1.8",
+    "|           |   |       |       |   |   |           `-- zerovec-derive v0.11.7 (proc-macro)",
+    "|           |   |       |       |   |   |               |-- proc-macro2 feature \"default\"",
+    "|           |   |       |       |   |   |               |-- quote feature \"default\"",
+    "|           |   |       |       |   |   |               |-- syn feature \"default\"",
+    "|           |   |       |       |   |   |               `-- syn feature \"extra-traits\"",
+    "|           |   |       |       |   |   |-- zerovec feature \"derive\"",
+    "|           |   |       |       |   |   |   `-- zerovec v0.11.9",
+    "|           |   |       |       |   |   |-- zerovec feature \"yoke\"",
+    "|           |   |       |       |   |   |   `-- zerovec v0.11.9",
+    "|           |   |       |       |   |   |-- yoke feature \"derive\"",
+    "|           |   |       |       |   |   |   |-- yoke v0.8.4",
+    "|           |   |       |       |   |   |   |-- yoke feature \"zerofrom\"",
+    "|           |   |       |       |   |   |   |   `-- yoke v0.8.4",
+    "|           |   |       |       |   |   |   `-- zerofrom feature \"derive\"",
+    "|           |   |       |       |   |   |       `-- zerofrom v0.1.8",
+    "|           |   |       |       |   |   `-- zerofrom feature \"derive\"",
+    "|           |   |       |       |   |-- icu_normalizer_data v2.4.0",
+    "|           |   |       |       |   |-- icu_provider v2.4.0",
+    "|           |   |       |       |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|           |   |       |       |   |   |-- icu_locale_core v2.4.0",
+    "|           |   |       |       |   |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|           |   |       |       |   |   |   |-- litemap v0.8.3",
+    "|           |   |       |       |   |   |   |-- tinystr v0.8.5",
+    "|           |   |       |       |   |   |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|           |   |       |       |   |   |   |   `-- zerovec v0.11.9",
+    "|           |   |       |       |   |   |   |-- writeable v0.6.4",
+    "|           |   |       |       |   |   |   `-- zerovec v0.11.9",
+    "|           |   |       |       |   |   |-- writeable v0.6.4",
+    "|           |   |       |       |   |   |-- zerotrie v0.2.5",
+    "|           |   |       |       |   |   |   |-- displaydoc v0.2.7 (proc-macro)",
+    "|           |   |       |       |   |   |   |-- zerofrom v0.1.8",
+    "|           |   |       |       |   |   |   `-- yoke feature \"derive\"",
+    "|           |   |       |       |   |   |-- zerovec feature \"derive\"",
+    "|           |   |       |       |   |   |-- yoke feature \"derive\"",
+    "|           |   |       |       |   |   `-- zerofrom feature \"derive\"",
+    "|           |   |       |       |   |-- smallvec v1.16.7",
+    "|           |   |       |       |   `-- zerovec v0.11.9",
+    "|           |   |       |       `-- icu_properties v2.4.0",
+    "|           |   |       |           |-- displaydoc v0.2.7 (proc-macro)",
+    "|           |   |       |           |-- icu_collections v2.4.0",
+    "|           |   |       |           |-- icu_properties_data v2.4.0",
+    "|           |   |       |           |-- icu_provider v2.4.0",
+    "|           |   |       |           |-- zerovec feature \"derive\"",
+    "|           |   |       |           |-- zerovec feature \"yoke\"",
+    "|           |   |       |           |-- icu_locale_core feature \"zerovec\"",
+    "|           |   |       |           |   |-- icu_locale_core v2.4.0",
+    "|           |   |       |           |   `-- tinystr feature \"zerovec\"",
+    "|           |   |       |           |       `-- tinystr v0.8.5",
+    "|           |   |       |           |-- zerotrie feature \"yoke\"",
+    "|           |   |       |           |   `-- zerotrie v0.2.5",
+    "|           |   |       |           `-- zerotrie feature \"zerofrom\"",
+    "|           |   |       |               `-- zerotrie v0.2.5",
+    "|           |   |       `-- utf8_iter feature \"default\"",
+    "|           |   |           `-- utf8_iter v1.1.0",
+    "|           |   `-- idna feature \"compiled_data\"",
+    "|           |       |-- idna v1.1.0",
+    "|           |       `-- idna_adapter feature \"compiled_data\"",
+    "|           |           |-- idna_adapter v1.2.2",
+    "|           |           |-- icu_normalizer feature \"compiled_data\"",
+    "|           |           |   |-- icu_normalizer v2.4.0",
+    "|           |           |   `-- icu_provider feature \"baked\"",
+    "|           |           |       `-- icu_provider v2.4.0",
+    "|           |           `-- icu_properties feature \"compiled_data\"",
+    "|           |               |-- icu_properties v2.4.0",
+    "|           |               `-- icu_provider feature \"baked\"",
+    "|           `-- url feature \"std\"",
+    "|               |-- url v2.5.9",
+    "|               |-- form_urlencoded feature \"std\"",
+    "|               |   |-- form_urlencoded v1.2.3",
+    "|               |   |-- form_urlencoded feature \"alloc\"",
+    "|               |   `-- percent-encoding feature \"std\"",
+    "|               |       |-- percent-encoding v2.3.2",
+    "|               |       `-- percent-encoding feature \"alloc\"",
+    "|               |-- percent-encoding feature \"std\"",
+    "|               `-- idna feature \"std\"",
+    "|                   |-- idna v1.1.0",
+    "|                   `-- idna feature \"alloc\"",
+    "`-- wry feature \"os-webview\"",
+    "    |-- wry v0.58.2",
+    "    |   |-- gtk feature \"default\"",
+    "    |   |-- dpi feature \"default\"",
+    "    |   |-- raw-window-handle feature \"default\"",
+    "    |   |-- raw-window-handle feature \"std\"",
+    "    |   |-- percent-encoding feature \"default\"",
+    "    |   |   |-- percent-encoding v2.3.2",
+    "    |   |   `-- percent-encoding feature \"std\"",
+    "    |   |-- cookie feature \"default\"",
+    "    |   |   `-- cookie v0.18.4",
+    "    |   |       |-- time feature \"formatting\"",
+    "    |   |       |   |-- time v0.3.55",
+    "    |   |       |   |   |-- powerfmt v0.2.1",
+    "    |   |       |   |   |-- deranged feature \"default\"",
+    "    |   |       |   |   |   `-- deranged v0.5.9",
+    "    |   |       |   |   |-- num-conv feature \"default\"",
+    "    |   |       |   |   |   `-- num-conv v0.2.2",
+    "    |   |       |   |   |-- time-core feature \"default\"",
+    "    |   |       |   |   |   `-- time-core v0.1.9",
+    "    |   |       |   |   `-- time-macros feature \"default\"",
+    "    |   |       |   |       `-- time-macros v0.2.32 (proc-macro)",
+    "    |   |       |   |           |-- num-conv feature \"default\"",
+    "    |   |       |   |           |   `-- num-conv v0.2.2",
+    "    |   |       |   |           `-- time-core feature \"default\"",
+    "    |   |       |   |               `-- time-core v0.1.9",
+    "    |   |       |   |-- time feature \"std\"",
+    "    |   |       |   |   |-- time v0.3.55",
+    "    |   |       |   |   `-- time feature \"alloc\"",
+    "    |   |       |   |       `-- time v0.3.55",
+    "    |   |       |   `-- time-macros feature \"formatting\"",
+    "    |   |       |       `-- time-macros v0.2.32 (proc-macro)",
+    "    |   |       |-- time feature \"macros\"",
+    "    |   |       |   `-- time v0.3.55",
+    "    |   |       |-- time feature \"parsing\"",
+    "    |   |       |   |-- time v0.3.55",
+    "    |   |       |   `-- time-macros feature \"parsing\"",
+    "    |   |       |       `-- time-macros v0.2.32 (proc-macro)",
+    "    |   |       `-- time feature \"std\"",
+    "    |   |       [build-dependencies]",
+    "    |   |       `-- version_check feature \"default\"",
+    "    |   |-- dirs feature \"default\"",
+    "    |   |   `-- dirs v7.0.0",
+    "    |   |       `-- dirs-sys feature \"default\"",
+    "    |   |           `-- dirs-sys v0.5.0",
+    "    |   |               |-- libc feature \"default\"",
+    "    |   |               `-- option-ext feature \"default\"",
+    "    |   |                   `-- option-ext v0.2.0",
+    "    |   |-- http feature \"default\"",
+    "    |   |   |-- http v1.6.0",
+    "    |   |   |   |-- itoa feature \"default\"",
+    "    |   |   |   `-- bytes feature \"default\"",
+    "    |   |   |       |-- bytes v1.12.2",
+    "    |   |   |       `-- bytes feature \"std\"",
+    "    |   |   |           `-- bytes v1.12.2",
+    "    |   |   `-- http feature \"std\"",
+    "    |   |       `-- http v1.6.0",
+    "    |   |-- javascriptcore-rs feature \"default\"",
+    "    |   |   |-- javascriptcore-rs v2.1.0",
+    "    |   |   |   |-- glib feature \"default\"",
+    "    |   |   |   |-- bitflags feature \"default\"",
+    "    |   |   |   `-- javascriptcore-rs-sys feature \"default\"",
+    "    |   |   |       `-- javascriptcore-rs-sys v2.1.0",
+    "    |   |   |           |-- glib-sys feature \"default\"",
+    "    |   |   |           |-- libc feature \"default\"",
+    "    |   |   |           `-- gobject-sys feature \"default\"",
+    "    |   |   |           [build-dependencies]",
+    "    |   |   |           `-- system-deps feature \"default\"",
+    "    |   |   `-- javascriptcore-rs feature \"v2_38\"",
+    "    |   |       |-- javascriptcore-rs v2.1.0",
+    "    |   |       |-- javascriptcore-rs feature \"v2_28\"",
+    "    |   |       |   |-- javascriptcore-rs v2.1.0",
+    "    |   |       |   `-- javascriptcore-rs-sys feature \"v2_28\"",
+    "    |   |       |       `-- javascriptcore-rs-sys v2.1.0",
+    "    |   |       `-- javascriptcore-rs-sys feature \"v2_38\"",
+    "    |   |           |-- javascriptcore-rs-sys v2.1.0",
+    "    |   |           `-- javascriptcore-rs-sys feature \"v2_28\"",
+    "    |   |-- javascriptcore-rs feature \"v2_28\"",
+    "    |   |-- soup3 feature \"default\"",
+    "    |   |   |-- soup3 v0.9.0",
+    "    |   |   |   |-- libc feature \"default\"",
+    "    |   |   |   |-- glib feature \"default\"",
+    "    |   |   |   |-- glib feature \"v2_66\"",
+    "    |   |   |   |   |-- glib v0.22.11",
+    "    |   |   |   |   |-- glib-sys feature \"v2_66\"",
+    "    |   |   |   |   |   |-- glib-sys v0.22.11",
+    "    |   |   |   |   |   `-- glib-sys feature \"v2_64\"",
+    "    |   |   |   |   |       |-- glib-sys v0.22.11",
+    "    |   |   |   |   |       `-- glib-sys feature \"v2_62\"",
+    "    |   |   |   |   |           |-- glib-sys v0.22.11",
+    "    |   |   |   |   |           `-- glib-sys feature \"v2_60\"",
+    "    |   |   |   |   |               |-- glib-sys v0.22.11",
+    "    |   |   |   |   |               `-- glib-sys feature \"v2_58\"",
+    "    |   |   |   |   |                   `-- glib-sys v0.22.11",
+    "    |   |   |   |   |-- gobject-sys feature \"v2_66\"",
+    "    |   |   |   |   |   |-- gobject-sys v0.22.9",
+    "    |   |   |   |   |   `-- gobject-sys feature \"v2_62\"",
+    "    |   |   |   |   |       |-- gobject-sys v0.22.9",
+    "    |   |   |   |   |       `-- gobject-sys feature \"v2_58\"",
+    "    |   |   |   |   |           `-- gobject-sys v0.22.9",
+    "    |   |   |   |   `-- glib feature \"v2_64\"",
+    "    |   |   |   |       |-- glib v0.22.11",
+    "    |   |   |   |       |-- glib-sys feature \"v2_64\"",
+    "    |   |   |   |       `-- glib feature \"v2_62\"",
+    "    |   |   |   |           |-- glib v0.22.11",
+    "    |   |   |   |           |-- glib-sys feature \"v2_62\"",
+    "    |   |   |   |           |-- gobject-sys feature \"v2_62\"",
+    "    |   |   |   |           `-- glib feature \"v2_60\"",
+    "    |   |   |   |               |-- glib v0.22.11",
+    "    |   |   |   |               |-- glib-sys feature \"v2_60\"",
+    "    |   |   |   |               `-- glib feature \"v2_58\"",
+    "    |   |   |   |                   |-- glib v0.22.11",
+    "    |   |   |   |                   |-- glib-sys feature \"v2_58\"",
+    "    |   |   |   |                   `-- gobject-sys feature \"v2_58\"",
+    "    |   |   |   |-- futures-channel feature \"default\"",
+    "    |   |   |   |-- gio feature \"default\"",
+    "    |   |   |   |-- gio feature \"v2_70\"",
+    "    |   |   |   |   |-- gio v0.22.11",
+    "    |   |   |   |   |-- glib feature \"v2_70\"",
+    "    |   |   |   |   |   |-- glib v0.22.11",
+    "    |   |   |   |   |   |-- glib-sys feature \"v2_70\"",
+    "    |   |   |   |   |   |   |-- glib-sys v0.22.11",
+    "    |   |   |   |   |   |   `-- glib-sys feature \"v2_68\"",
+    "    |   |   |   |   |   |       |-- glib-sys v0.22.11",
+    "    |   |   |   |   |   |       `-- glib-sys feature \"v2_66\"",
+    "    |   |   |   |   |   |-- gobject-sys feature \"v2_70\"",
+    "    |   |   |   |   |   |   |-- gobject-sys v0.22.9",
+    "    |   |   |   |   |   |   `-- gobject-sys feature \"v2_68\"",
+    "    |   |   |   |   |   |       |-- gobject-sys v0.22.9",
+    "    |   |   |   |   |   |       `-- gobject-sys feature \"v2_66\"",
+    "    |   |   |   |   |   `-- glib feature \"v2_68\"",
+    "    |   |   |   |   |       |-- glib v0.22.11",
+    "    |   |   |   |   |       |-- glib-sys feature \"v2_68\"",
+    "    |   |   |   |   |       |-- gobject-sys feature \"v2_68\"",
+    "    |   |   |   |   |       `-- glib feature \"v2_66\"",
+    "    |   |   |   |   |-- gio-sys feature \"v2_70\"",
+    "    |   |   |   |   |   |-- gio-sys v0.22.11",
+    "    |   |   |   |   |   `-- gio-sys feature \"v2_68\"",
+    "    |   |   |   |   |       |-- gio-sys v0.22.11",
+    "    |   |   |   |   |       `-- gio-sys feature \"v2_66\"",
+    "    |   |   |   |   |           |-- gio-sys v0.22.11",
+    "    |   |   |   |   |           `-- gio-sys feature \"v2_64\"",
+    "    |   |   |   |   |               |-- gio-sys v0.22.11",
+    "    |   |   |   |   |               `-- gio-sys feature \"v2_62\"",
+    "    |   |   |   |   |                   |-- gio-sys v0.22.11",
+    "    |   |   |   |   |                   `-- gio-sys feature \"v2_60\"",
+    "    |   |   |   |   |                       |-- gio-sys v0.22.11",
+    "    |   |   |   |   |                       `-- gio-sys feature \"v2_58\"",
+    "    |   |   |   |   |                           `-- gio-sys v0.22.11",
+    "    |   |   |   |   `-- gio feature \"v2_68\"",
+    "    |   |   |   |       |-- gio v0.22.11",
+    "    |   |   |   |       |-- glib feature \"v2_68\"",
+    "    |   |   |   |       |-- gio-sys feature \"v2_68\"",
+    "    |   |   |   |       `-- gio feature \"v2_66\"",
+    "    |   |   |   |           |-- gio v0.22.11",
+    "    |   |   |   |           |-- glib feature \"v2_66\"",
+    "    |   |   |   |           |-- gio-sys feature \"v2_66\"",
+    "    |   |   |   |           `-- gio feature \"v2_64\"",
+    "    |   |   |   |               |-- gio v0.22.11",
+    "    |   |   |   |               |-- glib feature \"v2_64\"",
+    "    |   |   |   |               |-- gio-sys feature \"v2_64\"",
+    "    |   |   |   |               `-- gio feature \"v2_62\"",
+    "    |   |   |   |                   |-- gio v0.22.11",
+    "    |   |   |   |                   |-- glib feature \"v2_62\"",
+    "    |   |   |   |                   |-- gio-sys feature \"v2_62\"",
+    "    |   |   |   |                   `-- gio feature \"v2_60\"",
+    "    |   |   |   |                       |-- gio v0.22.11",
+    "    |   |   |   |                       |-- glib feature \"v2_60\"",
+    "    |   |   |   |                       |-- gio-sys feature \"v2_60\"",
+    "    |   |   |   |                       `-- gio feature \"v2_58\"",
+    "    |   |   |   |                           |-- gio v0.22.11",
+    "    |   |   |   |                           |-- glib feature \"v2_58\"",
+    "    |   |   |   |                           `-- gio-sys feature \"v2_58\"",
+    "    |   |   |   `-- soup3-sys feature \"default\"",
+    "    |   |   |       `-- soup3-sys v0.9.0",
+    "    |   |   |           |-- glib-sys feature \"default\"",
+    "    |   |   |           |-- libc feature \"default\"",
+    "    |   |   |           |-- gobject-sys feature \"default\"",
+    "    |   |   |           `-- gio-sys feature \"default\"",
+    "    |   |   |           [build-dependencies]",
+    "    |   |   |           `-- system-deps feature \"default\"",
+    "    |   |   |               `-- system-deps v7.0.8",
+    "    |   |   |                   |-- cfg-expr feature \"default\"",
+    "    |   |   |                   |-- cfg-expr feature \"targets\"",
+    "    |   |   |                   |-- heck feature \"default\"",
+    "    |   |   |                   |-- pkg-config feature \"default\"",
+    "    |   |   |                   |-- toml feature \"parse\"",
+    "    |   |   |                   |-- toml feature \"std\"",
+    "    |   |   |                   `-- version-compare feature \"default\"",
+    "    |   |   `-- soup3-sys feature \"v3_0\"",
+    "    |   |       `-- soup3-sys v0.9.0",
+    "    |   |-- thiserror feature \"default\"",
+    "    |   |   |-- thiserror v2.0.27",
+    "    |   |   |   `-- thiserror-impl feature \"default\"",
+    "    |   |   |       `-- thiserror-impl v2.0.27 (proc-macro)",
+    "    |   |   |           |-- proc-macro2 feature \"default\"",
+    "    |   |   |           |-- unicode-ident feature \"default\"",
+    "    |   |   |           |-- quote feature \"default\"",
+    "    |   |   |           `-- syn feature \"default\"",
+    "    |   |   `-- thiserror feature \"std\"",
+    "    |   |       `-- thiserror v2.0.27",
+    "    |   |-- webkit2gtk feature \"default\"",
+    "    |   |   `-- webkit2gtk v3.1.0",
+    "    |   |       |-- gtk feature \"default\"",
+    "    |   |       |-- glib-sys feature \"default\"",
+    "    |   |       |-- libc feature \"default\"",
+    "    |   |       |-- gobject-sys feature \"default\"",
+    "    |   |       |-- glib feature \"default\"",
+    "    |   |       |-- bitflags feature \"default\"",
+    "    |   |       |-- gio-sys feature \"default\"",
+    "    |   |       |-- cairo-rs feature \"default\"",
+    "    |   |       |-- gdk feature \"default\"",
+    "    |   |       |-- gio feature \"default\"",
+    "    |   |       |-- gdk-sys feature \"default\"",
+    "    |   |       |-- gtk-sys feature \"default\"",
+    "    |   |       |-- once_cell feature \"default\"",
+    "    |   |       |-- javascriptcore-rs feature \"default\"",
+    "    |   |       |-- soup3 feature \"default\"",
+    "    |   |       `-- webkit2gtk-sys feature \"default\"",
+    "    |   |           `-- webkit2gtk-sys v3.1.0",
+    "    |   |               |-- glib-sys feature \"default\"",
+    "    |   |               |-- libc feature \"default\"",
+    "    |   |               |-- gobject-sys feature \"default\"",
+    "    |   |               |-- bitflags feature \"default\"",
+    "    |   |               |-- gio-sys feature \"default\"",
+    "    |   |               |-- cairo-sys-rs feature \"default\"",
+    "    |   |               |-- gdk-sys feature \"default\"",
+    "    |   |               |-- gtk-sys feature \"default\"",
+    "    |   |               |-- javascriptcore-rs-sys feature \"default\"",
+    "    |   |               `-- soup3-sys feature \"default\"",
+    "    |   |               [build-dependencies]",
+    "    |   |               |-- system-deps feature \"default\"",
+    "    |   |               `-- pkg-config feature \"default\"",
+    "    |   |-- webkit2gtk feature \"v2_38\"",
+    "    |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |-- webkit2gtk feature \"v2_36\"",
+    "    |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |-- webkit2gtk feature \"v2_34\"",
+    "    |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |-- webkit2gtk feature \"v2_32\"",
+    "    |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |-- webkit2gtk feature \"v2_30\"",
+    "    |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |-- webkit2gtk feature \"v2_28\"",
+    "    |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_26\"",
+    "    |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_24\"",
+    "    |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_22\"",
+    "    |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_20\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_18\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_16\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_14\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_12\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_10\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_8\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_6\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk feature \"v2_4\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk feature \"v2_2\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_6\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_8\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_6\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_10\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_8\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_12\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_10\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_14\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_12\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_16\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_14\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_18\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_16\"",
+    "    |   |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_20\"",
+    "    |   |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_18\"",
+    "    |   |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_22\"",
+    "    |   |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_20\"",
+    "    |   |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_24\"",
+    "    |   |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_22\"",
+    "    |   |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_26\"",
+    "    |   |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_24\"",
+    "    |   |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_28\"",
+    "    |   |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_26\"",
+    "    |   |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_30\"",
+    "    |   |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_28\"",
+    "    |   |   |   |   |   `-- webkit2gtk-sys feature \"v2_32\"",
+    "    |   |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |   |       `-- webkit2gtk-sys feature \"v2_30\"",
+    "    |   |   |   |   `-- webkit2gtk-sys feature \"v2_34\"",
+    "    |   |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |   |       `-- webkit2gtk-sys feature \"v2_32\"",
+    "    |   |   |   `-- webkit2gtk-sys feature \"v2_36\"",
+    "    |   |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |   |       `-- webkit2gtk-sys feature \"v2_34\"",
+    "    |   |   `-- webkit2gtk-sys feature \"v2_38\"",
+    "    |   |       |-- webkit2gtk-sys v3.1.0",
+    "    |   |       `-- webkit2gtk-sys feature \"v2_36\"",
+    "    |   `-- webkit2gtk-sys feature \"default\"",
+    "    |-- wry feature \"javascriptcore-rs\"",
+    "    |   `-- wry v0.58.2",
+    "    |-- wry feature \"soup3\"",
+    "    |   `-- wry v0.58.2",
+    "    |-- wry feature \"webkit2gtk\"",
+    "    |   `-- wry v0.58.2",
+    "    `-- wry feature \"webkit2gtk-sys\"",
+    "        `-- wry v0.58.2"
+  ],
+  "packages": [
+    {
+      "package": "adler2 v2.0.1",
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "ascii v1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "d92bec98840b8f03a5ff5413de5293bfcd8bf96467cf5452609f939ec6f5de16",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2023-0015",
+          ">= 0.9.3"
+        ]
+      ]
+    },
+    {
+      "package": "async-channel v2.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "924ed96dd52d1b75e9c1a3e6275715fd320f5f9439fb5a4a11fa51f4221158d2",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "atk v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "780a62f5d3373a8461bdc9258527bd03fe9299779446681199005712b24cc1d7",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "atk-sys v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "56fd0f13d1dedae306538653b8e42034a2260d1ac3ee920e7a5c31475d7184a5",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "autocfg v1.5.2",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "base64 v0.22.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc"
+      ],
+      "archiveSha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2017-0004",
+          ">= 0.5.2"
+        ]
+      ]
+    },
+    {
+      "package": "bitflags v2.13.3",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3b5a669bcc736fea33ebf6dd91582933f8a3a409fec6b08e0a36d401736a86a6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "block-buffer v0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "bytes v1.12.2",
+      "license": "MIT",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0007",
+          ">= 1.11.1"
+        ]
+      ]
+    },
+    {
+      "package": "cairo-rs v0.22.11",
+      "license": "MIT",
+      "features": [
+        "default",
+        "glib",
+        "use_glib"
+      ],
+      "archiveSha256": "62bf7f026ae17fe688938438ec1da2b69f69832f1428a17258f6ee9a7f6e1815",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "cairo-sys-rs v0.22.9",
+      "license": "MIT",
+      "features": [
+        "glib-sys",
+        "use_glib"
+      ],
+      "archiveSha256": "ee548131103ad8f698c6725669647b9c757b3b66992dd6a026037596417bee21",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "cfg-expr v0.20.11",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "target-lexicon",
+        "targets"
+      ],
+      "archiveSha256": "edd44d82755fb9210fb10d9daf8dd7e522da0efe1d5f263cffc5db07725663ff",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "cfg-if v1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "chunked_transfer v1.6.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "ca88cad621b9f8599c2654cdff6ac6b9bf737c51afbc9170b2c5be8665ba7658",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "concurrent-queue v2.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "cookie v0.18.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2017-0005",
+          ">= 0.7.6"
+        ],
+        [
+          "RUSTSEC-2026-0594",
+          ">= 0.18.3"
+        ]
+      ]
+    },
+    {
+      "package": "cpufeatures v0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "crc32fast v1.5.6",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "crossbeam-channel v0.5.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "98b0cc327b5bc766e7fda9c9260cc0fa81b43a8e240440422dff70788e3f9ef1",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0052",
+          ">= 0.4.4"
+        ],
+        [
+          "RUSTSEC-2022-0019",
+          ">= 0.4.3"
+        ],
+        [
+          "RUSTSEC-2025-0024",
+          ">= 0.5.15"
+        ]
+      ]
+    },
+    {
+      "package": "crossbeam-utils v0.8.23",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2022-0041",
+          ">= 0.8.7"
+        ]
+      ]
+    },
+    {
+      "package": "crypto-common v0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "deranged v0.5.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "digest v0.10.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "block-buffer",
+        "core-api",
+        "default"
+      ],
+      "archiveSha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "dirs v7.0.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "8d57d423b3c82e89b9a24ca3091fee61f456a26edbd28d26c65906f4bc1dcd8f",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "dirs-sys v0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "e01a3366d27ee9890022452ee61b2b63a67e6f13f58900b651ff5665f0bb1fab",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "displaydoc v0.2.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "dlopen2 v0.8.2",
+      "license": "MIT",
+      "features": [
+        "default",
+        "derive",
+        "dlopen2_derive",
+        "symbor",
+        "wrapper"
+      ],
+      "archiveSha256": "5e2c5bd4158e66d1e215c49b837e11d62f3267b30c92f1d171c4d3105e3dc4d4",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "dlopen2_derive v0.4.3",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "0fbbb781877580993a8707ec48672673ec7b81eeba04cfd2310bd28c08e47c8f",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "dpi v0.1.2",
+      "license": "Apache-2.0 AND MIT",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "equivalent v1.0.3",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "event-listener v5.4.2",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "parking",
+        "std"
+      ],
+      "archiveSha256": "5a23add41df1562121a9393cb065eab5146a1242410f23a644851e90cfd669d2",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0221",
+          ">= 5.4.2"
+        ]
+      ]
+    },
+    {
+      "package": "event-listener-strategy v0.5.4",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "8be9f3dfaaffdae2972880079a491a1a8bb7cbed0b8dd7a347f668b4150a3b93",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "fdeflate v0.3.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "field-offset v0.3.8",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "ad8997c5852f91b33ca373ba3682ce7bb3f17e42f92b801a138cd9ecec0b596c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "flate2 v1.1.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "any_impl",
+        "default",
+        "miniz_oxide",
+        "rust_backend"
+      ],
+      "archiveSha256": "843fba2746e448b37e26a819579957415c8cef339bf08564fe8b7ddbd959573c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "form_urlencoded v1.2.3",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "futures-channel v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "futures-core v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "futures-executor v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "futures-io v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "futures-macro v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "futures-task v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0060",
+          ">= 0.3.6"
+        ],
+        [
+          "RUSTSEC-2020-0061",
+          ">= 0.3.5"
+        ]
+      ]
+    },
+    {
+      "package": "futures-util v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "async-await",
+        "async-await-macro",
+        "default",
+        "futures-macro",
+        "slab",
+        "std"
+      ],
+      "archiveSha256": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0059",
+          ">= 0.3.7"
+        ],
+        [
+          "RUSTSEC-2020-0062",
+          ">= 0.3.2"
+        ]
+      ]
+    },
+    {
+      "package": "gdk v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "50b79a7fa8b0e9fe6c77118e48cc00a23eb41052c190434d9cda7746418efca6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gdk-pixbuf v0.22.11",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "aabb44971913eb9f7bf6747f6e88889386007d8ce8cfd1ca2735751b664e7079",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gdk-pixbuf-sys v0.22.9",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "9d5209294ba3775f9b650bf78bfadeba4332089f2329b3e2f6ce0a4957a45bff",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gdk-sys v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "463ac2e2f204918dcaeb3c34810bd7fe94448d2b8d4fa13a5ab45a4fc3e88e50",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gdkwayland-sys v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "82559ece0c0952519a3513ecd90638e5db59e00c851f1d3ea05ac7ff2a46942e",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "generic-array v0.14.7",
+      "license": "MIT",
+      "features": [
+        "more_lengths"
+      ],
+      "archiveSha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0146",
+          ">= 0.13.3"
+        ]
+      ]
+    },
+    {
+      "package": "getrandom v0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gio v0.22.11",
+      "license": "MIT",
+      "features": [
+        "v2_58",
+        "v2_60",
+        "v2_62",
+        "v2_64",
+        "v2_66",
+        "v2_68",
+        "v2_70"
+      ],
+      "archiveSha256": "536990682bab3b8bf68a78d298ccae69702a114290b096edf2bec6eb2e4013b3",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gio-sys v0.22.11",
+      "license": "MIT",
+      "features": [
+        "v2_58",
+        "v2_60",
+        "v2_62",
+        "v2_64",
+        "v2_66",
+        "v2_68",
+        "v2_70"
+      ],
+      "archiveSha256": "b9c253490f9a475047f109bf6ccb68c407e9d186b7bfab01849188f4e669e669",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "glib v0.22.11",
+      "license": "MIT",
+      "features": [
+        "default",
+        "futures",
+        "futures-channel",
+        "futures-core",
+        "futures-executor",
+        "futures-task",
+        "futures-util",
+        "gio",
+        "gio-sys",
+        "v2_58",
+        "v2_60",
+        "v2_62",
+        "v2_64",
+        "v2_66",
+        "v2_68",
+        "v2_70"
+      ],
+      "archiveSha256": "c9c4cbf1972a07741ae5ce9b23a582a90efc69745fc713f8b037b8d962f604da",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2024-0429",
+          ">=0.20.0"
+        ]
+      ]
+    },
+    {
+      "package": "glib-macros v0.22.11",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "d4014e54e2049108c93cf278b64e89f490849402e09b455a25dfa2098cc35093",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "glib-sys v0.22.11",
+      "license": "MIT",
+      "features": [
+        "v2_58",
+        "v2_60",
+        "v2_62",
+        "v2_64",
+        "v2_66",
+        "v2_68",
+        "v2_70"
+      ],
+      "archiveSha256": "8b01e8b94529c2698b98f765b887f1e001b76195c1e25d1139aa9336019e745d",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gobject-sys v0.22.9",
+      "license": "MIT",
+      "features": [
+        "v2_58",
+        "v2_62",
+        "v2_66",
+        "v2_68",
+        "v2_70"
+      ],
+      "archiveSha256": "07595c9ba696bd9819cb6a8df39f08078f3dd679508fe052dd558492c2053834",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gtk v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "a86cafafc177054a1d555a0b302044d2b5f82e1c1e23d152a7ba252dc6bfced0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gtk-sys v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "a0e6f055c4a2ce6598b32373595b0c9985f1c7cc448afe4f09fee33fb738b488",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "gtk3-macros v0.19.0",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "5fcce21fcb0c4c4fc48bab8d4eee5aacdb361f85d234756430e6e793bd3d95cf",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "hashbrown v0.17.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2024-0402",
+          ">= 0.15.1"
+        ]
+      ]
+    },
+    {
+      "package": "heck v0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "http v1.6.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2019-0033",
+          ">= 0.1.20"
+        ],
+        [
+          "RUSTSEC-2019-0034",
+          ">= 0.1.20"
+        ]
+      ]
+    },
+    {
+      "package": "httpdate v1.0.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_collections v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "fe090a42a0d3140fed8c63263ed1fecc02422cb2f4bfe55cd8de2de1b8e105dd",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_locale_core v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "zerovec"
+      ],
+      "archiveSha256": "25d29b57c17c6528d0dc4c2141cfa2d08200465acb537a3909c8b9b8a4a984c0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_normalizer v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "compiled_data"
+      ],
+      "archiveSha256": "404a3b8c486f205c87fe7f23ab6894d84a4ad76d6e4671ae1981ba7def87c599",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_normalizer_data v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "20f0088bfb7441f7a37fa0c9e20cb1e9cba1cac6b9ce8cd2a6dc44294f8e8cbc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_properties v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "compiled_data"
+      ],
+      "archiveSha256": "2ea83d991c56158f7cf898bf86436c1dfe7c07ee82fe88951f2695c9f37a379f",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_properties_data v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "b98f29af82d02b163fe50161388350e743bb3107cc8e8c2f7314cb505faddfcf",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "icu_provider v2.4.0",
+      "license": "Unicode-3.0",
+      "features": [
+        "baked"
+      ],
+      "archiveSha256": "413099315636c588ee8f011190b329b971a09a8fae9d157e01dcae8379468514",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "idna v1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "compiled_data",
+        "std"
+      ],
+      "archiveSha256": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2024-0421",
+          ">= 1.0.0"
+        ]
+      ]
+    },
+    {
+      "package": "idna_adapter v1.2.2",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "compiled_data"
+      ],
+      "archiveSha256": "cb68373c0d6620ef8105e855e7745e18b0d00d3bdb07fb532e434244cdb9a714",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "indexmap v2.15.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "itoa v1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "javascriptcore-rs v2.1.0",
+      "license": "MIT",
+      "features": [
+        "default",
+        "v2_28",
+        "v2_38"
+      ],
+      "archiveSha256": "7481d6ae0ba570cd25ac36481911395bb00715859d520da3444ad77c08762baa",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "javascriptcore-rs-sys v2.1.0",
+      "license": "MIT",
+      "features": [
+        "v2_28",
+        "v2_38"
+      ],
+      "archiveSha256": "a6d0ad3598dd4db3a85224e1447764b62f3762c9298892474a2cf3ccd1cd11ff",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "libc v0.2.192",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "litemap v0.8.3",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "lock_api v0.4.14",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "atomic_usize",
+        "default"
+      ],
+      "archiveSha256": "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0070",
+          ">= 0.4.2"
+        ]
+      ]
+    },
+    {
+      "package": "log v0.4.35",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "memchr v2.8.4",
+      "license": "Unlicense OR MIT",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "memoffset v0.9.1",
+      "license": "MIT",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2019-0011",
+          ">= 0.5.0"
+        ],
+        [
+          "RUSTSEC-2023-0045",
+          ">= 0.6.2"
+        ]
+      ]
+    },
+    {
+      "package": "miniz_oxide v0.8.9",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "features": [
+        "default",
+        "simd",
+        "simd-adler32",
+        "with-alloc"
+      ],
+      "archiveSha256": "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "num-conv v0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "once_cell v1.21.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "default",
+        "race",
+        "std"
+      ],
+      "archiveSha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2019-0017",
+          ">= 1.0.1"
+        ]
+      ]
+    },
+    {
+      "package": "option-ext v0.2.0",
+      "license": "MPL-2.0",
+      "features": [],
+      "archiveSha256": "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "pango v0.22.9",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "0b2022dbbd82e1c42bd950a6f1df9b98c796e725dce5ec275e03cbf9772e4efa",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "pango-sys v0.22.11",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "dd6be7bdb6cde4c49703315c1818a14382ce500dce57179a8d05f1c5efe4955f",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "parking v2.2.1",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "f38d5652c16fde515bb1ecef450ab0f6a219d619a7274976324d5e377f7dceba",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "parking_lot v0.12.5",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "parking_lot_core v0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "percent-encoding v2.3.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "pin-project-lite v0.2.19",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "pkg-config v0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "png v0.18.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "potential_utf v0.1.6",
+      "license": "Unicode-3.0",
+      "features": [
+        "zerovec"
+      ],
+      "archiveSha256": "d83eb9bc6d8e5cf568e7a1101d60ee05e81ed50ea106026f3d18deeb046d7661",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "powerfmt v0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "proc-macro-crate v3.5.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "proc-macro2 v1.0.113",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "archiveSha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "quote v1.0.47",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "archiveSha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "raw-window-handle v0.6.2",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "scopeguard v1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "serde_core v1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "serde_json v1.0.157",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "arbitrary_precision",
+        "std"
+      ],
+      "archiveSha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0649",
+          ">= 1.0.157"
+        ],
+        [
+          "RUSTSEC-2026-0650",
+          ">= 1.0.157"
+        ],
+        [
+          "RUSTSEC-2026-0659",
+          ">= 1.0.156"
+        ]
+      ]
+    },
+    {
+      "package": "serde_spanned v1.1.3",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "sha2 v0.10.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2021-0100",
+          ">= 0.9.8"
+        ]
+      ]
+    },
+    {
+      "package": "simd-adler32 v0.3.10",
+      "license": "MIT",
+      "features": [
+        "const-generics",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "slab v0.4.12",
+      "license": "MIT",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2025-0047",
+          ">= 0.4.11"
+        ]
+      ]
+    },
+    {
+      "package": "smallvec v1.16.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "const_generics",
+        "const_new",
+        "union"
+      ],
+      "archiveSha256": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2018-0003",
+          ">= 0.6.3"
+        ],
+        [
+          "RUSTSEC-2018-0018",
+          ">= 0.6.13"
+        ],
+        [
+          "RUSTSEC-2019-0009",
+          ">= 0.6.10"
+        ],
+        [
+          "RUSTSEC-2019-0012",
+          ">= 0.6.10"
+        ],
+        [
+          "RUSTSEC-2021-0003",
+          ">= 1.6.1"
+        ]
+      ]
+    },
+    {
+      "package": "soup3 v0.9.0",
+      "license": "MIT",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "92d38b59ff6d302538efd337e15d04d61c5b909ec223c60ae4061d74605a962a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "soup3-sys v0.9.0",
+      "license": "MIT",
+      "features": [
+        "v3_0"
+      ],
+      "archiveSha256": "79d5d25225bb06f83b78ff8cc35973b56d45fcdd21af6ed6d2bbd67f5a6f9bea",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "stable_deref_trait v1.2.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "syn v2.0.119",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "clone-impls",
+        "default",
+        "derive",
+        "extra-traits",
+        "parsing",
+        "printing",
+        "proc-macro"
+      ],
+      "archiveSha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "syn v3.0.12",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "clone-impls",
+        "default",
+        "derive",
+        "extra-traits",
+        "fold",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro",
+        "visit"
+      ],
+      "archiveSha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "synstructure v0.14.0",
+      "license": "MIT",
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "archiveSha256": "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "system-deps v7.0.8",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "396a35feb67335377e0251fcbc1092fc85c484bd4e3a7a54319399da127796e7",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "system-deps v9.0.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "db551ad38aac61d5e0343e0eeeb0163be3115c4e23b6a025959570ee0c03c67d",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "tao v0.38.0",
+      "license": "Apache-2.0",
+      "features": [
+        "rwh_06"
+      ],
+      "archiveSha256": "018765afffb658648fbdfa825af8f117ceee0499296811802d8359663932e7b7",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0717",
+          ">= 0.37.2"
+        ]
+      ]
+    },
+    {
+      "package": "target-lexicon v0.13.5",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "features": [
+        "default"
+      ],
+      "archiveSha256": "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "thiserror v2.0.27",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "thiserror-impl v2.0.27",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "time v0.3.55",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "formatting",
+        "macros",
+        "parsing",
+        "std"
+      ],
+      "archiveSha256": "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0071",
+          ">= 0.2.23"
+        ],
+        [
+          "RUSTSEC-2026-0009",
+          ">= 0.3.47"
+        ]
+      ]
+    },
+    {
+      "package": "time-core v0.1.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "time-macros v0.2.32",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "formatting",
+        "parsing"
+      ],
+      "archiveSha256": "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "tiny_http v0.12.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "22826deb6e42ee87fd85d2a0a786edcfe5038beadc483f9ad4b5c51dba37e215",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0031",
+          ">= 0.8.0"
+        ],
+        [
+          "RUSTSEC-2026-0729",
+          ">= 0.12.2"
+        ],
+        [
+          "RUSTSEC-2026-0730",
+          ">= 0.12.2"
+        ]
+      ]
+    },
+    {
+      "package": "tinystr v0.8.5",
+      "license": "Unicode-3.0",
+      "features": [
+        "zerovec"
+      ],
+      "archiveSha256": "abc840c238154d58f9e86b2792261edfde565a17696e1cda1a449de27979801a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "toml v1.2.3+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "parse",
+        "std"
+      ],
+      "archiveSha256": "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "toml_datetime v1.1.3+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "toml_edit v0.25.22+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "parse"
+      ],
+      "archiveSha256": "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "toml_parser v1.1.7+spec-1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "typenum v1.20.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "unicode-ident v1.0.27",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "features": [],
+      "archiveSha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "url v2.5.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "default",
+        "std"
+      ],
+      "archiveSha256": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0592",
+          ">= 2.5.9"
+        ]
+      ]
+    },
+    {
+      "package": "utf8_iter v1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "utf_types v1.0.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [],
+      "archiveSha256": "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "version-compare v0.2.2",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "0d4a1f349e2ec5ca1ec3dcaa1baae4dac542a45b9d7ea1778f88ab1ed96e48c9",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "version_check v0.9.5",
+      "license": "MIT/Apache-2.0",
+      "features": [],
+      "archiveSha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "webkit2gtk v3.1.0",
+      "license": "MIT",
+      "features": [
+        "v2_10",
+        "v2_12",
+        "v2_14",
+        "v2_16",
+        "v2_18",
+        "v2_2",
+        "v2_20",
+        "v2_22",
+        "v2_24",
+        "v2_26",
+        "v2_28",
+        "v2_30",
+        "v2_32",
+        "v2_34",
+        "v2_36",
+        "v2_38",
+        "v2_4",
+        "v2_6",
+        "v2_8"
+      ],
+      "archiveSha256": "96c626604de3cf25b809e97bdb771509428fbfa6f0b9ed45ef2e8eacedeee3c8",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "webkit2gtk-sys v3.1.0",
+      "license": "MIT",
+      "features": [
+        "v2_10",
+        "v2_12",
+        "v2_14",
+        "v2_16",
+        "v2_18",
+        "v2_20",
+        "v2_22",
+        "v2_24",
+        "v2_26",
+        "v2_28",
+        "v2_30",
+        "v2_32",
+        "v2_34",
+        "v2_36",
+        "v2_38",
+        "v2_6",
+        "v2_8"
+      ],
+      "archiveSha256": "99707dd86d56ab2cc7a35b083220067d28f293194f349df3afc92427f230a95b",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "winnow v1.0.5",
+      "license": "MIT",
+      "features": [
+        "alloc",
+        "ascii",
+        "binary",
+        "default",
+        "parser",
+        "std"
+      ],
+      "archiveSha256": "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "writeable v0.6.4",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "wry v0.58.2",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "javascriptcore-rs",
+        "os-webview",
+        "soup3",
+        "webkit2gtk",
+        "webkit2gtk-sys"
+      ],
+      "archiveSha256": "a9fadb3ce0a4ec6f7acddf364af8bbf14f5a1e532e5d5eed3b8141cdd3b3a774",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "yoke v0.8.4",
+      "license": "Unicode-3.0",
+      "features": [
+        "derive",
+        "zerofrom"
+      ],
+      "archiveSha256": "417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "yoke-derive v0.8.4",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "zerofrom v0.1.8",
+      "license": "Unicode-3.0",
+      "features": [
+        "derive"
+      ],
+      "archiveSha256": "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "zerofrom-derive v0.1.8",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": []
+    },
+    {
+      "package": "zerotrie v0.2.5",
+      "license": "Unicode-3.0",
+      "features": [
+        "yoke",
+        "zerofrom"
+      ],
+      "archiveSha256": "4ea269c3bd32f0a32c321907a2ae912ba6f4649bb0fc764a15627e99a7095a3f",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "zerovec v0.11.9",
+      "license": "Unicode-3.0",
+      "features": [
+        "derive",
+        "yoke"
+      ],
+      "archiveSha256": "f58a2799cfe9a1670c7ea8edbd52ef8edb93cb37a7f83bf31ba9e35d9dae6a40",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2024-0347",
+          ">= 0.10.4"
+        ]
+      ]
+    },
+    {
+      "package": "zerovec-derive v0.11.7",
+      "license": "Unicode-3.0",
+      "features": [],
+      "archiveSha256": "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a",
+      "buildOnly": false,
+      "procMacro": true,
+      "patched": [
+        [
+          "RUSTSEC-2024-0346",
+          ">= 0.10.3"
+        ]
+      ]
+    },
+    {
+      "package": "zmij v1.0.23",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    }
+  ],
+  "format": "utm.dependencies.2",
+  "rustsec": "3231c6234257742c4c9db43aa07cf9eaad7f9279",
+  "archiveSha256": "3cab603cb9b184d0b48b44bed1bd4cbf346a699182adffa58bd12a039975a16d",
+  "scope": "locked production and build features, excluding tests and the acceptance harness"
+}

@@ -1,0 +1,24 @@
+{
+  "scenario": {
+    "age": 18,
+    "country": "CA",
+    "platform": "Windows",
+    "prices": {
+      "prism_shards": 800
+    }
+  },
+  "cases": [
+    {
+      "offerId": "expedition_pass",
+      "case": "cancel"
+    },
+    {
+      "offerId": "expedition_pass",
+      "case": "success"
+    },
+    {
+      "offerId": "prism_shards",
+      "case": "duplicate"
+    }
+  ]
+}

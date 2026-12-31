@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 4,
+  "entitlements": [
+    {
+      "id": "pass",
+      "verseKey": "vip_pass",
+      "publicIdentity": {
+        "metadataStem": "OriginalPass",
+        "entitlementStem": "issued",
+        "priceStem": "historic",
+        "offerStem": "legacy"
+      },
+      "name": "VIP \"Pass\" {1}",
+      "shortDescription": "VIP",
+      "description": "Access.",
+      "priceVBucks": 500,
+      "itemType": "durable",
+      "maxCount": 1,
+      "autoConsume": false,
+      "iconTexture": "Icons.Pass",
+      "flags": {
+        "paidRandomItem": false,
+        "paidRandomItemOdds": "",
+        "paidArea": true,
+        "consequentialToGameplay": true
+      },
+      "triggers": {
+        "generateTriggerBinding": true,
+        "generateButtonBinding": true,
+        "generateSuccessTriggerBinding": true
+      },
+      "alternateOffers": [
+        {
+          "id": "alt",
+          "verseKey": "pass_alt",
+          "name": "Alternate",
+          "shortDescription": "VIP",
+          "description": "Access.",
+          "priceVBucks": 400,
+          "iconTexture": "Icons.Pass",
+          "restrictions": {
+            "minimumPurchaseAge": 13,
+            "blockedCountryCodes": [
+              "US"
+            ],
+            "blockedPlatformFamilies": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "verseKey": "box",
+      "name": "Box",
+      "shortDescription": "VIP",
+      "description": "Access.",
+      "priceVBucks": 500,
+      "itemType": "consumable",
+      "maxCount": 10,
+      "autoConsume": false,
+      "iconTexture": "Icons.Pass",
+      "flags": {
+        "paidRandomItem": true,
+        "paidRandomItemOdds": "A 75%, B 25%",
+        "paidArea": true,
+        "consequentialToGameplay": true
+      },
+      "durationDescription": "One use",
+      "triggers": {
+        "generateTriggerBinding": true,
+        "generateButtonBinding": true,
+        "generateSuccessTriggerBinding": true
+      },
+      "alternateOffers": []
+    }
+  ],
+  "bundles": [
+    {
+      "id": "kit",
+      "verseKey": "starter_kit",
+      "name": "Kit",
+      "shortDescription": "VIP",
+      "description": "Access.",
+      "priceVBucks": 500,
+      "iconTexture": "Icons.Pass",
+      "items": [
+        {
+          "entitlementId": "pass",
+          "offerVerseKey": "pass_alt",
+          "quantity": 1
+        },
+        {
+          "entitlementId": "box",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "storefrontMembership": {
+    "allOffers": [
+      {
+        "entitlementId": "pass"
+      },
+      {
+        "entitlementId": "pass",
+        "offerVerseKey": "pass_alt"
+      },
+      {
+        "entitlementId": "box"
+      },
+      {
+        "bundleId": "kit"
+      }
+    ],
+    "focused": []
+  },
+  "retiredVerseKeys": [
+    "old_pass"
+  ],
+  "config": {
+    "assetFolderName": "Icons",
+    "deviceClassName": "island_device",
+    "entitlementsModuleName": "IslandItems",
+    "infoModuleName": "IslandInfo",
+    "offersModuleName": "IslandOffers",
+    "pricesModuleName": "IslandPrices",
+    "targetVerseFileName": "AlpineShop.verse",
+    "contentFolderPath": "",
+    "autoBackup": false,
+    "enableVerseWorkflowServer": false,
+    "generateStorefrontBinding": true
+  }
+}

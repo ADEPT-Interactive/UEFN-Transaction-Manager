@@ -1,0 +1,100 @@
+.settingsPage .content{width:min(1230px,100%)}
+.prefsGrid{display:grid;gap:19px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.prefsGrid .panel{margin:0 0 19px}
+.prefsGrid .panelHead{margin-bottom:14px}
+.prefsGrid dl{grid-template-columns:minmax(82px,max-content) minmax(0,1fr);margin-bottom:0}
+.prefsGrid dd{overflow-wrap:anywhere}
+.themeOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+.themeOption{display:grid;padding:4px;gap:4px;min-width:0;border-radius:12px;border:1px solid var(--hard);color:var(--secondary);font-size:13px;font-weight:600}
+.themeOption:hover{border-color:var(--rim);background:var(--paper)}
+.themeOption[aria-pressed=true]{color:var(--accent);border-color:var(--rim);background:var(--select);box-shadow:0 0 0 1px var(--rim)}
+.themeOption>span:last-child{display:flex;align-items:center;gap:7px;padding:6px}
+.themeOption>span>svg:nth-child(2){margin-left:auto}
+.themeOption[aria-pressed=false]>span>svg:nth-child(2){display:none}
+.themeMini{height:74px;position:relative;background:#ebf1fa;overflow:hidden;border-radius:8px;box-shadow:inset 0 0 0 1px #0829421c}
+.themeMini.dark{background:#101e30}
+.themeMini.system{background:linear-gradient(120deg,#101e30 49%,#ebf1fa 49.6%)}
+.themeMini i{position:absolute;background:#315473;border-radius:3px;display:block;left:27%;width:39%;height:6px;top:19%}
+.themeMini i:first-child{inset:0 auto 0 0;width:18%;height:100%;background:linear-gradient(180deg,#285378,#162e48)}
+.themeMini.light i:first-child{background:linear-gradient(180deg,#c5d8ed,#d3e3f2)}
+.themeMini.dark i:nth-child(2){background:#dceafa}
+.themeMini.system i:nth-child(2){background:linear-gradient(120deg,#dceafa 90%,#315473 91%)}
+.themeMini i:nth-child(3){left:auto;right:6%;width:17%;background:#128eb0}
+.themeMini.dark i:nth-child(3){background:#64d8ea}
+.themeMini i:nth-child(n+4){top:38%;height:48%;width:20%;background:linear-gradient(45deg,#165a86,#4cbaca)}
+.themeMini i:nth-child(5){left:50%;background:linear-gradient(55deg,#c05b45,#ffd071)}
+.themeMini i:nth-child(6){left:73%;background:linear-gradient(55deg,#23657c,#7cdebe)}
+.prefLine,.buildCard,.updateIntro,.verifiedFiles,.verifiedLocation{display:flex;align-items:center;gap:14px}
+.prefLine{flex-wrap:wrap;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line);row-gap:9px}
+.prefLine:last-child{padding-bottom:0}
+.prefLine b,.updateIntro b{font-size:14px;font-weight:600}
+.prefLine small,.updateIntro small,.verifiedBuild small{display:block;margin-top:5px;color:var(--sub);font-size:12px}
+.prefChoices{padding:3px;background:var(--fill);border-radius:10px;display:flex;gap:2px;flex-wrap:wrap}
+.pref.btn{color:var(--sub);border:1px solid transparent;padding:0 9px;min-height:31px;border-radius:7px;font-size:12px}
+.pref.btn[aria-pressed=true]{color:var(--accent);border-color:var(--rim);background:var(--tint)}
+.pref.btn:hover{background:var(--soft);color:var(--ink)}
+.buildCard{flex-wrap:wrap;margin-bottom:16px}
+.productMark .mark,.updateIntro .mark{display:block}
+.buildCard h2{font-size:16px;letter-spacing:-.25px}
+.buildCard p{font-size:13px;margin-top:4px}
+.buildPanel .buildFacts{padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.buildPanel .dataLine{padding-bottom:0}
+.updateIntro{border-bottom:1px solid var(--line);padding-bottom:14px}
+.updateIntro>.mark{flex:none}
+.packageDialog{width:min(528px,90vw)}
+.packageDialog .dialogBody{padding-top:8px}
+.packageDialog .dialogBody p{margin:0}
+.packageDialog small{line-height:1.5}
+.packageDialog .verifiedBuild{border-radius:12px;background:var(--mintbg);color:var(--mint);padding:17px;display:grid;gap:13px}
+.packageDialog .verifiedBuild small{color:var(--secondary)}
+.packageDialog code{overflow-wrap:anywhere;font:12px/1.5 var(--mono);user-select:text}
+.verifiedFiles{color:var(--ink);font-size:13px}
+.verifiedLocation{background:var(--fill);border-radius:9px;padding:13px 15px}
+.verifiedLocation code{min-width:0;flex:1}
+#i_pin{font:13px var(--mono)}
+:root[data-density=compact] .rowArea.list .offer{padding-block:6px;min-height:54px}
+:root[data-density=compact] .rowArea.list .art{width:34px;height:34px;border-radius:8px}
+:root[data-density=compact] .rowArea.list .offerLabel{gap:10px}
+:root[data-density=compact] .rowArea.list .offerName small{margin-top:1px}
+:root[data-motion=reduced] *,:root[data-motion=reduced] *::before,:root[data-motion=reduced] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:1230px){.prefsGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.buildCard .grow{flex-basis:65%}}
+@media(max-width:1040px){.prefsGrid{grid-template-columns:minmax(0,1fr)}.settingsPage .content{max-width:770px}.themeMini{height:87px}.buildCard .grow{flex-basis:auto}}
+@media(max-width:650px){.themeOptions{gap:9px}.themeMini{height:62px}.themeOption>span:last-child{gap:4px;font-size:12px}.prefLine{gap:9px}.buildCard .grow{flex-basis:60%}}
+@media(forced-colors:active){.themeOption[aria-pressed=true],.pref.btn[aria-pressed=true]{border-color:Highlight;outline:2px solid Highlight}.themeMini{forced-color-adjust:none}}
+
+
+/* Read-only transfer is a distinct step. Keep labels and disabled values legible. */
+#surface>.migration{flex:none;gap:11px;min-width:0;line-height:1.35;border-bottom:1px solid var(--line);background:var(--select);color:var(--accent)}
+.migration .transferLine{display:flex;align-items:baseline;gap:3px 13px;flex-wrap:wrap}
+.transferLine b{font-size:13.5px;font-weight:650;color:var(--ink)}
+.transferLine span{font-size:12.5px;color:var(--secondary)}
+.transferLink{border-radius:7px;display:inline-flex;align-items:center;gap:4px;color:var(--accent);padding:7px 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.transferLink:hover{background:var(--tint)}
+.reviewing fieldset:disabled :is(input,select,textarea){-webkit-text-fill-color:var(--ink);color:var(--ink);opacity:1;cursor:text}
+.reviewing fieldset:disabled input::placeholder,.reviewing fieldset:disabled textarea::placeholder{-webkit-text-fill-color:var(--sub);opacity:1}
+.reviewing fieldset:disabled .toggle{opacity:1}
+.reviewing .status{cursor:default}
+#prompt.transferDialog{width:min(590px,93vw)}
+.transferDialog .dialogBody{padding-bottom:14px}
+.transferDialog .dialogBody>p{font-size:13px;margin:12px 0 10px}
+.transferDialog .dialogBody h3{font-size:14px;font-weight:650;color:var(--ink);margin:17px 0 6px}
+.transferDialog dl{grid-template-columns:max-content minmax(0,1fr);gap:5px 19px;margin:0;font-size:13px}
+.transferDialog dd,.transferFile b{overflow-wrap:anywhere}
+.transferFile{background:var(--select);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px}
+.transferFile>.glyph{color:var(--mint)}
+.transferFile .transferIcon{align-self:flex-start;background:var(--tint);color:var(--accent);border-radius:9px;display:grid;place-items:center;width:42px;height:42px;flex:none}
+.transferDialog .transferFile p{color:var(--secondary);font-size:13px;margin:2px 0 0}
+.transferCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:9px 0 11px;border-bottom:1px solid var(--line)}
+.transferCounts>div{display:flex;flex-direction:column}
+.transferCounts b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.3}
+.transferCounts span{font-size:12px;color:var(--sub)}
+.transferTable{border-spacing:0;border-collapse:collapse;font-size:13px;width:100%;color:var(--secondary)}
+.transferTable th,.transferTable td{font-weight:400;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.transferTable thead th{font-size:12px;color:var(--sub);background:var(--base);font-weight:600}
+.transferTable td:last-child{color:var(--ink);font-weight:600}
+.transferTable td.preserved{color:var(--mint)}
+.transferDialog .dialogBody .hint{margin-top:11px;font-size:13px}
+.transferDialog .dialogBody .transferFoot{color:var(--sub);font-size:12px}
+@media(max-width:750px){#surface>.migration{gap:4px}.migration>.glyph,.transferLine span{display:none}.transferLine b{font-size:12px}.migration .btn{font-size:12px;padding-inline:8px}.transferLink{font-size:12px}.transferLink .glyph{display:none}}
+@media(max-width:470px){.transferCounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.transferDialog .dialogFoot{flex-wrap:wrap}.transferTable th,.transferTable td{padding:5px}.transferLine{display:none!important}}
+@media(forced-colors:active){.reviewing fieldset:disabled :is(input,select,textarea){-webkit-text-fill-color:CanvasText}.transferLink{border:1px solid ButtonText}}

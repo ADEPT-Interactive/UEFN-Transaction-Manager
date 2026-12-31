@@ -1,0 +1,17 @@
+[package]
+name = "utm-linux"
+version = "5.0.0"
+edition = "2021"
+publish = false
+license-file = "../../LICENSE"
+
+[dependencies]
+utm-desktop = { path = "../desktop", default-features = false }
+gtk = { package = "gtk4", version = "0.10", default-features = false }
+
+[profile.release]
+strip = true
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+panic = "abort"

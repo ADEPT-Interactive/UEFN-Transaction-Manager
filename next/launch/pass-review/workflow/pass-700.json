@@ -1,0 +1,10 @@
+[
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "expedition_pass",
+    "value": {
+      "priceVBucks": 700
+    }
+  }
+]
