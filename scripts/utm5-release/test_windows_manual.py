@@ -20,6 +20,18 @@ def samples():
 
 
 class DesktopResources(unittest.TestCase):
+    def test_sdk_failure_exposes_only_the_controlled_stage(self):
+        failed = SimpleNamespace(returncode=1, stdout=(
+            'http://127.0.0.1:2222/mcp/project/private\n'
+            'SDK scenario custom · capture recovery list · observed [Private data]\n'
+        ).encode())
+        with patch.object(w, 'read', return_value=b'{"version":"1.32.1"}'), \
+             patch.object(w.subprocess, 'run', return_value=failed):
+            with self.assertRaisesRegex(ValueError, 'custom at capture recovery list') as error:
+                w.sdk_case(w.Path('App'), w.Path('Profile'), w.Path('SDK'), 'custom')
+            self.assertNotIn('Private data', str(error.exception))
+            self.assertNotIn('http://', str(error.exception))
+
     def test_profile_path_and_resource_guards(self):
         from unittest.mock import Mock
         profile = w.Path('relocated test') / 'profile'

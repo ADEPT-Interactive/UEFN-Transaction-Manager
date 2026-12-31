@@ -33,6 +33,8 @@
 
 [Illustrated 4.6.1 guide](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#quick-start) · [Generated Verse API](docs/GENERATED_VERSE_REFERENCE.md) · [Troubleshooting](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#troubleshooting-and-limits)
 
+**Paid random items.** Transaction Manager's odds field is optional. For a paid random item, show players the accurate numerical odds of every possible outcome before purchase. If you leave the field blank, provide that disclosure elsewhere in the island and clearly direct players to it. See [Epic’s in-island monetization guidelines](https://dev.epicgames.com/documentation/en-us/fortnite/guidelines-for-in-island-monetization-in-fortnite).
+
 ## Explore UTM 5
 
 UTM 5 brings catalog editing, storefront previews, transaction tests and generated Verse into a local workspace. The desktop and command line use the same Rust catalog engine. You can try the example without opening UEFN, signing in or making a purchase.

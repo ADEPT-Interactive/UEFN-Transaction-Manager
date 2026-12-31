@@ -79,12 +79,17 @@ try{
         if((Get-FileHash $old.FullName).Hash -ne $before -or (Get-FileHash $source).Hash -eq $before){throw "Incorrect recovery record"}
         Invoke-StudioButton $ui 'Recovery'
         if($Case -eq 'custom'){
+            # Relocated packages do not build Studio in the extraction.
+            # Keep the test captures in the excluded output directory.
+            $step='capture recovery list'
+            $null=[IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot 'target'))
             $Capture=Join-Path $PSScriptRoot 'target/archived'
             . "$PSScriptRoot/window-capture.ps1"
             $h=$p.MainWindowHandle
             $null=Find-StudioElement $ui 'Review'
             Start-Sleep -Milliseconds 350
             Save-View 'list'
+            $step='review archived backup'
             Invoke-StudioButton $ui 'Review'
             $null=Find-StudioElement $ui 'Load into draft'
             Start-Sleep -Milliseconds 280

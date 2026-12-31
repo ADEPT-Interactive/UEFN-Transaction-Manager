@@ -96,7 +96,18 @@ jobs:
         with:
           node-version: '26'
       - if: runner.os == 'Windows'
-        run: python tests/portable.py target/release/utm.exe
+        name: Exercise both portable paths with the verified compiler in an empty profile
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference=$true
+          # The fixture runs outside this checkout with a disposable USERPROFILE.
+          # Resolve the actual compiler here, before rustup loses the directory override.
+          $compiler=(rustup which rustc).Trim()
+          if(!(Test-Path -LiteralPath $compiler -PathType Leaf)){throw 'Missing approved Rust compiler'}
+          $env:Path=[IO.Path]::GetDirectoryName($compiler)+';'+$env:Path
+          if((Get-Command rustc).Source -ne $compiler){throw 'Unexpected compiler'}
+          if(!((rustc --version) -match '^rustc 1\.101\.0 ')){throw 'Compiler pin changed'}
+          python tests/portable.py target/release/utm.exe
       - if: runner.os == 'Windows'
         run: ./bench.ps1 target/release/utm.exe
       - run: cargo test --lib --manifest-path desktop/Cargo.toml --locked
@@ -111,14 +122,6 @@ jobs:
           python bench_linux.py target/release/utm
       - run: cargo test --manifest-path studio/Cargo.toml --locked
       - run: cargo build --manifest-path studio/Cargo.toml --locked --features acceptance
-      - if: runner.os == 'Linux'
-        name: Real embedded interface on virtual X11
-        run: |
-          dbus-run-session -- xvfb-run -a -s '-screen 0 1600x1050x24' \
-            python3 tests/linux_studio.py studio/target/debug/utm-desktop --backend x11 --out target/x11 --all
-      - if: runner.os == 'Linux'
-        name: Real embedded interface under a headless Wayland compositor
-        run: dbus-run-session -- sh tests/wayland.sh studio/target/debug/utm-desktop target/wayland --all
       - if: runner.os == 'Windows'
         name: Windows host, isolated fixtures and layout receipts
         shell: pwsh
@@ -132,6 +135,7 @@ jobs:
           }
       - run: python release_build.py studio
       - name: Recheck source, verify the built pair and exercise rollback after relocation
+        id: pair
         shell: bash
         env:
           REVIEWED_DESCRIPTOR: ${{ inputs.descriptor_sha256 }}
@@ -148,6 +152,14 @@ jobs:
           RUSTUP_TOOLCHAIN: '1.101.0'
         run: |
           /usr/bin/python3 -B ../scripts/utm5-release/ci_linux.py
+      # Each display has its own process tree. Preserve both outcomes if one
+      # fails. A failed step still fails the job and prevents the upload.
+      - if: ${{ !cancelled() && runner.os == 'Linux' && steps.pair.outcome == 'success' }}
+        name: Real embedded interface on virtual X11
+        run: sh tests/linux_release.sh x11
+      - if: ${{ !cancelled() && runner.os == 'Linux' && steps.pair.outcome == 'success' }}
+        name: Real embedded interface under a headless Wayland compositor
+        run: sh tests/linux_release.sh wayland
       - if: runner.os == 'Linux' && github.event_name == 'push'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

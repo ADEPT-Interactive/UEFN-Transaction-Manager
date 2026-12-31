@@ -1,10 +1,30 @@
 """Exercise the real embedded renderer in a disposable user directory, one window at a time.
 Requires a non-root Linux graphical session. No editor, external requests or browser automation."""
-import argparse,json,os,shutil,subprocess,tempfile,time
+import argparse,json,os,re,shutil,subprocess,tempfile,time
 from pathlib import Path as P
 from replay import prepare
 NEXT=P(__file__).resolve().parents[1]
 from studio_modes import COMMON as MODES
+
+def failure_stage(rows):
+    # Report only stages owned by the synthetic renderer. Never dump a raw
+    # browser receipt, project path, URL or the agent's loopback address.
+    labels=[s for r in rows if r.get('capture') and
+            re.fullmatch(r'[a-z0-9-]{1,50}',s:=str(r.get('label','')))]
+    info={'last':labels[-3:],'events':len(rows)}
+    for row in rows:
+        if row.get('error'):
+            reason=str(row['error'])
+            code=(NEXT/'studio/src/acceptance.js').read_text('utf-8')
+            info['assertion']=reason if reason in code and len(reason)<130 else 'renderer check'
+            info['location']=re.findall(r':(\d{1,6}:\d{1,5})\b',str(row.get('stack','')))[:5]
+            break
+        if row.get('overflow'):
+            info['overflow']=[str(key)[:60] for key,_,_ in row['overflow']
+                              if re.fullmatch(r'[-A-Za-z0-9_ ]+',str(key))]
+            break
+    return json.dumps(info)
+
 def verify_saved(mode,rows):
     if mode=='themefailure':
         if [r for r in rows if r.get('themeRefused')]!=[dict(themeRefused=True,preview='light',retained='dark')]:
@@ -105,13 +125,13 @@ def test(exe,mode,backend,output,native=False):
         events=out.with_suffix('.acceptance.jsonl')
         if not events.exists():raise RuntimeError(f'No receipt for {mode}. Inspect {out}.log and {out}.trace.txt')
         rows=[json.loads(s) for s in events.read_text().splitlines()]
-        verify_saved(mode,rows)
         if mode.startswith('guides'):rehearsal(root,True)
         if mode.startswith('artwork'):
             assert inventory(descriptor.parent/'Content')==before,'Original project files changed'
         bad=[r for r in rows if r.get('error') or r.get('overflow')]
         if proc.returncode or not rows or not rows[-1].get('done') or bad:
-            raise RuntimeError(f'{backend} {mode} exited {proc.returncode}. Inspect {events} for errors or layout overflow.')
+            raise RuntimeError(f'{backend} {mode} exited {proc.returncode}. {failure_stage(rows)}')
+        verify_saved(mode,rows)
         platform=rows[0].get("runtime") or {}
         real=platform.get("backend","").lower()
         if backend not in real or not platform.get("gtk") or not platform.get("engine"):
@@ -135,5 +155,13 @@ def main():
     if os.getuid()==0:parser.error('Use an existing non-root graphical session. Keep WebKit sandboxing enabled.')
     if not os.getenv('WAYLAND_DISPLAY' if args.backend=='wayland' else 'DISPLAY'):parser.error('Missing selected display')
     args.out.mkdir(mode=0o700,parents=True,exist_ok=False)
-    for name in (MODES if args.all else args.modes):test(args.exe.resolve(strict=True),name,args.backend,args.out,args.native)
+    failures=[]
+    for name in (MODES if args.all else args.modes):
+        try:
+            test(args.exe.resolve(strict=True),name,args.backend,args.out,args.native)
+        except (RuntimeError, AssertionError) as error:
+            if not args.all:raise
+            print(f'FAILED {args.backend} {name}: {error}',flush=True)
+            failures.append(name)
+    if failures:raise RuntimeError('Failed '+args.backend+' modes: '+', '.join(failures))
 if __name__=='__main__':main()

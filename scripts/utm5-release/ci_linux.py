@@ -92,9 +92,8 @@ def main():
     command(NEXT, sys.executable, '-B', 'tests/verify_linux_release.py')
     with tempfile.TemporaryDirectory(prefix='utm-second-') as temp:
         other = Path(temp) / 'clean'
-        command(c.ROOT, 'git', 'clone', '--quiet', '--local', '--no-hardlinks', '--no-checkout',
-                str(c.ROOT), str(other))
-        command(other, 'git', 'checkout', '--quiet', '--detach', os.environ['GITHUB_SHA'])
+        command(c.ROOT, 'git', 'worktree', 'add', '--quiet', '--detach', str(other),
+                os.environ['GITHUB_SHA'])
         second = other / 'next'
         command(other, sys.executable, '-B', 'scripts/utm5-release/check_dispatch.py',
                 '--descriptor-sha256', os.environ['REVIEWED_DESCRIPTOR'])
@@ -120,6 +119,10 @@ def main():
                        executable=delivery.EXEC)
     summary = phase_review.collect(record, src, phases, layout)
     require(not summary['missing'] and summary['archive'] == asset['sha256'], 'Incomplete Linux proof')
+    for extra in ('interruption-x11', 'saved-x11', 'matrix-x11'):
+        # Use the same distro interpreter as python3-gi and the AT-SPI bindings.
+        subprocess.run(['sh', 'tests/linux_release.sh', extra], check=True, cwd=NEXT, timeout=480,
+                       env=dict(os.environ, PATH='/usr/bin:' + os.environ['PATH'], MESA_SHADER_CACHE_DISABLE='true'))
     require(verified_tree() == src, 'Inputs changed during the run')
     checks.review(folder, pin, doc, original, src)
     payload = read(archive, 32 * 1024**2)

@@ -66,7 +66,13 @@ def sdk_case(app, root, sdk, case):
     cmd = ['pwsh', '-NoLogo', '-NoProfile', '-NonInteractive', '-File', STUDIO / 'mcp-smoke.ps1',
            '-SdkRoot', sdk, '-Pair', app, '-Case', case]
     result = subprocess.run(cmd, capture_output=True, stdin=subprocess.DEVNULL, cwd=NEXT, timeout=150, env=env)
-    require(result.returncode == 0, 'Desktop SDK exercise failed for ' + case + '. Keep any failed profile private.')
+    if result.returncode:
+        # The desktop sees a private project URL. Only pass the fixed test stage
+        # through to the operator, never the raw window contents or SDK output.
+        failed = re.search(r'^SDK scenario ' + case + r' · ([a-z ]{1,60}) · observed ',
+                           result.stdout.decode('utf-8-sig', errors='replace'), re.M)
+        where = ' at ' + failed[1] if failed else ''
+        raise ValueError('Desktop SDK exercise failed for ' + case + where + '. Keep any failed profile private.')
     return dict(sdk='1.32.1', **sdk_result(case, result.stdout.decode('utf-8-sig')))
 
 
