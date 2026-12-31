@@ -2,7 +2,9 @@ const {strict:assert}=require('node:assert')
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {execFileSync}=require('node:child_process')
 const vault=require('../bridge/authorization.cjs')
-const root=process.argv[2]||fs.mkdtempSync(path.join(os.tmpdir(),'utm-ticket-'))
+// entry.cjs passes a canonical user-data root. A Windows runner's TEMP
+// can be a short name or use a different case from the on-disk directory.
+const root=process.argv[2]||fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()),'utm-ticket-'))
 const trust=path.join(root,'trust'),receipt=path.join(root,'accepted.json')
 const cfg={project:path.join(root,'Demo.uefnproject'),legacy:path.join(root,'legacy.exe'),root,lane:'windows-installed',pin:'a'.repeat(64)}
 const bytes=Buffer.from('fixture'),pin=require('node:crypto').createHash('sha256').update(bytes).digest('hex')
@@ -11,6 +13,13 @@ async function run(){
  try{
   fs.mkdirSync(trust)
   for(const file of [cfg.project,cfg.legacy,receipt])fs.writeFileSync(file,bytes)
+  assert.equal(fs.realpathSync.native(trust),trust)
+  const alias=path.join(root,'TRUST')
+  if(fs.existsSync(alias)){
+    assert.equal(fs.realpathSync.native(alias),trust)
+    await assert.rejects(vault.persist(alias,cfg,pin),/Unsafe trust directory/)
+    assert.deepEqual(fs.readdirSync(trust),[])
+  }
   assert.equal(await vault.reopen(trust,cfg),null)
   await vault.persist(trust,cfg,pin)
   await vault.persist(trust,cfg,pin)
