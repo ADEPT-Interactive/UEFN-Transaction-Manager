@@ -8,7 +8,7 @@ import unittest
 
 import candidate as c
 import delivery as d
-from test_candidate import sample, pack_archive
+from test_candidate import fixture_credits, sample, pack_archive
 
 
 def create(folder, src, platform):
@@ -65,6 +65,10 @@ class DeliveryReadback(unittest.TestCase):
     def test_linux_both_archive_levels(self):
         with tempfile.TemporaryDirectory() as tmp:
             args, (info, files, doc, raw, receipt) = create(Path(tmp), self.src, 'x86_64-unknown-linux-gnu')
+            # The dummy crate must never pass production attribution checks.
+            with self.assertRaisesRegex(ValueError, 'Changed MPL license'):
+                d.verify(*args)
+            self.enterContext(fixture_credits())
             result = d.verify(*args)
             self.assertTrue(result['outerMembersCompared'])
             self.assertFalse(result['execution'] or result['publication'])
