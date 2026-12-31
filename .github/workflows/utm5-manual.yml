@@ -12,4 +12,4 @@ jobs:
   verify:
     uses: ./.github/workflows/utm5-offline.yml
     with:
-      descriptor_sha256: '98ce927b654db8eb876fc84ede61a7c4678acceea7d7d8c7320ba1422306cc78'
+      descriptor_sha256: 'a0e31a9125236467ec5590d6b66ccacf3335087ec1aca3a6a989a9fc18d579c4'
