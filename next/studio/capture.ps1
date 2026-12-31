@@ -19,12 +19,8 @@ $info.Environment['PATH']="$env:SystemRoot\System32"
 foreach($key in 'TEMP','TMP','LOCALAPPDATA','APPDATA','HOME','USERPROFILE','UEM_AGENT_HOME'){$info.Environment[$key]=$root}
 # Only the disposable visual harness needs compositing while another window covers it.
 $info.Environment['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS']='--disable-backgrounding-occluded-windows'
-if($Mode.StartsWith('accesscontrast')){
-    $info.Environment['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS']+=' --force-high-contrast --force-prefers-reduced-motion'
-}
-if($Mode -eq 'accessscale'){
-    $info.Environment['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS']+=' --force-device-scale-factor=1.5'
-}
+# Accessibility modes are requested by the acceptance-only WebView builder.
+# Inspect the actual media queries and scale in the renderer on every host.
 $info.Environment['UTM_STUDIO_TEST']=$Mode
 $info.Environment['UEM_TEST_NO_GLOBAL_UEFN_PROBE']='1'
 if($Mode -eq 'shared' -or $Mode.StartsWith('drafts') -or $Mode.StartsWith('developer') -or $Mode.StartsWith('artwork')){

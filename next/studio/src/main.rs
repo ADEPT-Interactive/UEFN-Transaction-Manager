@@ -209,7 +209,7 @@ fn run()->Result<()> {
             true
         });
     #[cfg(feature="acceptance")]
-    let builder=builder.with_initialization_script(r#"window.addEventListener('error',e=>window.ipc.postMessage(JSON.stringify({op:"error "+e.message+" @ "+e.lineno})));window.addEventListener('DOMContentLoaded',()=>window.ipc.postMessage(JSON.stringify({op:"dom "+document.title})));window.addEventListener('securitypolicyviolation',e=>window.ipc.postMessage(JSON.stringify({op:"csp "+e.violatedDirective})))"#);
+    let builder=acceptance_view(builder).with_initialization_script(r#"window.addEventListener('error',e=>window.ipc.postMessage(JSON.stringify({op:"error "+e.message+" @ "+e.lineno})));window.addEventListener('DOMContentLoaded',()=>window.ipc.postMessage(JSON.stringify({op:"dom "+document.title})));window.addEventListener('securitypolicyviolation',e=>window.ipc.postMessage(JSON.stringify({op:"csp "+e.violatedDirective})))"#);
     #[cfg(windows)]
     let view={
         use wry::WebViewBuilderExtWindows;
@@ -453,4 +453,25 @@ fn run()->Result<()> {
             _=>{}
         }
     });
+}
+
+// Hosted Windows jobs can have high-integrity tokens. WebView2 ignores
+// environment overrides there. Request only the specific display emulation
+// needed by the test through the supported per-WebView options. Neither this
+// function nor the flag strings are present in a customer build.
+#[cfg(feature="acceptance")]
+fn acceptance_view<'a>(builder: WebViewBuilder<'a>) -> WebViewBuilder<'a> {
+    #[cfg(windows)]
+    {
+        use wry::WebViewBuilderExtWindows;
+        let args = match std::env::var("UTM_STUDIO_TEST").as_deref() {
+            Ok("accesscontrast" | "accesscontrastcompact") =>
+                "--force-high-contrast --force-prefers-reduced-motion",
+            Ok("accessscale") => "--force-device-scale-factor=1.5",
+            _ => return builder,
+        };
+        return builder.with_additional_browser_args(args);
+    }
+    #[cfg(not(windows))]
+    builder
 }
