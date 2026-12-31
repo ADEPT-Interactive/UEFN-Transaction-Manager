@@ -1,8 +1,8 @@
 # Updating UEFN Transaction Manager on Windows
 
-**Use [UTM 4.6.1](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) for your island.** UTM 5 is a private preview. You can keep working in 4.x without converting your catalog.
+**Existing Windows clients update to [UTM 4.6.1](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1).** If you want the new desktop, [download UTM 5.0.0 separately](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0). You can keep working in 4.x without converting your catalog.
 
-## Choose your download
+## Choose your 4.x update
 
 | How you use UTM | What to keep | How to update |
 | --- | --- | --- |
@@ -29,25 +29,20 @@ For the [4.6.1 portable ZIP](https://github.com/ADEPT-Interactive/UEFN-Transacti
 2. **Keep the files on disk.** Back up the project, including the descriptor, custom Verse, assets and your generated file. Make a note of the target filename and project settings. A preset alone can't restore those files.
 3. **Check the result.** After reopening, select the same project and filename. Compare offers, bundle contents and storefronts. Check the module name, published `verseKey` values and retired keys before writing new Verse. If anything is missing, stop before syncing.
 
-## If you're testing the UTM 5 preview
+## Open a project copy in UTM 5
 
-Use a disposable copy of the project. Extract the native preview into a separate folder. Never unpack it over a 4.x app or give it to a 4.x updater. The Windows migration package is larger because it keeps a working 4.x client available during the transfer.
-
-The following choices appear **only in the private compatibility build**. They won't appear when you install the public 4.6.1 download.
-
-- **Stay in 4.x** keeps the current dashboard open. If UTM asks which catalog to review, choose the generated file your island actually uses, or choose **Continue in 4.x**.
-- **Review a copy** opens a read-only comparison. Check the project and filename in **Transfer details**, then compare the saved file in **Verse studio**. If the All Offers button setting differs, **Review saved Verse** is available only when the saved setting reproduces the entire file. Stop if you didn't expect that difference.
-- **Approve and open** lets this build open the reviewed project for editing. Approval doesn't sync the catalog. On a later launch, choose **Open UTM 5** to continue or **Revoke approval** to require a fresh review.
-
-Only one editor should be writing to that project. Keep the original client, backup and recovery files even after the first successful launch.
+1. Complete the backup above. [Verify and extract the UTM 5 download](UTM5-PREVIEW.md) into its own folder. Never unpack it over a 4.x app or give it to a 4.x updater.
+2. Open **Explore Summit Isles** first. When you are ready, choose a copy of your project's `.uefnproject` file. Only one client should write to it. Follow the included `MIGRATION.md` and compare the saved catalog with the new draft.
+3. Before syncing, check the target filename in **Verse studio**. If your project uses a custom name, select it again if needed. Check the offer counts, bundle quantities, storefronts and identifiers. Investigate unexplained changes before writing.
+4. To go back, close UTM 5 and reopen the original client and project. Recheck the target filename. If you wrote to the original project, restore its backup first. Switching app versions alone cannot restore the files.
 
 ## If something went wrong
 
 | What happened | What to do |
 | --- | --- |
 | The download stopped | Keep the existing copy. Reopen it and check for updates again. Stop on a publisher or integrity warning. |
-| The windows closed during review | Check for another UTM window before reopening the same project. If the previous transfer didn't finish, keep the recovery files, revoke approval and review again. |
+| The window closed during review | Check for another UTM window before reopening the same project. Keep the recovery files and compare the saved Verse with the draft before making another change. |
 | You want to undo a draft | Close the draft or use **Undo**. Check the saved catalog before restoring any local draft. |
 | The saved Verse changed | Preserve the current file first. In 4.6.1, **Tools → Restore a backup…** offers up to five recent backups for that project. Check the filename and save time, then compile in UEFN after restoring. Restore any missing textures or custom code from your independent project backup. |
 
-Revoking approval changes what UTM can open next time. It can't undo a project write or reinstall a previous app. See [how to compare and recover a project copy](../next/MIGRATION.md) for the separate recovery steps.
+After restoring, check the actual managed file on disk. A draft or a previously displayed proposal can still show edits that were never saved. Keep the independent backup until the restored project compiles.

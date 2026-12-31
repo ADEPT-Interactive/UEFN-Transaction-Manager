@@ -6,34 +6,30 @@
   <h1>UEFN Transaction Manager</h1>
   <p>Design what players can buy on your island, decide what they receive and generate the Verse that connects it all.</p>
   <p>
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1"><img alt="Version 4.6.1" src="https://img.shields.io/badge/version-4.6.1-24c7dd?style=flat-square"></a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0"><img alt="UTM 5.0.0 manual downloads" src="https://img.shields.io/badge/UTM-5.0.0-24c7dd?style=flat-square"></a>
     <a href="https://discord.gg/playadept"><img alt="ADEPT Discord" src="https://img.shields.io/discord/790712680482603038?label=Discord&logo=discord&logoColor=white&color=5865F2&style=flat-square"></a>
   </p>
   <p>
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Installer.exe"><strong>Download 4.6.1 for Windows</strong></a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0"><strong>Get UTM 5 for Windows or Linux</strong></a>
     &nbsp; · &nbsp;
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Portable.zip">Portable ZIP</a>
+    <a href="docs/UTM5-PREVIEW.md">Setup and checksums</a>
+  </p>
+  <p>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Installer.exe">4.6.1 Windows installer</a>
     &nbsp; · &nbsp;
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1">Release notes</a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Portable.zip">4.6.1 portable ZIP</a>
+    &nbsp; · &nbsp;
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1">4.6.1 release notes</a>
   </p>
 </div>
 
-**UTM 4.6.1 is the stable Windows release.** [Set up your island](#start-with-461) or [update an existing copy](docs/UPGRADING-UTM.md). The screenshots below show an earlier private preview of UTM 5. The preview is separate from the downloads above.
+**Start with UTM 5.** Extract the download into a new folder and open **Explore Summit Isles**. Try selling the same pass to a new player and a returning owner, then compare a price change without touching your island.
+
+**Using 4.x?** Keep your current copy. UTM 5 runs alongside it as a manual download. [UTM 4.6.1](#start-with-461) remains the Windows installer and automatic update for existing clients. [Back up your island before switching](docs/UPGRADING-UTM.md).
 
 [![Store preview in UTM 5. The example player owns zero of one Expedition Pass. The 750 V-Buck listing is selected in Summit Isles.](docs/assets/utm5/storefront.png)](docs/assets/utm5/storefront.png)
 
-[Start with 4.6.1](#start-with-461) · [Explore UTM 5](#explore-utm-5) · [Connect an agent](#connect-an-agent) · [Protect an existing island](#protect-an-existing-island) · [Documentation](#documentation)
-
-## Start with 4.6.1
-
-1. **Choose the island.** Install UTM for your Windows user or extract the entire portable ZIP into its own folder. Open the island in UEFN and select the same `.uefnproject` in UTM. Enable **Project → Project Settings → Beta Access → Python Editor Scripting** for editor operations.
-2. **Define what the player receives.** Use a durable entitlement for an access pass or a consumable for a supply crate. Set the description, price, icon, ownership limit and availability. An alternate offer can sell the same entitlement under different conditions.
-3. **Arrange your store.** Add listings to All Offers or a focused storefront. Combine items into bundles and choose fixed, fill-to-max or runtime quantities where supported.
-4. **Connect your gameplay.** Resolve validation issues, generate and compile `managed_transactions.verse`, then place and wire the generated device. Keep rewards, progression and eligibility in your own Verse. Test the island before publishing.
-
-[Illustrated 4.6.1 guide](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#quick-start) · [Generated Verse API](docs/GENERATED_VERSE_REFERENCE.md) · [Troubleshooting](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#troubleshooting-and-limits)
-
-**Paid random items.** Transaction Manager's odds field is optional. For a paid random item, show players the accurate numerical odds of every possible outcome before purchase. If you leave the field blank, provide that disclosure elsewhere in the island and clearly direct players to it. See [Epic’s in-island monetization guidelines](https://dev.epicgames.com/documentation/en-us/fortnite/guidelines-for-in-island-monetization-in-fortnite).
+[Explore UTM 5](#explore-utm-5) · [Connect an agent](#connect-an-agent) · [Protect an existing island](#protect-an-existing-island) · [Start with 4.6.1](#start-with-461) · [Documentation](#documentation)
 
 ## Explore UTM 5
 
@@ -59,11 +55,11 @@ Save a first purchase, a cancellation and a concurrent Prism Shards request as c
 
 Choose **Undo change** and rerun the checks to confirm the original results. For a larger edit, preview an imported proposal or a batch price change in **Changes**. Compare the affected fields, storefronts and Verse before saving. Use **Economy audit** to trace shared items and compare a bundle with its individual prices.
 
-[Run the local exercise](next/QA.md) · [Compare two price proposals with an agent](next/launch/pass-review/workflow/README.md) · [Preview setup](docs/UTM5-PREVIEW.md)
+[Run the local exercise](next/QA.md) · [Compare two price proposals with an agent](next/launch/pass-review/workflow/README.md) · [Desktop setup](docs/UTM5-PREVIEW.md)
 
 ### Platform support
 
-The Windows preview uses the system WebView2 runtime. The native Linux desktop uses GTK 3 and WebKitGTK 4.1. Earlier previews ran on Debian 13.7 with virtual X11 and Wayland displays. Native catalog testing on Linux does not establish UEFN compatibility through Wine. Physical CachyOS and KDE sessions still need testing.
+The Windows x64 desktop uses the system WebView2 runtime. The native Linux x86-64 desktop uses GTK 3 and WebKitGTK 4.1. Use Linux for local catalog work, simulation and agent workflows. The Linux checks use virtual X11 and Wayland displays. Physical CachyOS/KDE sessions and UEFN through Wine remain unverified.
 
 The example simulates player state and transaction outcomes locally. Real eligibility, fulfillment, gameplay and policy compliance need their own checks.
 
@@ -72,7 +68,7 @@ The example simulates player state and transaction outcomes locally. Real eligib
 Use **UTM MCP** for the catalog and **Unreal MCP** for supported editor operations. Keep both pointed at the same project.
 
 - In **4.6.1**, open **Agent Integration** and follow the [client setup guide](docs/AGENT_INTEGRATION.md).
-- In the **5 preview**, enable the local project endpoint in **Agent access**. Copy the scoped configuration. Ask the client to call `describe_operation_contract` and `get_project_context` before proposing changes. A shared draft edit needs an active operation, a current revision and a matching preflight. Saving requires separate approval.
+- In **UTM 5**, enable the local project endpoint in **Agent access**. Copy the scoped configuration. Ask the client to call `describe_operation_contract` and `get_project_context` before proposing changes. A shared draft edit needs an active operation, a current revision and a matching preflight. Saving requires separate approval.
 
 Try a read-only request first.
 
@@ -88,9 +84,20 @@ After you authorize an edit, open **Changes → Activity** to see what the agent
 
 Back up the project and choose **Tools → Export JSON preset** in 4.6.1 before changing an established catalog. Preserve published `verseKey` values, module names, retired keys and entitlement identities. For hand-written Marketplace code, follow the [adoption guide](docs/AGENT_INTEGRATION.md#existing-project-migration).
 
-Keep the full portable folder when you update. Never extract a native preview over an installed or portable 4.x client. A registered upgrade and rollback still require verification on an isolated Windows desktop.
+Keep the full portable folder when you update. Never extract UTM 5 over an installed or portable 4.x client. Check the selected managed Verse filename each time you switch versions. Restoring an app cannot undo a project write.
 
-[Update and recovery guide](docs/UPGRADING-UTM.md) · [Review a copy](next/MIGRATION.md) · [Stable generated identifiers](docs/STABLE_GENERATED_IDENTIFIERS.md)
+[Update and recovery guide](docs/UPGRADING-UTM.md) · [Review a copy](docs/UTM5-PREVIEW.md#keep-a-way-back) · [Stable generated identifiers](docs/STABLE_GENERATED_IDENTIFIERS.md)
+
+## Start with 4.6.1
+
+1. **Choose the island.** Install UTM for your Windows user or extract the entire portable ZIP into its own folder. Open the island in UEFN and select the same `.uefnproject` in UTM. Enable **Project → Project Settings → Beta Access → Python Editor Scripting** for editor operations.
+2. **Define what the player receives.** Use a durable entitlement for an access pass or a consumable for a supply crate. Set the description, price, icon, ownership limit and availability. An alternate offer can sell the same entitlement under different conditions.
+3. **Arrange your store.** Add listings to All Offers or a focused storefront. Combine items into bundles and choose fixed, fill-to-max or runtime quantities where supported.
+4. **Connect your gameplay.** Resolve validation issues, generate and compile `managed_transactions.verse`, then place and wire the generated device. Keep rewards, progression and eligibility in your own Verse. Test the island before publishing.
+
+[Illustrated 4.6.1 guide](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#quick-start) · [Generated Verse API](docs/GENERATED_VERSE_REFERENCE.md) · [Troubleshooting](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#troubleshooting-and-limits)
+
+**Paid random items.** Transaction Manager's odds field is optional. For a paid random item, show players the accurate numerical odds of every possible outcome before purchase. If you leave the field blank, provide that disclosure elsewhere in the island and clearly direct players to it. See [Epic’s in-island monetization guidelines](https://dev.epicgames.com/documentation/en-us/fortnite/guidelines-for-in-island-monetization-in-fortnite).
 
 ## Documentation
 

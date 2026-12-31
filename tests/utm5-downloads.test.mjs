@@ -9,6 +9,26 @@ const load = name => readFileSync(join(root, name), 'utf8');
 const lines = ['README.md', 'docs/UTM5-PREVIEW.md', 'docs/UPGRADING-UTM.md'];
 const release = 'https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/';
 const stable = JSON.parse(load('version.json')).version;
+const manual = JSON.parse(load('scripts/utm5-release/candidate.json')).version;
+
+test('desktop guides distinguish the versioned manual downloads and the public menu copy', () => {
+  for (const doc of lines) {
+    const text = load(doc);
+    assert.ok(text.includes(release + 'tag/v' + manual), doc);
+    assert.doesNotMatch(text, /dev5-private|UEFN Transaction Manager 5 \(Private\)|private (preview|compatibility build)/i, doc);
+  }
+  const guide = load('docs/UTM5-PREVIEW.md');
+  for (const suffix of ['Windows-x64.zip', 'Linux-x86_64.tar.xz']) {
+    assert.ok(guide.includes('UEFN-Transaction-Manager-' + manual + '-' + suffix));
+  }
+  const id = /^LINUX_ID = '([^']+)'$/m.exec(load('scripts/utm5-release/manual.py'))?.[1];
+  assert.equal(id, 'utm-studio-5');
+  for (const command of ['python3 user-install.py install', 'python3 user-install.py repair',
+    'python3 "$HOME/.local/opt/' + id + '/user-install.py" uninstall']) {
+    assert.ok(guide.includes(command), command);
+    assert.ok(load('scripts/utm5-release/manual/LINUX.md').replaceAll('{{NAME}}', id).includes(command));
+  }
+});
 
 test('every current download is versioned and routes to the matching supported client', () => {
   for (const name of ['README.md', 'docs/UPGRADING-UTM.md']) {
