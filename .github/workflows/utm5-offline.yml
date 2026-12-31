@@ -125,14 +125,7 @@ jobs:
       - if: runner.os == 'Windows'
         name: Windows host, isolated fixtures and layout receipts
         shell: pwsh
-        run: |
-          $PSNativeCommandUseErrorActionPreference=$true
-          $modes=@(python tests/studio_modes.py windows)
-          if(!$modes.Count){throw 'Missing Windows acceptance inventory'}
-          foreach($mode in $modes){
-            $file=if($mode -eq 'ui'){'home'}else{'--example'}
-            ./studio/capture.ps1 -Mode $mode -File $file -Name "ci-$mode" -Timeout 75
-          }
+        run: ../scripts/utm5-release/ci_windows.ps1
       - run: python release_build.py studio
       - name: Recheck source, verify the built pair and exercise rollback after relocation
         id: pair
