@@ -7,6 +7,7 @@
   <p>Design what players can buy on your island, decide what they receive and generate the Verse that connects it all.</p>
   <p>
     <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0"><img alt="UTM 5.0.0 manual downloads" src="https://img.shields.io/badge/UTM-5.0.0-24c7dd?style=flat-square"></a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1"><img alt="4.x updater · Version 4.6.1" src="https://img.shields.io/badge/4.x%20updater%20version-4.6.1-405770?style=flat-square"></a>
     <a href="https://discord.gg/playadept"><img alt="ADEPT Discord" src="https://img.shields.io/discord/790712680482603038?label=Discord&logo=discord&logoColor=white&color=5865F2&style=flat-square"></a>
   </p>
   <p>
