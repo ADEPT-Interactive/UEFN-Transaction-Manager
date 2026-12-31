@@ -51,6 +51,19 @@ def visible_offer(title, price, revision):
     return dict(name=title, revision=revision)
 
 
+def field_matches(label, name, dom_id, role, interfaces):
+    """WebKitGTK exposes HTML numeric inputs as spin buttons or editable entries."""
+    ident = {'Local TCP port': 'i_port', 'Client format': 'i_config', 'Price': 'price'}[label]
+    if dom_id and dom_id != ident:
+        return False
+    if label not in ' '.join(name.split()) and dom_id != ident:
+        return False
+    if label == 'Client format':
+        return role in ('combo box', 'list box', 'menu button')
+    return ((role == 'spin button' and ('Text' in interfaces or 'Value' in interfaces))
+            or (role in ('entry', 'text') and 'EditableText' in interfaces and 'Text' in interfaces))
+
+
 def run(app, out, profile, project):
     import gi
     gi.require_version('Atspi', '2.0')
@@ -73,6 +86,24 @@ def run(app, out, profile, project):
             except GLib.Error:
                 pass  # WebKit replaces nodes on every view change.
             time.sleep(.12)
+        # Report only role information and the presence of fixed UI labels.
+        # Never print the clipboard, endpoint, revision or project details.
+        if label != 'Isolated GTK process':
+            inventory = set()
+            try:
+                for node in walk(root):
+                    if not node.get_state_set().contains(Atspi.StateType.VISIBLE):
+                        continue
+                    name = ' '.join((node.get_name() or '').split())
+                    kind = node.get_role_name()
+                    tags = [s for s in ('Local TCP port','Enable access','Client format','Price',
+                                        'Enable local MCP access?', 'Offer name','Undo draft edit') if s in name]
+                    interfaces = set(node.get_interfaces()) & {'Text','EditableText','Value','Action'}
+                    if tags or 'EditableText' in interfaces or 'Value' in interfaces:
+                        inventory.add((kind, tuple(tags), tuple(sorted(interfaces))))
+                print('Visible control types', sorted(inventory)[:28], flush=True)
+            except GLib.Error:
+                pass
         raise TimeoutError(label)
 
     def process():
@@ -113,13 +144,35 @@ def run(app, out, profile, project):
         assert Atspi.Action.do_action(item, 0), 'Button was not invoked'
         time.sleep(.25)
 
-    def keys(field, role, *values):
-        def lookup_field(item, label):
-            return item if item.get_role() == role and field in label else None
+    def field_node(item, label, field):
+        attrs = item.get_attributes() or {}
+        identity = attrs.get('id') or attrs.get('html-id')
+        return field_matches(field, label, identity, item.get_role_name(), item.get_interfaces())
+
+    def keys(field, *values):
+        def lookup_field(item, name):
+            return item if field_node(item, name, field) and item.get_state_set().contains(
+                Atspi.StateType.ENABLED) else None
         item = lookup(lookup_field, 'Control ' + field)
         ownership()
-        assert Atspi.Component.grab_focus(item)
-        wait(lambda: item.get_state_set().contains(Atspi.StateType.FOCUSED), 'Local focus for ' + field)
+        def has_focus():
+            return any(node.get_state_set().contains(Atspi.StateType.FOCUSED)
+                       and node.get_state_set().contains(Atspi.StateType.VISIBLE)
+                       and lookup_field(node, (node.get_name() or '').strip()) for node in walk(root))
+        # Some GTK bridges don't implement Component.grab_focus. Use ordinary
+        # keyboard navigation only in this owned window on the isolated Xvfb.
+        try:
+            Atspi.Component.grab_focus(item)
+        except GLib.Error:
+            pass
+        time.sleep(.2)
+        for _ in range(60):
+            if has_focus():
+                break
+            ownership()
+            command('xdotool', 'key', '--clearmodifiers', 'Tab')
+            time.sleep(.08)
+        wait(has_focus, 'Local focus for ' + field)
         ownership()
         command('xdotool', 'key', '--clearmodifiers', *values)
 
@@ -160,7 +213,7 @@ def run(app, out, profile, project):
         press(session.TITLE, offer=True)
         title = lookup(lambda n, s: text(n) if 'Offer name' in s and 'EditableText' in n.get_interfaces()
                        and text(n) == session.TITLE else None, 'Changed offer in inspector')
-        price = lookup(lambda n, s: amount(n) if 'Price' in s and n.get_role() == Atspi.Role.SPIN_BUTTON
+        price = lookup(lambda n, s: amount(n) if field_node(n, s, 'Price')
                        and amount(n) == 250 else None, 'Changed price in inspector')
         capture('agent-edit')
         return visible_offer(title, price, current)
@@ -178,8 +231,10 @@ def run(app, out, profile, project):
                       '--name', 'UEFN Transaction Manager').splitlines()[0]
         command('xdotool', 'windowfocus', win)
         press('Agent access')
-        keys('Local TCP port', Atspi.Role.SPIN_BUTTON, 'ctrl+a', '0')
-        lookup(lambda n, s: 'Local TCP port' in s and n.get_role() == Atspi.Role.SPIN_BUTTON and amount(n) == 0,
+        contains('Connect a coding agent')
+        lookup(lambda n, s: field_node(n, s, 'Local TCP port') and amount(n) == 8001, 'Initial Local TCP port')
+        keys('Local TCP port', 'ctrl+a', '0')
+        lookup(lambda n, s: field_node(n, s, 'Local TCP port') and amount(n) == 0,
                'Ephemeral port selection')
         press('Enable access')
         dialog = lookup(lambda n, s: n if n.get_role() == Atspi.Role.DIALOG and
@@ -187,7 +242,7 @@ def run(app, out, profile, project):
         press('Enable access', dialog)
         contains('Local access enabled')
         scoped = copied()
-        keys('Client format', Atspi.Role.COMBO_BOX, 'End')
+        keys('Client format', 'End')
         contains('The 4.x address follows the port')
         legacy = copied()
         configs = dict(scoped=scoped, legacy=legacy)

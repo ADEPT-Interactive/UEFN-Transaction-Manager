@@ -36,6 +36,20 @@ def agent_observations(folder):
 
 
 class AgentGuards(unittest.TestCase):
+    def test_gtk_numeric_fields_keep_role_label_and_identity(self):
+        match = driver.field_matches
+        self.assertTrue(match('Local TCP port','Local TCP port Use 0 for a free port.',None,
+                              'spin button',{'Value'}))
+        self.assertTrue(match('Local TCP port','Local TCP port','i_port','entry',{'EditableText','Text'}))
+        self.assertTrue(match('Price','','price','text',{'EditableText','Text'}))
+        self.assertTrue(match('Client format','Client format','i_config','combo box',{'Action'}))
+        for bad in [('Local TCP port','Price','price','spin button',{'Value'}),
+                    ('Local TCP port','Local TCP port',None,'label',{'Text'}),
+                    ('Price','Price','newPrice','entry',{'EditableText','Text'}),
+                    ('Price','Price',None,'text',{'Text'}),
+                    ('Client format','MCP JSON',None,'button',{'Action'})]:
+            self.assertFalse(match(*bad),bad)
+
     def test_route_binding_uses_the_tagged_config(self):
         legacy = c.parse(session.REFERENCE.read_bytes())['sample']
         scoped = deepcopy(legacy)

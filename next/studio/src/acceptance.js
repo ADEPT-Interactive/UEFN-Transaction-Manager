@@ -18,6 +18,15 @@ async function runChecks(mode,pin){
  };
  const choose=async(op,k)=>{
     await click('[data-do="'+op+'"]'+(k!=null?'[data-k="'+k+'"]':''));
+    // matrixFocus runs on the next frame after the new grid is in the DOM.
+    // A compositor can take longer than idle()'s 40 ms. Observe the real
+    // roving tab stop without moving focus or changing the expected case.
+    if(op==='matrixBack'||op==='matrixFlip'){
+       const restored=()=>document.activeElement?.matches('.matrixCell[tabindex="0"]')&&
+          document.activeElement===document.querySelector('.matrixCell[tabindex="0"]');
+       for(let i=0;i<200&&!restored();i++)await wait(20);
+       check(restored(),'Matrix focus was not restored after '+op);
+    }
     // On WebKitGTK a cold check collection can finish loading before the
     // requestAnimationFrame that opens the picker. Wait for the actual dialog.
     if(state.os==='linux'&&(op==='matrixSave'||op==='matrixRevise'||op==='caseKeep')){

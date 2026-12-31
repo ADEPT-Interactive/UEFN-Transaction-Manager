@@ -114,15 +114,27 @@ def main():
     archive = folder / review['name']
     raw = encode(record)
     asset = downloads.asset('linux', raw, sha(raw), archive, src)
-    phases = [run_phase(name, src, doc, original, folder, pin) for name in phase_review.LINUX]
+    # The graphical phases each use their own temporary profile and display.
+    # Collect all failures in one run. Never export a partial set of observations.
+    phases, failed = [], []
+    for name in phase_review.LINUX:
+        try:
+            phases.append(run_phase(name, src, doc, original, folder, pin))
+        except subprocess.CalledProcessError as error:
+            print('Failed package phase', name, 'exit', error.returncode, flush=True)
+            failed.append(name)
+    for extra in ('interruption-x11', 'saved-x11', 'matrix-x11'):
+        # Use the same distro interpreter as python3-gi and the AT-SPI bindings.
+        result = subprocess.run(['sh', 'tests/linux_release.sh', extra], cwd=NEXT, timeout=480,
+                                env=dict(os.environ, PATH='/usr/bin:' + os.environ['PATH'], MESA_SHADER_CACHE_DISABLE='true'))
+        if result.returncode:
+            print('Failed restart phase', extra, 'exit', result.returncode, flush=True)
+            failed.append(extra)
+    require(not failed, 'Failed Linux phases: ' + ', '.join(failed))
     layout = c.entries(read(archive, 32 * 1024**2), False, prefix=manual.LINUX_NAME + '/',
                        executable=delivery.EXEC)
     summary = phase_review.collect(record, src, phases, layout)
     require(not summary['missing'] and summary['archive'] == asset['sha256'], 'Incomplete Linux proof')
-    for extra in ('interruption-x11', 'saved-x11', 'matrix-x11'):
-        # Use the same distro interpreter as python3-gi and the AT-SPI bindings.
-        subprocess.run(['sh', 'tests/linux_release.sh', extra], check=True, cwd=NEXT, timeout=480,
-                       env=dict(os.environ, PATH='/usr/bin:' + os.environ['PATH'], MESA_SHADER_CACHE_DISABLE='true'))
     require(verified_tree() == src, 'Inputs changed during the run')
     checks.review(folder, pin, doc, original, src)
     payload = read(archive, 32 * 1024**2)
