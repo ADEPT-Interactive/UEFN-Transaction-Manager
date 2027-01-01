@@ -1,0 +1,118 @@
+{
+  "format": "utm.inventory.offline.1",
+  "environment": "isolated renderer with synthetic test inputs",
+  "frozenSource": {
+    "sha256": "0b4eb0c0319488d132275f2784019f8d5ca22c47eb3f07f405ef3b1e229cbbe2",
+    "manifestSha256": "fe8edb29b47e4ff2d56f3fecbe36e473aa775b06f6ea69fe375902b514851d36",
+    "entries": 338,
+    "trackedAnchor": "dd51f39e4e9f1800eb9eb393c202335ec480cb22",
+    "tree": "b421e588605985cc049c594e742d0fa17829fd5c"
+  },
+  "ownershipPatch": {
+    "sha256": "cd73c6ce7fd4d9e85e6857d0e6b1070312a695c881c20ce5ac641a53bd8fce90",
+    "verbatimCommit": "d1cef611fbc1d85bcd2414572f4d2e81cbf6c738",
+    "tree": "2063687e8a020e36590491602032c233f2fafa37",
+    "reverseMatchesAnchor": true,
+    "reapplyMatchesPatchTree": true
+  },
+  "testedCommit": "10078b90bd0b499263fde80c925032dd7e5933a9",
+  "testedTree": "cbdf4c11ba31286448a07d12fbba7853783bbfe5",
+  "integratedDiff": {
+    "paths": 23,
+    "reverseMatchesAnchor": true,
+    "reapplyMatchesTestedTree": true
+  },
+  "checks": {
+    "renderer": 44,
+    "syntheticAdapter": 25,
+    "agentRequests": 5,
+    "listingReferences": 2,
+    "syntax": [
+      "matrix.js",
+      "lab.js",
+      "saved.js",
+      "acceptance.js"
+    ]
+  },
+  "testPages": {
+    "inventory.html": {
+      "sha256": "829327a92022f2fc28a40ab1758b54619addd02a3923669b86f185453cb652a8",
+      "bytes": 82320
+    },
+    "review-flow.html": {
+      "sha256": "7349440461e488783d9d797ded008301df63f91931a82738a62a2c0eeb16fe9c",
+      "bytes": 99284
+    }
+  },
+  "inputsSha256": {
+    "next/README.md": "b6e495d400d4ab52f9e309f45bd82b4d4a7b6cd00af9b9e9c06c2b321bbb11dd",
+    "next/launch/pass-review/.gitattributes": "8d56693d2db7880ede0f0d9d8e547570575f2b26a118733047c5b3daf7b98da2",
+    "next/launch/pass-review/COPY.md": "31b0742408817fc07bb8ec3183368c836bbd667a6201243b2e9d78f8aef36519",
+    "next/launch/pass-review/README.md": "cb9f85e0a28cf58be6306629181db4778afb238d542d69d990f956fd8bd35915",
+    "next/launch/pass-review/check_successor.py": "735f4b64bb82f76c183eb9306d33b58b7563f17d8246a99c8008f8b8c517cefe",
+    "next/launch/pass-review/inventory-dom.js": "e4f11bb6e4bf06d46fba7aedcdb29bf8a5cea9fb3613b02854e93cec4d0d96c0",
+    "next/launch/pass-review/inventory-test.in": "f9ae465b9d58e3a11ea3189e0479c767b5641aadb4d8a8a94ee68b731cac4569",
+    "next/launch/pass-review/inventory-tests.js": "4f6007e9212705d01a60fb5d0a1e399ec8d04d9de36cebaf1099b0cce0f6902c",
+    "next/launch/pass-review/review-flow.js": "c04a9d62d8777e7fc892ee86d5edf47124d0fade4ffca418b83481a275f28039",
+    "next/launch/pass-review/workflow/README.md": "fccd7b6f014b676e0d0642356dce9e4ac9213e71203d4876529c914d621ed739",
+    "next/launch/pass-review/workflow/agent_review.py": "148e7b5b93f5addad2820836211b80b4ca6aa419000aca2a55915db36aef6f2f",
+    "next/launch/pass-review/workflow/catalog.json": "af42319e929b3116a976fb23d07ed25493f431119cf9e34aa382b110591a0b08",
+    "next/launch/pass-review/workflow/new-player.json": "d160ea9623872ddefb7c9ed9e05d4b3b9bea13cd9ce93db7ebbbc6a36fbdadc2",
+    "next/launch/pass-review/workflow/owner.json": "125d3d58f1901525efd174e86dbbf699d6803eca2fa65a6f6a945607823d92a4",
+    "next/launch/pass-review/workflow/pass-700.json": "fc1e8959146298a75dfc29c33b561a25b655ba30a8abc7dc3b9ccd7b2550612d",
+    "next/launch/pass-review/workflow/preview-plus-50.json": "d95104dc299e265e521ff7ecc75ab03e793876db9efebfe44ed3976c990fd9d2",
+    "next/launch/pass-review/workflow/selection.json": "8b4d5a36149f040307ce9c5a928bf969cc92612647ef9b33fb6a4e6305c6ead1",
+    "next/launch/pass-review/workflow/test_agent_review.py": "bb8f24c7b257c9046f3a56f562003128439bcf1916e8d23643740e6d29145ab6",
+    "next/studio/src/acceptance.js": "11866764d742e6ce607ad085df7b3d9abd1df9197c9c8ed3f7431e2dad54c469",
+    "next/studio/src/app.js": "6f5ddf1793e6afaef4548c02dc3a961f059ae8978154c965c76a1036c04f28d7",
+    "next/studio/src/art.js": "c9b91b8d187c829e5abb361890ef15f3c28dc4659d3133bc432f7d49dab462c4",
+    "next/studio/src/design.css": "ba61dc720cb5854a83323ff53fea4a9b2e2c29a0b9b584eec6fc52b2926d6193",
+    "next/studio/src/lab.js": "0e6873497475fb69c64cf92d7b5207b260c6052212a6e30255fbf054a92a279e",
+    "next/studio/src/matrix.css": "6cdfa96c5cb8d96a7c94877640c9cdeea52da052a822c93c7927ea5464d36e77",
+    "next/studio/src/matrix.js": "9ca06fc0d34103daa9b48eb8f623cc1b205301e3b8625a08af4bf0b72d8a8e8c",
+    "next/studio/src/saved.js": "77b24e3e641650c8eb8cf1e0ff48702de1a322903f5e23e8896131d01c3f19e4",
+    "next/studio/src/style.css": "7e4a8b4b1b858b3b5e2b7b6370b4a7687129dea2d39496e2197fd8791f9ab467"
+  },
+  "limits": [
+    "No native build or execution",
+    "Synthetic host replies, dialogs and data",
+    "No real editor, payment, account, platform or assistive technology test",
+    "No deployment or installer run"
+  ],
+  "browser": {
+    "host": "T3 isolated HTML preview",
+    "runs": [
+      {
+        "page": "inventory.html",
+        "widthCSS": 320,
+        "console": "44 offline assertions passed  ·  PASS 292 DOM checks"
+      },
+      {
+        "page": "inventory.html",
+        "widthCSS": 520,
+        "console": "44 offline assertions passed  ·  PASS 292 DOM checks"
+      },
+      {
+        "page": "review-flow.html",
+        "widthCSS": 320,
+        "console": "PASS 81 flow assertions · synthetic inputs"
+      },
+      {
+        "page": "review-flow.html",
+        "widthCSS": 520,
+        "console": "PASS 81 flow assertions · synthetic inputs"
+      }
+    ],
+    "unexpectedConsoleMessages": 0,
+    "fixtureThemes": [
+      "dark",
+      "light"
+    ],
+    "driverNote": "The first draft awaited an extra animation frame after every click. Its snapshot arrived before completion. The committed host awaits the actual grid return and replay focus frames. Every recorded run below reached its terminal assertion."
+  },
+  "commands": [
+    "python -B next/launch/pass-review/check_successor.py --dom",
+    "Open both generated test pages locally at 320 and 520 CSS pixels and read the resulting status."
+  ],
+  "storyboard": "The archived 32-second insert shows the earlier source. It does not depict the new paired controls."
+}

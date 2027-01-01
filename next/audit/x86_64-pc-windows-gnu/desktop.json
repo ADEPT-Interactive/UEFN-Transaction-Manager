@@ -1,0 +1,401 @@
+{
+  "target": "x86_64-pc-windows-gnu",
+  "lockSha256": "4ed4267496333549b52b624bbb3904a662fb6296fa7933c082808af479778f05",
+  "tree": [
+    "utm-desktop v5.0.0",
+    "|-- getrandom v0.2.17",
+    "|   `-- cfg-if feature \"default\"",
+    "|       `-- cfg-if v1.0.5",
+    "|-- sha2 v0.10.9",
+    "|   |-- cfg-if feature \"default\"",
+    "|   |-- cpufeatures feature \"default\"",
+    "|   |   `-- cpufeatures v0.2.17",
+    "|   `-- digest feature \"default\"",
+    "|       |-- digest v0.10.7",
+    "|       |   |-- block-buffer feature \"default\"",
+    "|       |   |   `-- block-buffer v0.10.4",
+    "|       |   |       `-- generic-array feature \"default\"",
+    "|       |   |           `-- generic-array v0.14.7",
+    "|       |   |               `-- typenum feature \"default\"",
+    "|       |   |                   `-- typenum v1.20.1",
+    "|       |   |               [build-dependencies]",
+    "|       |   |               `-- version_check feature \"default\"",
+    "|       |   |                   `-- version_check v0.9.5",
+    "|       |   `-- crypto-common feature \"default\"",
+    "|       |       `-- crypto-common v0.1.7",
+    "|       |           |-- generic-array feature \"default\"",
+    "|       |           |-- generic-array feature \"more_lengths\"",
+    "|       |           |   `-- generic-array v0.14.7",
+    "|       |           `-- typenum feature \"default\"",
+    "|       `-- digest feature \"core-api\"",
+    "|           |-- digest v0.10.7",
+    "|           `-- digest feature \"block-buffer\"",
+    "|               `-- digest v0.10.7",
+    "|-- tiny_http v0.12.2",
+    "|   |-- ascii feature \"default\"",
+    "|   |   |-- ascii v1.1.0",
+    "|   |   `-- ascii feature \"std\"",
+    "|   |       |-- ascii v1.1.0",
+    "|   |       `-- ascii feature \"alloc\"",
+    "|   |           `-- ascii v1.1.0",
+    "|   |-- chunked_transfer feature \"default\"",
+    "|   |   `-- chunked_transfer v1.6.0",
+    "|   `-- httpdate feature \"default\"",
+    "|       `-- httpdate v1.0.4",
+    "|-- utm feature \"packages\"",
+    "|   `-- utm v5.0.0",
+    "|       |-- sha2 v0.10.9",
+    "|       |-- base64 feature \"alloc\"",
+    "|       |   `-- base64 v0.22.1",
+    "|       |-- serde_json feature \"arbitrary_precision\"",
+    "|       |   `-- serde_json v1.0.157",
+    "|       |       |-- memchr v2.8.4",
+    "|       |       |-- serde_core v1.0.230",
+    "|       |       |-- itoa feature \"default\"",
+    "|       |       |   `-- itoa v1.0.19",
+    "|       |       `-- zmij feature \"default\"",
+    "|       |           `-- zmij v1.0.23",
+    "|       |-- serde_json feature \"std\"",
+    "|       |   |-- serde_json v1.0.157",
+    "|       |   |-- memchr feature \"std\"",
+    "|       |   |   |-- memchr v2.8.4",
+    "|       |   |   `-- memchr feature \"alloc\"",
+    "|       |   |       `-- memchr v2.8.4",
+    "|       |   `-- serde_core feature \"std\"",
+    "|       |       `-- serde_core v1.0.230",
+    "|       |-- windows-sys feature \"Win32_Foundation\"",
+    "|       |   |-- windows-sys v0.61.2",
+    "|       |   |   `-- windows-link v0.2.1",
+    "|       |   `-- windows-sys feature \"Win32\"",
+    "|       |       |-- windows-sys v0.61.2",
+    "|       |       `-- windows-sys feature \"Win32_Foundation\"",
+    "|       `-- windows-sys feature \"Win32_Storage_FileSystem\"",
+    "|           |-- windows-sys v0.61.2",
+    "|           `-- windows-sys feature \"Win32_Storage\"",
+    "|               |-- windows-sys v0.61.2",
+    "|               `-- windows-sys feature \"Win32\"",
+    "|-- windows-sys feature \"Win32_Foundation\"",
+    "|-- windows-sys feature \"Win32_Graphics_Dwm\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_Graphics\"",
+    "|       |-- windows-sys v0.61.2",
+    "|       `-- windows-sys feature \"Win32\"",
+    "|-- windows-sys feature \"Win32_Graphics_Gdi\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_Graphics\"",
+    "|-- windows-sys feature \"Win32_System_LibraryLoader\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_System\"",
+    "|       |-- windows-sys v0.61.2",
+    "|       `-- windows-sys feature \"Win32\"",
+    "|-- windows-sys feature \"Win32_UI_Accessibility\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_UI\"",
+    "|       |-- windows-sys v0.61.2",
+    "|       `-- windows-sys feature \"Win32\"",
+    "|-- windows-sys feature \"Win32_UI_Controls_Dialogs\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_UI_Controls\"",
+    "|       |-- windows-sys v0.61.2",
+    "|       `-- windows-sys feature \"Win32_UI\"",
+    "|-- windows-sys feature \"Win32_UI_HiDpi\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_UI\"",
+    "|-- windows-sys feature \"Win32_UI_Input_KeyboardAndMouse\"",
+    "|   |-- windows-sys v0.61.2",
+    "|   `-- windows-sys feature \"Win32_UI_Input\"",
+    "|       |-- windows-sys v0.61.2",
+    "|       `-- windows-sys feature \"Win32_UI\"",
+    "`-- windows-sys feature \"Win32_UI_WindowsAndMessaging\"",
+    "    |-- windows-sys v0.61.2",
+    "    `-- windows-sys feature \"Win32_UI\""
+  ],
+  "packages": [
+    {
+      "package": "ascii v1.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "archiveSha256": "d92bec98840b8f03a5ff5413de5293bfcd8bf96467cf5452609f939ec6f5de16",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2023-0015",
+          ">= 0.9.3"
+        ]
+      ]
+    },
+    {
+      "package": "base64 v0.22.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "alloc"
+      ],
+      "archiveSha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2017-0004",
+          ">= 0.5.2"
+        ]
+      ]
+    },
+    {
+      "package": "block-buffer v0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "cfg-if v1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "chunked_transfer v1.6.0",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "ca88cad621b9f8599c2654cdff6ac6b9bf737c51afbc9170b2c5be8665ba7658",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "cpufeatures v0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "crypto-common v0.1.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "digest v0.10.7",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "block-buffer",
+        "core-api",
+        "default"
+      ],
+      "archiveSha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "generic-array v0.14.7",
+      "license": "MIT",
+      "features": [
+        "more_lengths"
+      ],
+      "archiveSha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0146",
+          ">= 0.13.3"
+        ]
+      ]
+    },
+    {
+      "package": "getrandom v0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "httpdate v1.0.4",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "itoa v1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "memchr v2.8.4",
+      "license": "Unlicense OR MIT",
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "archiveSha256": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "serde_core v1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "std"
+      ],
+      "archiveSha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "serde_json v1.0.157",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "arbitrary_precision",
+        "std"
+      ],
+      "archiveSha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2026-0649",
+          ">= 1.0.157"
+        ],
+        [
+          "RUSTSEC-2026-0650",
+          ">= 1.0.157"
+        ],
+        [
+          "RUSTSEC-2026-0659",
+          ">= 1.0.156"
+        ]
+      ]
+    },
+    {
+      "package": "sha2 v0.10.9",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2021-0100",
+          ">= 0.9.8"
+        ]
+      ]
+    },
+    {
+      "package": "tiny_http v0.12.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "22826deb6e42ee87fd85d2a0a786edcfe5038beadc483f9ad4b5c51dba37e215",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": [
+        [
+          "RUSTSEC-2020-0031",
+          ">= 0.8.0"
+        ],
+        [
+          "RUSTSEC-2026-0729",
+          ">= 0.12.2"
+        ],
+        [
+          "RUSTSEC-2026-0730",
+          ">= 0.12.2"
+        ]
+      ]
+    },
+    {
+      "package": "typenum v1.20.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "version_check v0.9.5",
+      "license": "MIT/Apache-2.0",
+      "features": [],
+      "archiveSha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "buildOnly": true,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-link v0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "features": [],
+      "archiveSha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "windows-sys v0.61.2",
+      "license": "MIT OR Apache-2.0",
+      "features": [
+        "Win32",
+        "Win32_Foundation",
+        "Win32_Graphics",
+        "Win32_Graphics_Dwm",
+        "Win32_Graphics_Gdi",
+        "Win32_Storage",
+        "Win32_Storage_FileSystem",
+        "Win32_System",
+        "Win32_System_LibraryLoader",
+        "Win32_UI",
+        "Win32_UI_Accessibility",
+        "Win32_UI_Controls",
+        "Win32_UI_Controls_Dialogs",
+        "Win32_UI_HiDpi",
+        "Win32_UI_Input",
+        "Win32_UI_Input_KeyboardAndMouse",
+        "Win32_UI_WindowsAndMessaging"
+      ],
+      "archiveSha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    },
+    {
+      "package": "zmij v1.0.23",
+      "license": "MIT",
+      "features": [],
+      "archiveSha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+      "buildOnly": false,
+      "procMacro": false,
+      "patched": []
+    }
+  ],
+  "format": "utm.dependencies.2",
+  "rustsec": "3231c6234257742c4c9db43aa07cf9eaad7f9279",
+  "archiveSha256": "3cab603cb9b184d0b48b44bed1bd4cbf346a699182adffa58bd12a039975a16d",
+  "scope": "locked production and build features, excluding tests and the acceptance harness"
+}

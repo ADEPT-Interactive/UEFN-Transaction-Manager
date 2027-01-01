@@ -8,6 +8,7 @@ import { ProjectDiscovery, readProject } from './projectDiscovery.js';
 import { isAllowedNavigation as navigationIsAllowed, isHttpExternal } from './security.js';
 import { detectDistributionMode } from './distributionMode.js';
 import { UpdateManager } from './updateManager.js';
+import { loadPublicMigration, type MigrationChoice } from './publicMigration.js';
 import { createLauncherProtocolHandler } from './launcherProtocol.js';
 import { NavigationTransaction, SerializedAsyncOperation, type ExpectedNavigation } from './navigation.js';
 import { pruneLogDirectory } from './logRetention.js';
@@ -74,6 +75,7 @@ let testSwitchCount = 0;
 let discoverySession: ProjectDiscovery | null = null;
 let discoveryActive = false;
 let updateManager: UpdateManager | null = null;
+let nativeMigrationReviewActive = false;
 let expectedNavigation: ExpectedNavigation | null = null;
 let navigationGeneration = 0;
 let activeNavigationTransaction: NavigationTransaction | null = null;
@@ -412,9 +414,59 @@ async function confirmProject(projectId: string): Promise<{ success: boolean; er
     target.setMinimumSize(1240, 640);
     target.setSize(1400, showcaseMode ? 1200 : 900);
     target.center();
-    await target.loadURL(bridgeSession.appUrl);
+    const migration = loadPublicMigration({
+      appRoot, executable: process.execPath, packaged: app.isPackaged, platform: process.platform,
+      version: app.getVersion(), distribution: distributionMode,
+      updateStatus: updateManager?.getState().status ?? 'unknown',
+      dirty: appHasUnsavedChanges, stopping: shutdownStarted,
+      testing: showcaseMode || hiddenTestMode || process.env.UEM_TEST_MODE === '1',
+      reviewActive: nativeMigrationReviewActive,
+    });
+    let selection: MigrationChoice = { filename: null, review: false };
+    let destination = bridgeSession.appUrl;
+    if (migration) {
+      nativeMigrationReviewActive = true;
+      try {
+        selection = await migration.entry.chooseTarget({
+          target, project: verified.projectFile, content: verified.contentDirectory, dialog,
+        });
+        destination = migration.entry.dashboardURL(bridgeSession.appUrl, selection);
+      } catch {
+        selection = { filename: null, review: false };
+        nativeMigrationReviewActive = false;
+        diagnostic('Optional UTM 5 review unavailable.');
+      }
+    }
+    await target.loadURL(destination);
     diagnostic(`Dashboard navigation completed: success=True; windowId=${target.id}`);
     await validateVisibleRenderer(target, 'dashboard');
+    if (migration && selection.review) {
+      const ownerSession = bridgeSession;
+      const canTransfer = () => !target.isDestroyed() && mainWindow === target &&
+        bridgeSession === ownerSession && !targetContext.retiring &&
+        !appHasUnsavedChanges && !shutdownStarted && targetContext.mode === 'dashboard' &&
+        targetContext.dashboardOrigin === new URL(ownerSession.appUrl).origin &&
+        ['idle', 'up-to-date', 'error'].includes(updateManager?.getState().status ?? 'unknown');
+      setTimeout(async () => {
+        try {
+          if (!canTransfer()) return;
+          await migration.entry.offer({
+            target, descriptor: verified.projectFile, content: verified.contentDirectory,
+            origin: targetContext.dashboardOrigin!, expectedTarget: selection.filename,
+            legacy: process.execPath, lane: migration.lane, pin: migration.pin,
+            userData: app.getPath('userData'), stillCurrent: canTransfer,
+            dialog, finish: shutdownAndQuit,
+            stopBridge: async () => {
+              if (!canTransfer()) throw new Error('Project changed or an update became active.');
+              await stopOwnedProcessesForUpdate();
+            },
+          });
+        } catch {
+          if (!target.isDestroyed()) target.setEnabled(true);
+          diagnostic('Optional UTM 5 review unavailable.');
+        } finally { nativeMigrationReviewActive = false; }
+      }, 0);
+    } else { nativeMigrationReviewActive = false; }
     if (process.env.UEM_TEST_MODE === '1' && process.env.UEM_TEST_AUTO_SWITCH === '1' && testSwitchCount < testSwitchCycles) {
       testSwitchCount += 1;
       const switchRequests = Math.max(1, Number.parseInt(process.env.UEM_TEST_AUTO_SWITCH_CLICKS ?? '1', 10) || 1);
@@ -423,6 +475,7 @@ async function confirmProject(projectId: string): Promise<{ success: boolean; er
     }
     return { success: true };
   } catch (error) {
+    nativeMigrationReviewActive = false;
     diagnostic(`Project startup failed: ${error instanceof Error ? error.stack ?? error.message : String(error)}`);
     if (bridgeSession) await bridgeSession.stop();
     bridgeSession = null;
@@ -459,6 +512,7 @@ async function exerciseRetiringRenderer(window: BrowserWindow): Promise<void> {
 }
 
 async function switchProject(): Promise<void> {
+  if (nativeMigrationReviewActive) return;
   return switchOperation.run(async () => {
     const expected = beginExpectedNavigation(launcherUrl);
     const oldWindow = mainWindow;
@@ -684,10 +738,12 @@ function configureIpc() {
   });
   ipcMain.handle('uem:update:check', async event => {
     assertTrustedSender(event);
+    if (nativeMigrationReviewActive) return { status: 'idle', currentVersion: app.getVersion(), message: 'Finish or cancel the UTM 5 review first.' };
     return updateManager ? updateManager.check(true) : { status: 'error', currentVersion: app.getVersion(), message: 'Updates are not available in this build.' };
   });
   ipcMain.handle('uem:update:download', async event => {
     assertTrustedSender(event);
+    if (nativeMigrationReviewActive) return { success: false, error: 'Finish or cancel the UTM 5 review first.' };
     return updateManager?.download() ?? { success: false, error: 'Updates are not available in this build.' };
   });
   ipcMain.handle('uem:update:dismiss', event => {
@@ -697,6 +753,7 @@ function configureIpc() {
   });
   ipcMain.handle('uem:update:install', async (event, discardChanges: unknown) => {
     assertTrustedSender(event);
+    if (nativeMigrationReviewActive) return { success: false, error: 'Finish or cancel the UTM 5 review first.' };
     if (!updateManager) return { success: false, error: 'Updates are not available in this build.' };
     const discard = discardChanges === true;
     if (appHasUnsavedChanges && !discard) return { success: false, error: 'Save or discard unsaved changes before installing the update.' };

@@ -1,0 +1,55 @@
+// Local-only discovery, including ambiguous and absent catalogs. No real projects.
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict')
+const {targetName,resolveSource}=require('../bridge/resume.cjs')
+const {chooseTarget,dashboardURL}=require('../bridge/entry.cjs')
+const root=fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(),'utm-multicatalog-')))
+const project=path.join(root,'Island.uefnproject')
+const doc=name=>JSON.stringify({config:{targetVerseFileName:name}})
+const fixture=fs.readFileSync(path.join(__dirname,'static.fixture'),'utf8')
+const def='managed_transactions.verse',alt='AlpineShop.verse'
+async function run(){
+ fs.writeFileSync(project,'{}')
+ assert.equal(targetName(doc()),def)
+ for(const name of [null,'',17,{},['A.verse'],'A/B.verse','C:\\shop.verse','..\\Shop.verse','bad.name.verse','A.VERSE\n','..','a'.repeat(250)+'.verse',
+   '1.verse','COM8.VERSE','prn.verse','nul.verse','abc.verse:hidden','A.verse ','LPT9.verse','à.verse','Adept_Stat_Card_Key.verse'])assert.throws(()=>targetName(doc(name)))
+ const url='http://127.0.0.1:60000/#contentDir=M%3A%5CFolder+Here&verseFile=managed_transactions.verse&flag=1'
+ const next=new URL(dashboardURL(url,{filename:alt}))
+ const args=new URLSearchParams(next.hash.slice(1))
+ assert.equal(args.get('verseFile'),alt)
+ assert.equal(args.get('contentDir'),'M:\\Folder Here')
+ assert.equal(args.get('flag'),'1')
+ assert.equal(dashboardURL(url,{filename:null}),url)
+ assert.throws(()=>dashboardURL('http://localhost/#verseFile=a.verse',{filename:alt}))
+ for(const rel of ['Content','Plugins/Island/Content']){
+  const content=path.join(root,rel)
+  fs.mkdirSync(content,{recursive:true})
+  const write=name=>fs.writeFileSync(path.join(content,name),fixture.replace(def,name))
+  const select=(response,pick)=>chooseTarget({project,content,target:{},dialog:{
+    showMessageBox:async(_,cfg)=>{assert.equal(cfg.cancelId,0);return {response}},
+    showOpenDialog:async()=>({canceled:!pick,filePaths:[pick]})}})
+  write(def)
+  assert.equal(resolveSource(project,content,doc()),path.join(content,def))
+  assert.throws(()=>resolveSource(project,content,doc(alt)))
+  assert.equal(resolveSource(project,content,doc(alt),true),null)
+  fs.writeFileSync(path.join(content,'IslandLogic.verse'),'# user source')
+  assert.deepEqual(await select(1),{filename:null,review:true})
+  write(alt)
+  assert.deepEqual(await select(0),{filename:null,review:false})
+  assert.equal((await select(1)).filename,alt)
+  assert.equal((await select(2)).filename,def)
+  assert.equal(resolveSource(project,content,doc(alt)),path.join(content,alt))
+  write('Other.verse')
+  assert.equal((await select(1,path.join(content,alt))).filename,alt)
+  for(const p of [undefined,path.join(content,'IslandLogic.verse'),path.join(root,'Other.verse')])assert.equal((await select(1,p)).review,false)
+  fs.linkSync(path.join(content,alt),path.join(content,'Alias.verse'))
+  assert.throws(()=>resolveSource(project,content,doc(alt)))
+  assert.throws(()=>resolveSource(project,content,doc('Alias.verse')))
+ }
+ const other=path.join(root,'Unrelated','Content')
+ fs.mkdirSync(other,{recursive:true})
+ fs.writeFileSync(path.join(other,def),fixture)
+ assert.throws(()=>resolveSource(project,other,doc()))
+ assert.equal((await chooseTarget({project,content:other})).review,false)
+ console.log('Verified bounded dashboard selection, preserved launch fields, two root layouts, missing and ambiguous targets, aliases and wrong paths refused.')
+}
+run().finally(()=>fs.rmSync(root,{recursive:true,force:true})).catch(e=>{console.error(e);process.exitCode=1})

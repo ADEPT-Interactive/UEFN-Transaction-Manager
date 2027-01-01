@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Private component test · simulated inputs</title>
+<style>
+%%CSS%%
+html,body{height:auto;min-height:0;margin:0;overflow:visible;background:transparent}
+body{display:block}
+#test{max-width:620px;color:var(--ink);margin:auto;padding:16px;border-radius:16px;background:var(--base)}
+#controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:12px}
+#controls select,#tone,#exercise [data-do=matrixBack]{width:auto;max-width:100%;padding:7px 11px;border-radius:8px;border:1px solid var(--hard);background:var(--panel);color:var(--ink);font-size:14px;cursor:pointer}
+#exercise .fixtureIntro h2{margin:0;font-size:20px}
+#exercise .matrixSplit{display:block}
+#exercise .fixture{display:grid}
+#exercise .traceSide,#exercise [data-do=matrixEdit],#exercise .resultOther{display:none}
+#exercise .resultNav{margin:0 0 12px}
+#exercise .fixtureIntro{padding:15px}
+#stats{font-size:13px;color:var(--sub)}
+</style>
+<div id="test" class="pageBody matrixPage">
+  <strong>Private component test · synthetic inputs</strong>
+  <div id="controls">
+    <select id="picker" aria-label="Choose a test fixture">
+      <option value="0">Expedition Pass</option><option value="1">Weekend Pass · held</option>
+      <option value="2">Base Camp Bundle</option><option value="3">Injected failure</option>
+    </select>
+    <button id="tone">Switch theme</button>
+  </div>
+  <div class="content" id="exercise"></div>
+  <p id="stats" role="status">Running the offline checks…</p>
+</div>
+<script>
+%%JS%%
+</script>
+</html>

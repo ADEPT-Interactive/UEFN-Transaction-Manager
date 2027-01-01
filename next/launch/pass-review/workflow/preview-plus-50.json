@@ -1,0 +1,75 @@
+[
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "expedition_pass",
+    "value": {
+      "priceVBucks": 800
+    }
+  },
+  {
+    "op": "update",
+    "group": "alternateOffers",
+    "id": "weekend",
+    "value": {
+      "priceVBucks": 600
+    },
+    "parentId": "expedition_pass"
+  },
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "prism_shards",
+    "value": {
+      "priceVBucks": 300
+    }
+  },
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "trail_crate",
+    "value": {
+      "priceVBucks": 550
+    }
+  },
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "summit_badge",
+    "value": {
+      "priceVBucks": 350
+    }
+  },
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "lift_ticket",
+    "value": {
+      "priceVBucks": 150
+    }
+  },
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "north_compass",
+    "value": {
+      "priceVBucks": 450
+    }
+  },
+  {
+    "op": "update",
+    "group": "entitlements",
+    "id": "lantern",
+    "value": {
+      "priceVBucks": 650
+    }
+  },
+  {
+    "op": "update",
+    "group": "bundles",
+    "id": "base_camp",
+    "value": {
+      "priceVBucks": 900
+    }
+  }
+]

@@ -1,0 +1,49 @@
+.findButton{height:33px;min-width:35px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--hard);background:var(--fill);color:var(--sub);border-radius:9px;padding:0 9px;margin-right:7px;font-size:13px}
+.findButton:hover{color:var(--ink);border-color:var(--rim);background:var(--tint)}
+.findButton kbd{margin-left:10px}
+#navigator{margin:clamp(24px,13vh,128px) auto auto;width:min(600px,90vw);max-height:79vh;background:var(--panel);box-shadow:0 22px 90px #0006,0 0 0 1px #65dcff1f}
+#navigator::backdrop{background:#020b17a1;backdrop-filter:blur(3px)}
+.findBox,.finderFoot,.fileAction,#found [role=option],.dropNote,.incomingName{display:flex;align-items:center}
+.findBox{padding:15px 18px;gap:12px;color:var(--accent);border-bottom:1px solid var(--line)}
+.findBox input{flex:1;min-width:0;font-size:18px;line-height:1.5;color:var(--ink);background:none;border:0;padding:3px 0;outline:none}
+.findBox:focus-within{box-shadow:0 2px var(--rim)}
+.findBox input::placeholder{color:var(--dim)}
+#found{padding:10px;overflow:auto;max-height:min(482px,56vh);min-height:120px;scroll-padding:10px}
+#found [role=option]{cursor:pointer;gap:13px;min-height:61px;padding:8px 12px;border:1px solid transparent;border-radius:11px}
+#found [role=option]:hover,.fileAction:hover{background:var(--layer);border-color:var(--hard)}
+#found [aria-selected=true]{background:var(--select);border-color:var(--rim);box-shadow:inset 3px 0 var(--accent)}
+#found [role=option]>svg,.fileAction>svg{color:var(--dim)}
+#found [aria-selected=true]>svg,.fileAction:hover>svg{color:var(--accent)}
+#found .art,#found .fileGlyph{width:36px;height:36px;flex:none;border-radius:9px}
+#found b,#found small,.fileAction b,.fileAction small{display:block}
+#found b,.fileAction b{font-weight:600;font-size:14px;color:var(--ink);line-height:1.35}
+#found small,.fileAction small{font-size:12px;line-height:1.45;color:var(--sub);margin-top:2px}
+#found .art+.grow small{font:12px/1.5 var(--mono)}
+.findTag{color:var(--sub);font-size:12px}
+.finderFoot{padding:12px 19px;gap:16px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;background:var(--fill)}
+.finderFoot>span{display:inline-flex;align-items:center;gap:6px}
+.finderFoot #findCount{margin-right:auto}
+.findNone{display:grid;justify-items:center;gap:9px;padding:36px}
+.findNone>svg{color:var(--accent)}
+.findNone p{margin:0}
+.fileGlyph{display:inline-grid;place-items:center;color:var(--accent);background:var(--tint);width:40px;height:40px;flex-shrink:0;border-radius:12px}
+#dropHint{pointer-events:none;position:fixed;inset:12px;z-index:302;display:grid;place-content:center;border:2px dashed var(--accent);border-radius:22px;background:color-mix(in srgb,var(--base) 78%,transparent);backdrop-filter:blur(4px)}
+#dropHint[hidden]{display:none}
+#dropHint>div{display:flex;gap:17px;padding:22px 24px;align-items:center;background:var(--panel);border:1px solid var(--rim);border-radius:17px;box-shadow:var(--shadow)}
+#dropHint>div>svg{color:var(--accent)}
+#dropHint b{font:700 20px/1.3 var(--headline)}
+#dropHint p{margin:5px 0 0;color:var(--sub)}
+.dropDialog{width:min(510px,88vw)}
+.incomingName{gap:9px;color:var(--accent);font-weight:550;overflow-wrap:anywhere}
+.incomingName>svg{flex:none}
+.fileActions{display:grid;gap:9px;margin:16px 0}
+.fileAction{border:1px solid var(--line);background:var(--paper);gap:13px;border-radius:12px;min-height:76px;padding:13px 16px;text-align:left;overflow-wrap:anywhere}
+.fileAction:focus-visible{border-color:var(--accent)}
+.dropNote{gap:9px;font-size:12px;color:var(--sub);margin:4px 0 2px}
+.dropNote>svg{flex:none}
+@media(max-width:1280px){.findButton kbd{display:none}}
+@media(max-width:1120px){.findButton{margin-right:1px;padding:0 7px}.findButton span{display:none}}
+@media(max-width:660px){.toolbar .line.actions .secondary span{display:none}.toolbar .line.actions .secondary{padding:0 7px}.finderFoot{gap:9px}}
+@media(max-height:605px){#navigator{margin-top:3vh;max-height:94vh}#found{max-height:63vh}.findBox{padding:10px 16px}}
+@media(forced-colors:active){#found [aria-selected=true],.fileAction:focus-visible{outline:2px solid Highlight;outline-offset:-3px}.findBox input:focus-visible{outline:2px solid Highlight}.findButton{border:1px solid ButtonText}}
+

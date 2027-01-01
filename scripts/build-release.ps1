@@ -2,7 +2,8 @@ param(
     [switch]$SkipTests,
     [switch]$ReuseVerifiedBuild,
     [string]$VersionOverride,
-    [string]$ReleaseDirectory = "release"
+    [string]$ReleaseDirectory = "release",
+    [string]$PublicBridgeArchive
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,6 +18,16 @@ if ($worktreeStatus) { throw "Release builds require a clean worktree at source 
 # Standalone builds and the publishing workflow continue to run their existing checks.
 if ($ReuseVerifiedBuild -and (-not $SkipTests -or $VersionOverride -or $env:GITHUB_ACTIONS -ne 'true' -or $env:GITHUB_WORKFLOW -ne 'CI' -or $env:GITHUB_SHA -ne $sourceRevision)) {
     throw "Reusing a verified build requires the CI workflow, -SkipTests and the exact checked-out revision."
+}
+
+# The public compatibility bridge is a normal monotonic 4.x release.
+# Never substitute the private 5.0.0 offline fixture for this input.
+$publicBridge = $appVersion -eq "4.7.0"
+if ($publicBridge -and (-not $PublicBridgeArchive -or $VersionOverride)) {
+    throw "The canonical 4.7.0 bridge requires the exact public UTM 5 archive."
+}
+if (-not $publicBridge -and $PublicBridgeArchive) {
+    throw "A bridge archive is only supported by the reviewed 4.7.0 source."
 }
 
 if ($appVersion -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$') {
@@ -95,6 +106,19 @@ try {
     $electronVersion = (Get-Content -LiteralPath (Join-Path $toolRoot "node_modules\electron\package.json") -Raw | ConvertFrom-Json).version
     $builderConfig | Add-Member -NotePropertyName electronVersion -NotePropertyValue $electronVersion -Force
     New-Item -ItemType Directory -Path $stagingRoot -Force | Out-Null
+    $bridgeInputRoot = $null
+    if ($publicBridge) {
+        $archive = (Resolve-Path -LiteralPath $PublicBridgeArchive).Path
+        $bridgeInputRoot = Join-Path $stagingRoot "public-bridge"
+        $python = Get-Command python.exe -ErrorAction Stop
+        Invoke-NativeChecked -FilePath $python.Source -ArgumentList @("-B", (Join-Path $toolRoot "scripts/utm5-release/public_bridge_input.py"), $archive, $bridgeInputRoot) -Description "Verify and prepare pinned native UTM release inputs"
+        $builderConfig | Add-Member -NotePropertyName extraFiles -NotePropertyValue @(
+            [pscustomobject]@{from=(Join-Path $bridgeInputRoot "windows-installed/native");to="native"}
+        ) -Force
+        $builderConfig | Add-Member -NotePropertyName extraResources -NotePropertyValue @(
+            [pscustomobject]@{from=(Join-Path $bridgeInputRoot "attribution");to="utm5-attribution"}
+        ) -Force
+    }
     [IO.File]::WriteAllText($builderConfigPath, ($builderConfig | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
 
     New-Item -ItemType Directory -Path $stagingApp -Force | Out-Null
@@ -157,6 +181,13 @@ try {
         "node_modules\@koromix\koffi-win32-x64\win32_x64\koffi.node"
     )) { Copy-AppFile -RelativePath $file }
     Copy-AppVersion
+    if ($publicBridge) {
+        $modules = Join-Path $stagingApp "dist-electron/utm5-migration"
+        New-Item -ItemType Directory -Path $modules -Force | Out-Null
+        foreach ($name in @("entry","host","payload","review","resume","transition","export","authorization","public_route")) {
+            Copy-Item -LiteralPath (Join-Path $toolRoot "next/bridge/$name.cjs") -Destination (Join-Path $modules "$name.cjs")
+        }
+    }
     foreach ($file in Get-ChildItem -LiteralPath (Join-Path $toolRoot "node_modules\sharp\dist") -File -Filter "*.cjs") {
         Copy-AppFile -RelativePath ("node_modules\sharp\dist\" + $file.Name)
     }
@@ -182,6 +213,15 @@ try {
     $portableRoot = Join-Path $stagingRoot "portable\UEFN Transaction Manager"
     New-Item -ItemType Directory -Path (Split-Path -Parent $portableRoot) -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $builderOutput "win-unpacked") -Destination $portableRoot -Recurse -Force
+    if ($publicBridge) {
+        # The NSIS build includes an installed manifest; the portable archive has
+        # the same pinned binaries but its own independently pinned lane.
+        Copy-Item -LiteralPath (Join-Path $bridgeInputRoot "windows-portable/native/native.json") -Destination (Join-Path $portableRoot "native/native.json") -Force
+        $route = Join-Path $toolRoot "next/bridge/public_route.cjs"
+        $installedExe = Join-Path $builderOutput "win-unpacked/UEFN Transaction Manager.exe"
+        $portableExe = Join-Path $portableRoot "UEFN Transaction Manager.exe"
+        Invoke-NativeChecked -FilePath "node" -ArgumentList @("-e", "const check=require(process.argv[1]).checkedPayload; if(!check(process.argv[2],'installed')||!check(process.argv[3],'portable'))throw Error('Bridge payload mismatch');", $route,$installedExe,$portableExe) -Description "Read back both production native migration lanes"
+    }
     $managedFiles = @(Get-ChildItem -LiteralPath $portableRoot -Recurse -File | ForEach-Object { $_.FullName.Substring($portableRoot.Length).TrimStart('\').Replace('\', '/') } | Sort-Object)
     $portableMarker = [ordered]@{
         distribution = "portable"

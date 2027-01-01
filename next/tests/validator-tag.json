@@ -1,0 +1,208 @@
+{
+  "source": "6f5d504dcd8bba5c438b82d014b314b11f49ae01",
+  "cases": {
+    "unchanged": [],
+    "empty": [
+      [
+        "entitlements_min",
+        "error"
+      ],
+      [
+        "all_offers_empty",
+        "warning"
+      ]
+    ],
+    "display": [
+      [
+        "name_length",
+        "error"
+      ]
+    ],
+    "exact Unicode length": [],
+    "short": [
+      [
+        "short_description_length",
+        "error"
+      ]
+    ],
+    "duration": [
+      [
+        "duration_disclosure",
+        "error"
+      ]
+    ],
+    "timer": [
+      [
+        "duration_disclosure",
+        "error"
+      ]
+    ],
+    "wheel": [
+      [
+        "prize_wheel_restriction",
+        "error"
+      ]
+    ],
+    "text": [
+      [
+        "restricted_monetization_term",
+        "warning"
+      ]
+    ],
+    "accent": [
+      [
+        "moderation_gambling",
+        "warning"
+      ]
+    ],
+    "obfuscation": [
+      [
+        "moderation_gambling",
+        "warning"
+      ]
+    ],
+    "compatibility": [
+      [
+        "moderation_gambling",
+        "warning"
+      ]
+    ],
+    "boundaries": [],
+    "contact": [
+      [
+        "moderation_external_contact",
+        "warning"
+      ]
+    ],
+    "payout": [
+      [
+        "moderation_deceptive_or_real_world_value",
+        "warning"
+      ]
+    ],
+    "age": [
+      [
+        "minimum_purchase_age",
+        "error"
+      ]
+    ],
+    "platform": [
+      [
+        "platform_family",
+        "error"
+      ]
+    ],
+    "country": [
+      [
+        "country_code",
+        "error"
+      ]
+    ],
+    "duplicate": [
+      [
+        "restriction_duplicate",
+        "warning"
+      ]
+    ],
+    "durable": [
+      [
+        "durable_maxcount_one",
+        "error"
+      ]
+    ],
+    "consume": [
+      [
+        "durable_not_consumable",
+        "error"
+      ]
+    ],
+    "quantity": [
+      [
+        "bundle_effective_quantity",
+        "error"
+      ]
+    ],
+    "overflow": [
+      [
+        "bundle_effective_quantity_overflow",
+        "error"
+      ]
+    ],
+    "cycle": [
+      [
+        "bundle_cycle",
+        "error"
+      ],
+      [
+        "bundle_cycle",
+        "error"
+      ]
+    ],
+    "runtime bundle": [
+      [
+        "dynamic_bundle_storefront_unsupported",
+        "error"
+      ]
+    ],
+    "empty store": [
+      [
+        "all_offers_empty",
+        "warning"
+      ]
+    ],
+    "extended text": [
+      [
+        "description_length",
+        "error"
+      ]
+    ],
+    "odds": [
+      [
+        "random_item_description_length",
+        "error"
+      ]
+    ],
+    "nested odds": [
+      [
+        "bundle_random_item_description_length",
+        "error"
+      ]
+    ],
+    "missing odds": [
+      [
+        "paid_random_odds_required",
+        "warning"
+      ]
+    ],
+    "variant": [
+      [
+        "duration_disclosure",
+        "error"
+      ]
+    ],
+    "config symbol": [
+      [
+        "generated_symbol_unique",
+        "error"
+      ]
+    ],
+    "device symbol": [
+      [
+        "generated_symbol_unique",
+        "error"
+      ]
+    ],
+    "retired": [
+      [
+        "retired_verse_key_reuse",
+        "error"
+      ]
+    ],
+    "identity": [
+      [
+        "public_identity_unique",
+        "error"
+      ]
+    ]
+  }
+}

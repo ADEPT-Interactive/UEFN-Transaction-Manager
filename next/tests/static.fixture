@@ -1,0 +1,611 @@
+# managed_transactions.verse
+# Generated and managed by ADEPT Interactive UEFN Transaction Manager. Do not edit manually.
+# Configure through Transaction Manager and integrate from your own Verse using the generated public API; regeneration may replace this file.
+
+# UEFN_ENTITLEMENT_MANAGER_DATA_BEGIN
+# UEM_DATA eyJidW5kbGVzIjpbeyJkZXNjcmlwdGlvbiI6IkFjY2Vzcy4iLCJpY29uVGV4dHVyZSI6Ikljb25zLlBhc3MiLCJpZCI6ImtpdCIs
+# UEM_DATA Iml0ZW1zIjpbeyJlbnRpdGxlbWVudElkIjoicGFzcyIsIm9mZmVyVmVyc2VLZXkiOiJwYXNzX2FsdCIsInF1YW50aXR5IjoxfSx7
+# UEM_DATA ImVudGl0bGVtZW50SWQiOiJib3giLCJxdWFudGl0eSI6Mn1dLCJuYW1lIjoiS2l0IiwicHJpY2VWQnVja3MiOjUwMCwic2hvcnRE
+# UEM_DATA ZXNjcmlwdGlvbiI6IlZJUCIsInZlcnNlS2V5Ijoic3RhcnRlcl9raXQifV0sImVudGl0bGVtZW50cyI6W3siYWx0ZXJuYXRlT2Zm
+# UEM_DATA ZXJzIjpbeyJkZXNjcmlwdGlvbiI6IkFjY2Vzcy4iLCJpY29uVGV4dHVyZSI6Ikljb25zLlBhc3MiLCJpZCI6ImFsdCIsIm5hbWUi
+# UEM_DATA OiJBbHRlcm5hdGUiLCJwcmljZVZCdWNrcyI6NDAwLCJyZXN0cmljdGlvbnMiOnsiYmxvY2tlZENvdW50cnlDb2RlcyI6WyJVUyJd
+# UEM_DATA LCJibG9ja2VkUGxhdGZvcm1GYW1pbGllcyI6W10sIm1pbmltdW1QdXJjaGFzZUFnZSI6MTN9LCJzaG9ydERlc2NyaXB0aW9uIjoi
+# UEM_DATA VklQIiwidmVyc2VLZXkiOiJwYXNzX2FsdCJ9XSwiYXV0b0NvbnN1bWUiOmZhbHNlLCJkZXNjcmlwdGlvbiI6IkFjY2Vzcy4iLCJm
+# UEM_DATA bGFncyI6eyJjb25zZXF1ZW50aWFsVG9HYW1lcGxheSI6dHJ1ZSwicGFpZEFyZWEiOnRydWUsInBhaWRSYW5kb21JdGVtIjpmYWxz
+# UEM_DATA ZSwicGFpZFJhbmRvbUl0ZW1PZGRzIjoiIn0sImljb25UZXh0dXJlIjoiSWNvbnMuUGFzcyIsImlkIjoicGFzcyIsIml0ZW1UeXBl
+# UEM_DATA IjoiZHVyYWJsZSIsIm1heENvdW50IjoxLCJuYW1lIjoiVklQIFwiUGFzc1wiIHsxfSIsInByaWNlVkJ1Y2tzIjo1MDAsInB1Ymxp
+# UEM_DATA Y0lkZW50aXR5Ijp7ImVudGl0bGVtZW50U3RlbSI6Imlzc3VlZCIsIm1ldGFkYXRhU3RlbSI6Ik9yaWdpbmFsUGFzcyIsIm9mZmVy
+# UEM_DATA U3RlbSI6ImxlZ2FjeSIsInByaWNlU3RlbSI6Imhpc3RvcmljIn0sInNob3J0RGVzY3JpcHRpb24iOiJWSVAiLCJ0cmlnZ2VycyI6
+# UEM_DATA eyJnZW5lcmF0ZUJ1dHRvbkJpbmRpbmciOnRydWUsImdlbmVyYXRlU3VjY2Vzc1RyaWdnZXJCaW5kaW5nIjp0cnVlLCJnZW5lcmF0
+# UEM_DATA ZVRyaWdnZXJCaW5kaW5nIjp0cnVlfSwidmVyc2VLZXkiOiJ2aXBfcGFzcyJ9LHsiYWx0ZXJuYXRlT2ZmZXJzIjpbXSwiYXV0b0Nv
+# UEM_DATA bnN1bWUiOmZhbHNlLCJkZXNjcmlwdGlvbiI6IkFjY2Vzcy4iLCJkdXJhdGlvbkRlc2NyaXB0aW9uIjoiT25lIHVzZSIsImZsYWdz
+# UEM_DATA Ijp7ImNvbnNlcXVlbnRpYWxUb0dhbWVwbGF5Ijp0cnVlLCJwYWlkQXJlYSI6dHJ1ZSwicGFpZFJhbmRvbUl0ZW0iOnRydWUsInBh
+# UEM_DATA aWRSYW5kb21JdGVtT2RkcyI6IkEgNzUlLCBCIDI1JSJ9LCJpY29uVGV4dHVyZSI6Ikljb25zLlBhc3MiLCJpZCI6ImJveCIsIml0
+# UEM_DATA ZW1UeXBlIjoiY29uc3VtYWJsZSIsIm1heENvdW50IjoxMCwibmFtZSI6IkJveCIsInByaWNlVkJ1Y2tzIjo1MDAsInNob3J0RGVz
+# UEM_DATA Y3JpcHRpb24iOiJWSVAiLCJ0cmlnZ2VycyI6eyJnZW5lcmF0ZUJ1dHRvbkJpbmRpbmciOnRydWUsImdlbmVyYXRlU3VjY2Vzc1Ry
+# UEM_DATA aWdnZXJCaW5kaW5nIjp0cnVlLCJnZW5lcmF0ZVRyaWdnZXJCaW5kaW5nIjp0cnVlfSwidmVyc2VLZXkiOiJib3gifV0sImdlbmVy
+# UEM_DATA YXRlZE1vZHVsZUNvbmZpZ3VyYXRpb24iOnsiYXNzZXRGb2xkZXJOYW1lIjoiSWNvbnMiLCJkZXZpY2VDbGFzc05hbWUiOiJpc2xh
+# UEM_DATA bmRfZGV2aWNlIiwiZW50aXRsZW1lbnRzTW9kdWxlTmFtZSI6IklzbGFuZEl0ZW1zIiwiaW5mb01vZHVsZU5hbWUiOiJJc2xhbmRJ
+# UEM_DATA bmZvIiwib2ZmZXJzTW9kdWxlTmFtZSI6IklzbGFuZE9mZmVycyIsInByaWNlc01vZHVsZU5hbWUiOiJJc2xhbmRQcmljZXMifSwi
+# UEM_DATA c2NoZW1hVmVyc2lvbiI6NCwic3RvcmVmcm9udE1lbWJlcnNoaXAiOnsiYWxsT2ZmZXJzIjpbeyJlbnRpdGxlbWVudElkIjoicGFz
+# UEM_DATA cyJ9LHsiZW50aXRsZW1lbnRJZCI6InBhc3MiLCJvZmZlclZlcnNlS2V5IjoicGFzc19hbHQifSx7ImVudGl0bGVtZW50SWQiOiJi
+# UEM_DATA b3gifSx7ImJ1bmRsZUlkIjoia2l0In1dLCJmb2N1c2VkIjpbXX19
+# UEFN_ENTITLEMENT_MANAGER_DATA_END
+
+
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Marketplace }
+using { /Fortnite.com/Playspaces }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/Assets }
+using { /Verse.org/Concurrency }
+using { /Verse.org/Simulation }
+
+UEMLogChannel := class(log_channel){}
+
+Icons<public> := module {}
+
+IslandInfo<public> := module:
+    OriginalPass<public> := module:
+        Name<public><localizes>:message = "VIP \"Pass\" \{1\}"
+        Description<public><localizes>:message = "Access."
+        ShortDescription<public><localizes>:message = "VIP"
+
+    PassAlt<public> := module:
+        Name<public><localizes>:message = "Alternate"
+        Description<public><localizes>:message = "Access."
+        ShortDescription<public><localizes>:message = "VIP"
+
+    Box<public> := module:
+        Name<public><localizes>:message = "Box"
+        Description<public><localizes>:message = "Access.\nDuration: One use\nOdds: A 75%, B 25%"
+        ShortDescription<public><localizes>:message = "VIP"
+
+    StarterKit<public> := module:
+        Name<public><localizes>:message = "Kit"
+        Description<public><localizes>:message = "Access.\nOdds: Box: A 75%, B 25%"
+        ShortDescription<public><localizes>:message = "VIP"
+
+IslandItems<public> := module:
+    using { IslandInfo }
+
+    basic_entitlement<public> := class<abstract><castable>(entitlement){}
+
+    issued_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = OriginalPass.Name
+        var Description<override>:message = OriginalPass.Description
+        var ShortDescription<override>:message = OriginalPass.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = true
+        Consumable<override>:logic = false
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    box_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = Box.Name
+        var Description<override>:message = Box.Description
+        var ShortDescription<override>:message = Box.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        PaidRandomItem<override>:logic = true
+        PaidArea<override>:logic = true
+        Consumable<override>:logic = true
+        MaxCount<override>:int = 10
+        ConsequentialToGameplay<override>:logic = true
+
+IslandPrices<public> := module:
+    historic_price<public>:float = 500.0
+    pass_alt_price<public>:float = 400.0
+    box_price<public>:float = 500.0
+    starter_kit_price<public>:float = 500.0
+
+IslandOffers<public> := module:
+    using { IslandInfo }
+    using { IslandItems }
+    using { IslandPrices }
+
+    legacy_offer<public> := class(entitlement_offer):
+        var Name<override>:message = IslandInfo.OriginalPass.Name
+        var Description<override>:message = IslandInfo.OriginalPass.Description
+        var ShortDescription<override>:message = IslandInfo.OriginalPass.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        EntitlementType<override>:concrete_subtype(entitlement) = issued_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.historic_price)
+    pass_alt_offer<public> := class(entitlement_offer):
+        var Name<override>:message = IslandInfo.PassAlt.Name
+        var Description<override>:message = IslandInfo.PassAlt.Description
+        var ShortDescription<override>:message = IslandInfo.PassAlt.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        EntitlementType<override>:concrete_subtype(entitlement) = issued_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.pass_alt_price)
+        GetMinPurchaseAge<override>(CountryCode:string, SubdivisionCode:string, PlatformFamily:string)<decides><computes>:int =
+            CountryCode <> "US"
+            return 13
+
+    box_offer<public> := class(entitlement_offer):
+        var Name<override>:message = IslandInfo.Box.Name
+        var Description<override>:message = IslandInfo.Box.Description
+        var ShortDescription<override>:message = IslandInfo.Box.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        EntitlementType<override>:concrete_subtype(entitlement) = box_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.box_price)
+    starter_kit_offer<public> := class(bundle_offer):
+        var Name<override>:message = IslandInfo.StarterKit.Name
+        var Description<override>:message = IslandInfo.StarterKit.Description
+        var ShortDescription<override>:message = IslandInfo.StarterKit.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        Offers<override>:[]tuple(offer, int) = array{(pass_alt_offer{}, 1), (box_offer{}, 2)}
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.starter_kit_price)
+# Generated editable metadata for the UEFN Details panel.
+UEM_DebugCategory<localizes>:message = "DEBUG"
+UEM_EnableDebugLogging_ToolTip<localizes>:message = "Enable additional Transaction Manager runtime diagnostics in the Verse log."
+UEM_EntitlementsCategory<localizes>:message = "ENTITLEMENTS"
+UEM_VipPass_Category<localizes>:message = "VIP \"Pass\" \{1\}"
+UEM_PurchaseTriggersCategory<localizes>:message = "Purchase Triggers"
+UEM_VipPass_purchaseTriggersToolTip<localizes>:message = "Activating an assigned Trigger device opens Epic's purchase interface for VIP \"Pass\" \{1\}. Use it only with a deliberate player purchase interaction."
+UEM_PurchaseButtonsCategory<localizes>:message = "Purchase Buttons"
+UEM_VipPass_purchaseButtonsToolTip<localizes>:message = "Interacting with an assigned Button device opens Epic's purchase interface for VIP \"Pass\" \{1\}."
+UEM_SuccessTriggersCategory<localizes>:message = "Success Triggers"
+UEM_VipPass_successTriggersToolTip<localizes>:message = "Activating an assigned Trigger device fires once after an authoritative successful Granted event for VIP \"Pass\" \{1\}. The event quantity is available through the awaitable Verse API."
+UEM_Box_Category<localizes>:message = "Box"
+UEM_Box_purchaseTriggersToolTip<localizes>:message = "Activating an assigned Trigger device opens Epic's purchase interface for Box. Use it only with a deliberate player purchase interaction."
+UEM_Box_purchaseButtonsToolTip<localizes>:message = "Interacting with an assigned Button device opens Epic's purchase interface for Box."
+UEM_Box_successTriggersToolTip<localizes>:message = "Activating an assigned Trigger device fires once after an authoritative successful Granted event for Box. The event quantity is available through the awaitable Verse API."
+
+# A UTM callback handle, independent of native event.Subscribe (UEFN 43.00).
+island_device_event_subscription<public> := class:
+    var IsCancelled:logic = false
+    CancelSignal:event() = event(){}
+    Cancel<public>():void =
+        if (not IsCancelled?):
+            set IsCancelled = true
+            CancelSignal.Signal()
+
+island_device := class(creative_device):
+
+    # Runtime Diagnostics
+    @editable:
+        ToolTip := UEM_EnableDebugLogging_ToolTip
+        Categories := array{UEM_DebugCategory}
+    EnableDebugLogging:logic = false
+
+    # Entitlement Purchase Bindings
+    @editable:
+        ToolTip := UEM_VipPass_purchaseTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_VipPass_Category, UEM_PurchaseTriggersCategory}
+    VipPass_PurchaseTriggers : []trigger_device = array{}
+
+    @editable:
+        ToolTip := UEM_VipPass_purchaseButtonsToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_VipPass_Category, UEM_PurchaseButtonsCategory}
+    VipPass_PurchaseButtons : []button_device = array{}
+
+    @editable:
+        ToolTip := UEM_VipPass_successTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_VipPass_Category, UEM_SuccessTriggersCategory}
+    VipPass_SuccessTriggers : []trigger_device = array{}
+
+    @editable:
+        ToolTip := UEM_Box_purchaseTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_Box_Category, UEM_PurchaseTriggersCategory}
+    Box_PurchaseTriggers : []trigger_device = array{}
+
+    @editable:
+        ToolTip := UEM_Box_purchaseButtonsToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_Box_Category, UEM_PurchaseButtonsCategory}
+    Box_PurchaseButtons : []button_device = array{}
+
+    @editable:
+        ToolTip := UEM_Box_successTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_Box_Category, UEM_SuccessTriggersCategory}
+    Box_SuccessTriggers : []trigger_device = array{}
+
+    var EntitlementChangeSubscriptions:[player]?cancelable = map{}
+    var PlayerJoinSubscription:?cancelable = false
+    var PlayerLeftSubscription:?cancelable = false
+    var DeviceSubscriptions:[]cancelable = array{}
+    var MarketplaceUIInFlight:[player]logic = map{}
+    var TransactionCallbacksEnded:logic = false
+    TransactionCallbacksEndSignal:event() = event(){}
+    UEMLogger:log = log{Channel := UEMLogChannel}
+
+    # Registration starts eagerly; callbacks must not suspend. Late subscribers receive future notifications only.
+    SubscribeTransactionEvent(Source:event(tuple(player, int)), Callback(:tuple(player, int)):void):island_device_event_subscription =
+        Subscription := island_device_event_subscription{}
+        if (TransactionCallbacksEnded?):
+            Subscription.Cancel()
+        else:
+            spawn{AwaitTransactionCallback(Source, Callback, Subscription)}
+        Subscription
+
+    AwaitTransactionCallback(Source:event(tuple(player, int)), Callback(:tuple(player, int)):void, Subscription:island_device_event_subscription)<suspends>:void =
+        if (Subscription.IsCancelled? or TransactionCallbacksEnded?):
+            return
+        race:
+            loop:
+                Payload := Source.Await()
+                if (not Subscription.IsCancelled? and not TransactionCallbacksEnded?):
+                    Callback(Payload)
+            Subscription.CancelSignal.Await()
+            TransactionCallbacksEndSignal.Await()
+
+    LogDebug(Message:string):void =
+        if (EnableDebugLogging?):
+            UEMLogger.Print("[UEM][Debug] " + Message, ?Level := log_level.Debug)
+
+    LogWarning(Message:string):void =
+        UEMLogger.Print("[UEM][Warning] " + Message, ?Level := log_level.Warning)
+
+    LogError(Message:string):void =
+        UEMLogger.Print("[UEM][Error] " + Message, ?Level := log_level.Error)
+
+    VipPass_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    VipPass_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    VipPass_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitVipPassGrantedEvent<public>()<suspends>:tuple(player, int) = VipPass_GrantedSignal.Await()
+    AwaitVipPassRemovedEvent<public>()<suspends>:tuple(player, int) = VipPass_RemovedSignal.Await()
+    AwaitVipPassReconciledEvent<public>()<suspends>:tuple(player, int) = VipPass_ReconciledSignal.Await()
+    SubscribeVipPassGrantedEvent<public>(Callback(:tuple(player, int)):void):island_device_event_subscription = SubscribeTransactionEvent(VipPass_GrantedSignal, Callback)
+    SubscribeVipPassRemovedEvent<public>(Callback(:tuple(player, int)):void):island_device_event_subscription = SubscribeTransactionEvent(VipPass_RemovedSignal, Callback)
+    SubscribeVipPassReconciledEvent<public>(Callback(:tuple(player, int)):void):island_device_event_subscription = SubscribeTransactionEvent(VipPass_ReconciledSignal, Callback)
+    Box_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Box_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Box_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitBoxGrantedEvent<public>()<suspends>:tuple(player, int) = Box_GrantedSignal.Await()
+    AwaitBoxRemovedEvent<public>()<suspends>:tuple(player, int) = Box_RemovedSignal.Await()
+    AwaitBoxReconciledEvent<public>()<suspends>:tuple(player, int) = Box_ReconciledSignal.Await()
+    SubscribeBoxGrantedEvent<public>(Callback(:tuple(player, int)):void):island_device_event_subscription = SubscribeTransactionEvent(Box_GrantedSignal, Callback)
+    SubscribeBoxRemovedEvent<public>(Callback(:tuple(player, int)):void):island_device_event_subscription = SubscribeTransactionEvent(Box_RemovedSignal, Callback)
+    SubscribeBoxReconciledEvent<public>(Callback(:tuple(player, int)):void):island_device_event_subscription = SubscribeTransactionEvent(Box_ReconciledSignal, Callback)
+    Box_ConsumedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitBoxConsumedEvent<public>()<suspends>:tuple(player, int) = Box_ConsumedSignal.Await()
+    SubscribeBoxConsumedEvent<public>(Callback(:tuple(player, int)):void):island_device_event_subscription = SubscribeTransactionEvent(Box_ConsumedSignal, Callback)
+    # Each request stores (id, authoritative quantity still expected, native success, matched quantity awaiting success).
+    var Box_PendingConsumeIntents:[player][]tuple(int, int, logic, int) = map{}
+    var Box_NextConsumeRequestIds:[player]int = map{}
+
+    OnBegin<override>()<suspends>:void =
+        LogDebug("Device lifecycle started.")
+        JoinSubscription := GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
+        set PlayerJoinSubscription = option{JoinSubscription}
+        LeftSubscription := GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+        set PlayerLeftSubscription = option{LeftSubscription}
+        for (Player : GetPlayspace().GetPlayers()):
+            OnPlayerAdded(Player)
+        for (Trigger : VipPass_PurchaseTriggers):
+            Subscription := Trigger.TriggeredEvent.Subscribe(OnVipPassTriggerActivated)
+            set DeviceSubscriptions += array{Subscription}
+        for (Button : VipPass_PurchaseButtons):
+            Subscription := Button.InteractedWithEvent.Subscribe(OnVipPassButtonInteracted)
+            set DeviceSubscriptions += array{Subscription}
+        for (Trigger : Box_PurchaseTriggers):
+            Subscription := Trigger.TriggeredEvent.Subscribe(OnBoxTriggerActivated)
+            set DeviceSubscriptions += array{Subscription}
+        for (Button : Box_PurchaseButtons):
+            Subscription := Button.InteractedWithEvent.Subscribe(OnBoxButtonInteracted)
+            set DeviceSubscriptions += array{Subscription}
+
+    OnEnd<override>():void =
+        set TransactionCallbacksEnded = true
+        TransactionCallbacksEndSignal.Signal()
+        LogDebug("Device lifecycle ended.")
+        if (Subscription := PlayerJoinSubscription?):
+            Subscription.Cancel()
+        if (Subscription := PlayerLeftSubscription?):
+            Subscription.Cancel()
+        for (PlayerKey -> MaybeSubscription : EntitlementChangeSubscriptions):
+            if (Subscription := MaybeSubscription?):
+                Subscription.Cancel()
+        for (Subscription : DeviceSubscriptions):
+            Subscription.Cancel()
+
+    OnPlayerAdded(Player:player):void =
+        LogDebug("Player added; reconciling entitlements.")
+        RemovePlayerSubscription(Player)
+        Subscription := GetEntitlementsChangedEvent(Player, IslandItems.basic_entitlement).Subscribe(OnEntitlementsChanged)
+        if (set EntitlementChangeSubscriptions[Player] = option{Subscription}):
+            LogDebug("Entitlement listener registered.")
+        spawn{ReconcilePlayerEntitlements(Player)}
+
+    OnPlayerRemoved(Player:player):void =
+        LogDebug("Player removed; releasing runtime state.")
+        RemovePlayerSubscription(Player)
+        ReleaseMarketplaceUI(Player)
+        ClearBoxConsumeIntents(Player)
+
+    RemovePlayerSubscription(Player:player):void =
+        if (Subscription := EntitlementChangeSubscriptions[Player]?):
+            Subscription.Cancel()
+        var RemainingSubscriptions:[player]?cancelable = map{}
+        for (Key -> Value : EntitlementChangeSubscriptions, Key <> Player):
+            set RemainingSubscriptions = ConcatenateMaps(RemainingSubscriptions, map{Key => Value})
+        set EntitlementChangeSubscriptions = RemainingSubscriptions
+
+    TryAcquireMarketplaceUI(Player:player):logic =
+        if (Active := MarketplaceUIInFlight[Player], Active?):
+            LogDebug("Marketplace UI request already active for this player.")
+            return false
+        if (set MarketplaceUIInFlight[Player] = true):
+            return true
+        LogError("Unable to start Marketplace UI; in-flight state could not be recorded.")
+        false
+
+    ReleaseMarketplaceUI(Player:player):void =
+        var RemainingMarketplaceUI:[player]logic = map{}
+        for (Key -> Value : MarketplaceUIInFlight, Key <> Player):
+            set RemainingMarketplaceUI = ConcatenateMaps(RemainingMarketplaceUI, map{Key => Value})
+        set MarketplaceUIInFlight = RemainingMarketplaceUI
+
+    OnEntitlementsChanged(Player:player, Changes:[]entitlement_change(entitlement)):void =
+        for (EntitlementChange : Changes, ChangedEntitlement := EntitlementChange.Entitlement):
+            if (EntitlementChange.Change > 0):
+                if (IslandItems.issued_entitlement[ChangedEntitlement]):
+                    ProcessVipPassGrant(Player, EntitlementChange.Change)
+                if (IslandItems.box_entitlement[ChangedEntitlement]):
+                    ProcessBoxGrant(Player, EntitlementChange.Change)
+            else if (EntitlementChange.Change < 0):
+                if (IslandItems.issued_entitlement[ChangedEntitlement]):
+                    ProcessVipPassRemoval(Player, 0 - EntitlementChange.Change)
+                if (IslandItems.box_entitlement[ChangedEntitlement]):
+                    ProcessBoxRemoval(Player, 0 - EntitlementChange.Change)
+                if (IslandItems.box_entitlement[ChangedEntitlement]):
+                    RecordBoxConsumeDelta(Player, 0 - EntitlementChange.Change)
+
+    # Managed implementation. Await the generated entitlement delta notifications from your own Verse to apply gameplay effects.
+    # Do not edit these handlers; regeneration may replace the managed implementation.
+
+    # Grant and Consume return the native Marketplace operation result; true does not mean gameplay state has already been processed.
+    # Direct grants bypass offer disclosures and the purchase flow. Use them only for deliberate free grants.
+    # Inventory-bearing items may use Granted/Removed or current-state helpers. Immediate-use consumables must use the Consumed event.
+    # Consumed is correlated to a pending generated consume intent and emitted only after native success and a matching authoritative negative entitlement delta.
+    # A native entitlement removal can have causes other than this helper; unmatched decreases remain Removed only.
+
+    EmitVipPassGranted(Player:player, Quantity:int):void =
+        VipPass_GrantedSignal.Signal((Player, Quantity))
+        for (Trigger : VipPass_SuccessTriggers):
+            Trigger.Trigger(Player)
+
+    ProcessVipPassGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted VIP \"Pass\" \{1\} x{Quantity}.")
+        EmitVipPassGranted(Player, Quantity)
+
+    ProcessVipPassRemoval(Player:player, Quantity:int):void =
+        LogDebug("Ownership removed for VIP \"Pass\" \{1\} x{Quantity}; reconcile saved state.")
+        VipPass_RemovedSignal.Signal((Player, Quantity))
+
+    GrantVipPass<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, IslandItems.issued_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantVipPass returned false for VIP \"Pass\" \{1\}.")
+            return Result
+        LogWarning("GrantVipPass called with a non-positive quantity.")
+        return false
+
+    EmitBoxGranted(Player:player, Quantity:int):void =
+        Box_GrantedSignal.Signal((Player, Quantity))
+        for (Trigger : Box_SuccessTriggers):
+            Trigger.Trigger(Player)
+
+    ProcessBoxGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted Box x{Quantity}.")
+        EmitBoxGranted(Player, Quantity)
+
+    ProcessBoxRemoval(Player:player, Quantity:int):void =
+        LogDebug("Inventory decreased for Box x{Quantity}; reconcile saved state.")
+        Box_RemovedSignal.Signal((Player, Quantity))
+
+    QueueBoxConsumeIntent(Player:player, Quantity:int):int =
+        var NextId:int = 1
+        if (CurrentId := Box_NextConsumeRequestIds[Player]):
+            set NextId = CurrentId + 1
+        if (set Box_NextConsumeRequestIds[Player] = NextId) {}
+        var Pending:[]tuple(int, int, logic, int) = array{}
+        if (Current := Box_PendingConsumeIntents[Player]):
+            set Pending = Current
+        set Pending += array{(NextId, Quantity, false, 0)}
+        if (set Box_PendingConsumeIntents[Player] = Pending) {}
+        NextId
+
+    RemoveBoxConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Box_PendingConsumeIntents[Player]):
+            for (Request : Pending, Request(0) <> RequestId):
+                set Updated += array{Request}
+            if (set Box_PendingConsumeIntents[Player] = Updated) {}
+
+    RecordBoxConsumeDelta(Player:player, Quantity:int):void =
+        var Remaining:int = Quantity
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Box_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                RequestId := Request(0)
+                var RequestedRemaining:int = Request(1)
+                OperationSucceeded := Request(2)
+                var BufferedMatched:int = Request(3)
+                if (Remaining > 0):
+                    MatchedNow := if (RequestedRemaining < Remaining) then RequestedRemaining else Remaining
+                    set Remaining -= MatchedNow
+                    set RequestedRemaining -= MatchedNow
+                    set BufferedMatched += MatchedNow
+                if (OperationSucceeded?, BufferedMatched > 0):
+                    EmitBoxConsumed(Player, BufferedMatched, RequestId)
+                    set BufferedMatched = 0
+                if (RequestedRemaining > 0 or BufferedMatched > 0 or not OperationSucceeded?):
+                    set Updated += array{(RequestId, RequestedRemaining, OperationSucceeded, BufferedMatched)}
+            if (set Box_PendingConsumeIntents[Player] = Updated) {}
+
+    ConfirmBoxConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Box_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                if (Request(0) = RequestId):
+                    RequestedRemaining := Request(1)
+                    var BufferedMatched:int = Request(3)
+                    if (BufferedMatched > 0):
+                        EmitBoxConsumed(Player, BufferedMatched, RequestId)
+                    if (RequestedRemaining > 0):
+                        set Updated += array{(RequestId, RequestedRemaining, true, 0)}
+                else:
+                    set Updated += array{Request}
+            if (set Box_PendingConsumeIntents[Player] = Updated) {}
+
+    ClearBoxConsumeIntents(Player:player):void =
+        if (set Box_PendingConsumeIntents[Player] = array{}) {}
+        if (set Box_NextConsumeRequestIds[Player] = 0) {}
+
+    ExpireBoxConsumeIntent(Player:player, RequestId:int)<suspends>:void =
+        Sleep(30.0)
+        RemoveBoxConsumeIntent(Player, RequestId)
+
+    ConsumeBox<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            RequestId := QueueBoxConsumeIntent(Player, Quantity)
+            spawn{ExpireBoxConsumeIntent(Player, RequestId)}
+            Result := ConsumeEntitlement(Player, IslandItems.box_entitlement, ?Count := Quantity)
+            if (not Result?):
+                RemoveBoxConsumeIntent(Player, RequestId)
+                LogError("ConsumeBox returned false for Box; no Consumed event will be emitted.")
+            else:
+                ConfirmBoxConsumeIntent(Player, RequestId)
+            return Result
+        LogWarning("ConsumeBox called with a non-positive quantity.")
+        return false
+
+    EmitBoxConsumed(Player:player, Quantity:int, RequestId:int):void =
+        Box_ConsumedSignal.Signal((Player, Quantity))
+
+    GrantBox<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, IslandItems.box_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantBox returned false for Box.")
+            return Result
+        LogWarning("GrantBox called with a non-positive quantity.")
+        return false
+
+    GetVipPassCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, IslandItems.issued_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasVipPass<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetVipPassCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetBoxCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, IslandItems.box_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasBox<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetBoxCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    ExecutePurchase(Player:player, OfferToBuy:offer, OfferLabel:string)<suspends>:void =
+        LogDebug("Opening purchase for {OfferLabel}.")
+        LogDebug("[UTM-PROMPT-TRACE] P6 generated purchase entered product={OfferLabel}.")
+        LogDebug("[UTM-PROMPT-TRACE] P7 Marketplace invoked product={OfferLabel}.")
+        WasPurchased := BuyOffer(Player, OfferToBuy)
+        if (WasPurchased?):
+            LogDebug("[UTM-PROMPT-TRACE] P8 returned/accepted product={OfferLabel}.")
+        else:
+            LogDebug("[UTM-PROMPT-TRACE] P8 returned/rejected product={OfferLabel}.")
+            LogDebug("Purchase was not completed for {OfferLabel}.")
+        ReleaseMarketplaceUI(Player)
+
+    ExecuteStorefront(Player:player, OffersToShow:[]offer, Title:message)<suspends>:void =
+        LogDebug("Opening storefront.")
+        ShowOffersDialog(Player, OffersToShow, ?Title := Title)
+        LogDebug("Storefront closed.")
+        ReleaseMarketplaceUI(Player)
+
+    OnVipPassTriggerActivated(MaybeAgent:?agent):void =
+        LogDebug("VipPass purchase trigger callback received.")
+        if (Agent := MaybeAgent?):
+            if (Player := player[Agent]):
+                OpenVipPassPurchase(Player)
+            else:
+                LogDebug("VipPass purchase trigger did not resolve to a player.")
+        else:
+            LogDebug("VipPass purchase trigger had no agent.")
+
+    OnVipPassButtonInteracted(Agent:agent):void =
+        LogDebug("VipPass purchase button interaction received.")
+        if (Player := player[Agent]):
+            OpenVipPassPurchase(Player)
+        else:
+            LogDebug("VipPass purchase button did not resolve to a player.")
+
+    OpenVipPassPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=vip_pass product=VIP \"Pass\" \{1\}.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=vip_pass product=VIP \"Pass\" \{1\}.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, IslandOffers.legacy_offer{}, "VIP \"Pass\" \{1\}")}
+
+    OpenPassAltPurchase<public>(Player:player):void =
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, IslandOffers.pass_alt_offer{}, "Alternate")}
+
+    OnBoxTriggerActivated(MaybeAgent:?agent):void =
+        LogDebug("Box purchase trigger callback received.")
+        if (Agent := MaybeAgent?):
+            if (Player := player[Agent]):
+                OpenBoxPurchase(Player)
+            else:
+                LogDebug("Box purchase trigger did not resolve to a player.")
+        else:
+            LogDebug("Box purchase trigger had no agent.")
+
+    OnBoxButtonInteracted(Agent:agent):void =
+        LogDebug("Box purchase button interaction received.")
+        if (Player := player[Agent]):
+            OpenBoxPurchase(Player)
+        else:
+            LogDebug("Box purchase button did not resolve to a player.")
+
+    OpenBoxPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=box product=Box.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=box product=Box.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, IslandOffers.box_offer{}, "Box")}
+
+    OpenStarterKitPurchase<public>(Player:player):void =
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, IslandOffers.starter_kit_offer{}, "Kit")}
+
+    AllOffersStoreTitle<localizes>:message = "All Offers"
+
+    ShowAllOffers(Player:player)<suspends>:void =
+        ExecuteStorefront(Player, array{IslandOffers.legacy_offer{}, IslandOffers.pass_alt_offer{}, IslandOffers.box_offer{}, IslandOffers.starter_kit_offer{}}, AllOffersStoreTitle)
+
+    OpenAllOffersStore<public>(Player:player):void =
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ShowAllOffers(Player)}
+
+    # Batch reconciliation uses the Transaction Manager-owned derived base so one Marketplace query covers every managed type.
+    # Each concrete subtype is classified locally; missing types remain at zero and still signal their event.
+    ReconcilePlayerEntitlements(Player:player)<suspends>:void =
+        LogDebug("Reconciliation started for player.")
+        var VipPassOwnedCount:int = 0
+        var BoxOwnedCount:int = 0
+        Purchases := GetPurchasedEntitlements(Player, IslandItems.basic_entitlement)
+        for (Purchase : Purchases):
+            if (IslandItems.issued_entitlement[Purchase(0)]):
+                set VipPassOwnedCount = VipPassOwnedCount + Purchase(1)
+            if (IslandItems.box_entitlement[Purchase(0)]):
+                set BoxOwnedCount = BoxOwnedCount + Purchase(1)
+        VipPass_ReconciledSignal.Signal((Player, VipPassOwnedCount))
+        Box_ReconciledSignal.Signal((Player, BoxOwnedCount))
+        LogDebug("Reconciliation completed for player.")

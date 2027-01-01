@@ -1,0 +1,13 @@
+{
+  "formatterSha256": "50e8c722534789ddac0a3da3995b6d15b6ca602dd4f5920be2473fd65796fad3",
+  "revision": "6f5d504dcd8bba5c438b82d014b314b11f49ae01",
+  "sample": {
+    "mcpServers": {
+      "utm-mcp": {
+        "type": "http",
+        "url": "http://127.0.0.1:51234/mcp"
+      }
+    }
+  },
+  "source": "server/index.ts"
+}

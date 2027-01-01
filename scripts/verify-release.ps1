@@ -104,6 +104,43 @@ try {
     $desktopFileName = "UEFN Transaction Manager.exe"
     $desktop = Join-Path $packageRoot $desktopFileName
     $appRoot = Join-Path $packageRoot "resources\app"
+    if ($expectedVersion -eq "4.7.0") {
+        $route = Join-Path $toolRoot "next/bridge/public_route.cjs"
+        $seven = Get-Command 7z.exe -ErrorAction SilentlyContinue
+        $sevenPath = if ($seven) { $seven.Source } else { Join-Path $env:ProgramFiles "7-Zip/7z.exe" }
+        if (-not (Test-Path -LiteralPath $sevenPath -PathType Leaf)) { throw "7-Zip is required for compatibility installer readback." }
+        # NSIS wraps its signed/unsigned app payload in an inner 7z member.
+        # Read the exact expected container rather than treating the outer
+        # NSIS bootstrap library files as the installed application.
+        $outerRoot = Join-Path $extractRoot "installer-container"
+        $installedRoot = Join-Path $extractRoot "installed-readback"
+        & $sevenPath x $installer "-o$outerRoot" -y | Out-Null
+        if ($LASTEXITCODE -notin @(0,1)) { throw "Could not inspect the compatibility installer." }
+        $inner = Join-Path $outerRoot '$PLUGINSDIR/app-64.7z'
+        if (-not (Test-Path -LiteralPath $inner -PathType Leaf)) { throw "Missing canonical NSIS x64 application archive." }
+        & $sevenPath t $inner | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Invalid NSIS application archive." }
+        & $sevenPath x $inner "-o$installedRoot" -y | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Could not extract verified NSIS application payload." }
+        $installedExe = Join-Path $installedRoot "UEFN Transaction Manager.exe"
+        $installedVersion = Get-Content -Raw -LiteralPath (Join-Path $installedRoot "resources/app/version.json") | ConvertFrom-Json
+        if ($installedVersion.version -ne $expectedVersion -or $installedVersion.sourceRevision -ne $expectedSourceRevision -or (Test-Path -LiteralPath (Join-Path $installedRoot "portable.json"))) {
+            throw "Installer version, source or distribution changed."
+        }
+        $installedProvider = Get-Content -Raw -LiteralPath (Join-Path $installedRoot "resources/app-update.yml")
+        if ($installedProvider -ne $updaterText) { throw "Installer and portable updater configuration differ." }
+        foreach ($root in @($packageRoot,$installedRoot)) {
+            foreach ($module in @("entry","host","payload","review","resume","transition","export","authorization","public_route")) {
+                $source = Join-Path $toolRoot "next/bridge/$module.cjs"
+                $deliverable = Join-Path $root "resources/app/dist-electron/utm5-migration/$module.cjs"
+                if ((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $deliverable).Hash) { throw "Changed compatibility module: $module" }
+            }
+            if (-not (Test-Path -LiteralPath (Join-Path $root "resources/utm5-attribution/LICENSE"))) { throw "Missing native attribution." }
+        }
+        & node -e "const check=require(process.argv[1]).checkedPayload;if(!check(process.argv[2],'installed')||!check(process.argv[3],'portable'))throw Error('Native bridge payload mismatch');" $route $installedExe $desktop
+        if ($LASTEXITCODE -ne 0) { throw "Final compatibility artifact readback failed." }
+        Write-Host "Verified final installer and portable native migration inputs, retained modules and production updater configuration."
+    }
     $server = Join-Path $appRoot "dist\server.cjs"
     $required = @(
         $desktop,
@@ -144,8 +181,11 @@ try {
     Write-Host "Verified packaged Agent Skill durable lifecycle contract: reconciliation plus persistent same-session Granted propagation." -ForegroundColor Green
 
     $forbiddenNames = @("WebView2Loader.dll", "msedgewebview2.exe", "hostfxr.dll", "hostpolicy.dll", "coreclr.dll", "node.exe")
+    $approvedNativeLoader = Join-Path $packageRoot "native/WebView2Loader.dll"
     $forbidden = @(Get-ChildItem -LiteralPath $packageRoot -Recurse -File | Where-Object {
-        $forbiddenNames -contains $_.Name -or $_.Name -like "*.runtimeconfig.json" -or $_.FullName -match "[\\/]WebView2Runtime[\\/]" -or $_.FullName -match "[\\/]\.runtime[\\/]"
+        $pinnedBridgeLoader = $expectedVersion -eq "4.7.0" -and $_.FullName -eq $approvedNativeLoader -and
+            (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash -eq "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+        (-not $pinnedBridgeLoader) -and ($forbiddenNames -contains $_.Name -or $_.Name -like "*.runtimeconfig.json" -or $_.FullName -match "[\\/]WebView2Runtime[\\/]" -or $_.FullName -match "[\\/]\.runtime[\\/]")
     })
     if ($forbidden) { throw "The Electron release contains obsolete WebView2, .NET, or standalone Node runtime files: $($forbidden.FullName -join ', ')" }
 

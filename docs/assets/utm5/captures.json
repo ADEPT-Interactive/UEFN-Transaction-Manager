@@ -1,0 +1,26 @@
+{
+  "source": "Prior private Windows Studio preview, synthetic data",
+  "images": {
+    "storefront.png": {
+      "sha256": "df8650056348527ffc8834ae502d332e3184449753567cd6f5167d87ce9984e8",
+      "step": "shelf",
+      "width": 1456,
+      "height": 924,
+      "page": "shop"
+    },
+    "saved-checks.png": {
+      "sha256": "3ba12578cd725a3cfe097ca457003ff600262e474cb16e7cc43ffb749379b003",
+      "step": "price-change",
+      "width": 1456,
+      "height": 924,
+      "page": "bench"
+    },
+    "agent-edit.png": {
+      "sha256": "1affed8c2db9b8d7f0d182747480396ab0a7674a89ba1660a258bb8e0e7940e7",
+      "step": "shared-history",
+      "width": 1456,
+      "height": 924,
+      "page": "changes"
+    }
+  }
+}

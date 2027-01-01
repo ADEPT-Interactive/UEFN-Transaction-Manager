@@ -3,7 +3,7 @@ name: Build UEFN Transaction Manager release
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - 'v4.*.*'
 
 permissions:
   contents: write
@@ -26,10 +26,90 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Require the exact 4.x source tag before staging
+        shell: pwsh
+        run: node scripts/legacy-release-guard.mjs tag "$env:GITHUB_REF_NAME"
+      - name: Stop a rerun of a public tag before any update storage access
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tags = @(gh api --paginate "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name')
+          if ($LASTEXITCODE -ne 0) { throw "Cannot verify existing public releases." }
+          if ($tags -contains $env:GITHUB_REF_NAME) { throw "A public release already exists for $env:GITHUB_REF_NAME." }
       - run: npm ci
       - run: npm run install:electron-runtime
-      - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1
+      - name: Verify historical and current updater SDK recovery with inert loopback bytes
+        shell: pwsh
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          if ($version -eq "4.7.0") {
+            # Keep the original test's exact 4.6.1 dependency lock and implementation.
+            # Fetch the already-reviewed public v5.0.0 source; no test pin is weakened.
+            $baseline = "e9f83791288eafa34786f6b9e458a1bffa82f933"
+            git fetch --depth 1 origin refs/tags/v5.0.0
+            if ($LASTEXITCODE -ne 0) { throw "Cannot fetch exact historical updater source." }
+            $dir = Join-Path $env:RUNNER_TEMP ("utm-legacy-baseline-" + [guid]::NewGuid().ToString("N"))
+            git worktree add --detach $dir $baseline
+            if ($LASTEXITCODE -ne 0) { throw "Cannot prepare historical SDK." }
+            Push-Location $dir
+            try {
+              if ((git rev-parse HEAD) -ne $baseline) { throw "Historical SDK revision differs." }
+              npm ci --ignore-scripts
+              if ($LASTEXITCODE -ne 0) { throw "Historical dependency install failed." }
+              python -B scripts/utm5-release/updater_probe.py
+              if ($LASTEXITCODE -ne 0) { throw "Historical exact updater probe failed." }
+            } finally { Pop-Location }
+            python -B scripts/utm5-release/public_updater_probe.py
+            if ($LASTEXITCODE -ne 0) { throw "Public compatibility updater probe failed." }
+          } else {
+            python -B scripts/utm5-release/updater_probe.py
+            if ($LASTEXITCODE -ne 0) { throw "Legacy updater probe failed." }
+          }
+      - name: Check compatibility bridge inputs and retained update policy
+        run: |
+          python -B -m unittest discover -s scripts/utm5-release -p test_public_bridge_input.py
+          node --test scripts/utm5-release/test-public-route.cjs tests/update-retention.test.mjs tests/legacy-release-guard.test.mjs
+      - name: Build the exact legacy package, including the public bridge only when pinned
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          $arguments = @()
+          if ($version -eq "4.7.0") {
+            $dir = Join-Path $env:RUNNER_TEMP ("utm5-public-" + [guid]::NewGuid().ToString("N"))
+            New-Item -ItemType Directory -Path $dir | Out-Null
+            gh release download v5.0.0 --repo ADEPT-Interactive/UEFN-Transaction-Manager --pattern UEFN-Transaction-Manager-5.0.0-Windows-x64.zip --dir $dir
+            if ($LASTEXITCODE -ne 0) { throw "Cannot retrieve pinned UTM 5 release." }
+            $arguments += @("-PublicBridgeArchive", (Join-Path $dir "UEFN-Transaction-Manager-5.0.0-Windows-x64.zip"))
+          }
+          & powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1 @arguments
+          if ($LASTEXITCODE -ne 0) { throw "Release package failed." }
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1
+      - name: Verify genuine installed 4.6.1 upgrade on disposable Windows runner
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          if ($version -eq "4.7.0") {
+            if ($env:GITHUB_ACTIONS -ne "true" -or $env:RUNNER_ENVIRONMENT -ne "github-hosted") {
+              throw "The registered upgrade test requires a disposable GitHub-hosted runner."
+            }
+            $dir = Join-Path $env:RUNNER_TEMP ("utm-installed-upgrade-" + [guid]::NewGuid().ToString("N"))
+            New-Item -ItemType Directory -Path $dir | Out-Null
+            gh release download v4.6.1 --repo ADEPT-Interactive/UEFN-Transaction-Manager --pattern UEFN-Transaction-Manager-Installer.exe --dir $dir
+            if ($LASTEXITCODE -ne 0) { throw "Cannot retrieve published 4.6.1 baseline." }
+            $baseline = Join-Path $dir "UEFN-Transaction-Manager-Installer.exe"
+            if ((Get-Item -LiteralPath $baseline).Length -ne 111248329 -or
+                (Get-FileHash -LiteralPath $baseline -Algorithm SHA256).Hash -ne "4cf993b12f060151782b61673b44be3d52c5363cf64af91a7ad8eb73913a66aa") {
+              throw "Published baseline does not match the reviewed release."
+            }
+            $candidate = (Resolve-Path -LiteralPath "release/UEFN-Transaction-Manager-Setup-4.7.0.exe").Path
+            & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/verify-installer-upgrade.ps1 -BaselineInstaller $baseline -CandidateInstaller $candidate -BaselineVersion 4.6.1 -IsolationRoot (Join-Path $dir "test-root") -NaturalPath
+            if ($LASTEXITCODE -ne 0) { throw "Registered upgrade acceptance failed." }
+          }
       - name: Stage and verify immutable R2 update objects
         shell: pwsh
         env:
@@ -38,7 +118,7 @@ jobs:
           ADEPT_UPDATES_R2_SECRET_ACCESS_KEY: ${{ secrets.ADEPT_UPDATES_R2_SECRET_ACCESS_KEY }}
         run: |
           $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
-          node scripts/publish-updates.mjs stage --version $version --bucket adept-software-updates --prefix uem/stable --public-url https://updates.adeptinteractive.net/ --release-directory release
+          node scripts/publish-updates.mjs stage --version $version --source-revision (git rev-parse HEAD) --bucket adept-software-updates --prefix uem/stable --public-url https://updates.adeptinteractive.net/ --release-directory release
       - name: Create draft GitHub Release
         shell: pwsh
         env:

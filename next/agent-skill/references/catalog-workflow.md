@@ -1,0 +1,8 @@
+# Edit the shared draft
+
+1. Compare `projectFile`, `projectRoot`, `assetMount`, `contentRoot` and `projectName` with the intended project. Copy these exact returned values together into `requestedProject`. Read the latest snapshot revision.
+2. For an edit, begin a read-only activity in the requested operation, run `preflight_operation` and check readiness. End discovery. Start `begin_activity` in mutating mode using that operation and its short-lived `preflightToken` from the same client. Honor the live schema and stop on a missing requirement.
+3. Use `activityId`, `preflightToken` and current `expectedRevision` for mutations. Refresh with `heartbeat_activity` within 30 seconds. Use `update_activity_phase` for meaningful changes. Never share the activity or lease with another client. On a stale revision, pending human input or changed source, end the activity and inspect again.
+4. Use the typed create, update and delete tools for entitlements, alternate offers, bundles and storefronts. Supply the intended title on creation. UTM allocates identities. Reuse returned IDs and preserve existing `verseKey` values and retired keys. Remove dependencies before deletion. Change membership explicitly with `set_storefront_membership`.
+5. For a batch, preview `apply_catalog_patch` with `dryRun` true. Review effects before commit and reread returned identities afterward. Preview IDs are provisional. Advance the revision after every mutation.
+6. Validate and review. Only use `save_catalog` for an authorized save after the creator approves that exact activity and revision in the app. Recheck the returned saved revision. End the activity on success, failure or cancellation.

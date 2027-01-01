@@ -1,0 +1,91 @@
+IslandInfo<public> := module:
+    OriginalPass<public> := module:
+        Name<public><localizes>:message = "VIP \"Pass\" \{1\}"
+        Description<public><localizes>:message = "Access."
+        ShortDescription<public><localizes>:message = "VIP"
+
+    PassAlt<public> := module:
+        Name<public><localizes>:message = "Alternate"
+        Description<public><localizes>:message = "Access."
+        ShortDescription<public><localizes>:message = "VIP"
+
+    Box<public> := module:
+        Name<public><localizes>:message = "Box"
+        Description<public><localizes>:message = "Access.\nDuration: One use\nOdds: A 75%, B 25%"
+        ShortDescription<public><localizes>:message = "VIP"
+
+    StarterKit<public> := module:
+        Name<public><localizes>:message = "Kit"
+        Description<public><localizes>:message = "Access.\nOdds: Box: A 75%, B 25%"
+        ShortDescription<public><localizes>:message = "VIP"
+
+IslandItems<public> := module:
+    using { IslandInfo }
+
+    basic_entitlement<public> := class<abstract><castable>(entitlement){}
+
+    issued_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = OriginalPass.Name
+        var Description<override>:message = OriginalPass.Description
+        var ShortDescription<override>:message = OriginalPass.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = true
+        Consumable<override>:logic = false
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    box_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = Box.Name
+        var Description<override>:message = Box.Description
+        var ShortDescription<override>:message = Box.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        PaidRandomItem<override>:logic = true
+        PaidArea<override>:logic = true
+        Consumable<override>:logic = true
+        MaxCount<override>:int = 10
+        ConsequentialToGameplay<override>:logic = true
+
+IslandPrices<public> := module:
+    historic_price<public>:float = 500.0
+    pass_alt_price<public>:float = 400.0
+    box_price<public>:float = 500.0
+    starter_kit_price<public>:float = 500.0
+
+IslandOffers<public> := module:
+    using { IslandInfo }
+    using { IslandItems }
+    using { IslandPrices }
+
+    legacy_offer<public> := class(entitlement_offer):
+        var Name<override>:message = IslandInfo.OriginalPass.Name
+        var Description<override>:message = IslandInfo.OriginalPass.Description
+        var ShortDescription<override>:message = IslandInfo.OriginalPass.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        EntitlementType<override>:concrete_subtype(entitlement) = issued_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.historic_price)
+    pass_alt_offer<public> := class(entitlement_offer):
+        var Name<override>:message = IslandInfo.PassAlt.Name
+        var Description<override>:message = IslandInfo.PassAlt.Description
+        var ShortDescription<override>:message = IslandInfo.PassAlt.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        EntitlementType<override>:concrete_subtype(entitlement) = issued_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.pass_alt_price)
+        GetMinPurchaseAge<override>(CountryCode:string, SubdivisionCode:string, PlatformFamily:string)<decides><computes>:int =
+            CountryCode <> "US"
+            return 13
+
+    box_offer<public> := class(entitlement_offer):
+        var Name<override>:message = IslandInfo.Box.Name
+        var Description<override>:message = IslandInfo.Box.Description
+        var ShortDescription<override>:message = IslandInfo.Box.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        EntitlementType<override>:concrete_subtype(entitlement) = box_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.box_price)
+    starter_kit_offer<public> := class(bundle_offer):
+        var Name<override>:message = IslandInfo.StarterKit.Name
+        var Description<override>:message = IslandInfo.StarterKit.Description
+        var ShortDescription<override>:message = IslandInfo.StarterKit.ShortDescription
+        var Icon<override>:texture = Icons.Pass
+        Offers<override>:[]tuple(offer, int) = array{(pass_alt_offer{}, 1), (box_offer{}, 2)}
+        Price<override>:price_dimension = MakePriceVBucks(IslandPrices.starter_kit_price)

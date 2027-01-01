@@ -1,0 +1,1315 @@
+{
+  "revision": "6f5d504dcd8bba5c438b82d014b314b11f49ae01",
+  "inputs": {
+    "complex": {
+      "bundles": [
+        {
+          "description": "A static bundle used to verify nested composition, metadata parity, and storefront membership.",
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "bundle-static",
+          "items": [
+            {
+              "entitlementId": "entitlement-core",
+              "quantity": 1
+            },
+            {
+              "entitlementId": "entitlement-consumable",
+              "quantity": 2
+            },
+            {
+              "bundleId": "bundle-nested",
+              "quantity": 1
+            }
+          ],
+          "name": "Static Bundle",
+          "priceVBucks": 2100,
+          "restrictions": {
+            "blockedCountryCodes": [
+              "DE"
+            ],
+            "blockedPlatformFamilies": [
+              "Xbox"
+            ],
+            "minimumPurchaseAge": 16
+          },
+          "shortDescription": "A static bundle with restrictions.",
+          "verseKey": "static_bundle"
+        },
+        {
+          "description": "A nested bundle used to verify supported bundle depth.",
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "bundle-nested",
+          "items": [
+            {
+              "entitlementId": "entitlement-auto-consume",
+              "quantity": 1
+            },
+            {
+              "entitlementId": "entitlement-restricted",
+              "offerVerseKey": "restricted_entitlement_alternate_1",
+              "quantity": 1
+            }
+          ],
+          "name": "Nested Bundle",
+          "priceVBucks": 700,
+          "shortDescription": "A nested static bundle.",
+          "verseKey": "nested_bundle"
+        },
+        {
+          "description": "A dynamic bundle used to verify authoritative MaxCount remaining quantity and runtime offer construction.",
+          "dynamicOffer": {},
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "bundle-dynamic",
+          "items": [
+            {
+              "entitlementId": "entitlement-consumable",
+              "quantity": 1,
+              "quantityBehavior": "fill-to-max"
+            }
+          ],
+          "name": "Dynamic Remaining Bundle",
+          "priceVBucks": 300,
+          "restrictions": {
+            "blockedCountryCodes": [
+              "AU"
+            ],
+            "blockedPlatformFamilies": [
+              "Nintendo"
+            ],
+            "minimumPurchaseAge": 13
+          },
+          "shortDescription": "A direct-purchase-only remaining quantity bundle.",
+          "verseKey": "dynamic_remaining_bundle"
+        }
+      ],
+      "entitlements": [
+        {
+          "autoConsume": false,
+          "description": "A durable entitlement used to verify primary offers and stable generated identifiers.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "entitlement-core",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Core Entitlement",
+          "priceVBucks": 1200,
+          "shortDescription": "A durable entitlement for the test project.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "core_entitlement"
+        },
+        {
+          "autoConsume": false,
+          "description": "A consumable entitlement used to verify count helpers, purchase triggers, and focused storefronts.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "entitlement-consumable",
+          "itemType": "consumable",
+          "maxCount": 8,
+          "name": "Consumable Entitlement",
+          "priceVBucks": 450,
+          "shortDescription": "A repeatable entitlement for the test project.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "consumable_entitlement"
+        },
+        {
+          "autoConsume": true,
+          "description": "A consumable entitlement used to verify automatic consumption and canonical removal events.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "entitlement-auto-consume",
+          "itemType": "consumable",
+          "maxCount": 3,
+          "name": "Auto Consume Entitlement",
+          "priceVBucks": 600,
+          "shortDescription": "A consumable entitlement with automatic consumption.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "auto_consume_entitlement"
+        },
+        {
+          "autoConsume": false,
+          "description": "A paid random item whose Transaction Manager odds field is included in the generated disclosure.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": true,
+            "paidRandomItemOdds": "1 in 20"
+          },
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "entitlement-random-odds",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "Paid Random With Odds",
+          "priceVBucks": 900,
+          "shortDescription": "A paid random item with supplied odds.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "paid_random_with_odds"
+        },
+        {
+          "autoConsume": false,
+          "description": "A paid random item whose final disclosure is maintained by the island author.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": true,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "entitlement-random-external",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "Paid Random External Disclosure",
+          "priceVBucks": 950,
+          "shortDescription": "A paid random item with external disclosure guidance.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "paid_random_external_disclosure"
+        },
+        {
+          "alternateOffers": [
+            {
+              "description": "An alternate price and restriction configuration for the same entitlement.",
+              "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+              "id": "restricted-entitlement-alternate",
+              "name": "Restricted Entitlement Alternate",
+              "priceVBucks": 1800,
+              "restrictions": {
+                "blockedCountryCodes": [
+                  "GB"
+                ],
+                "blockedPlatformFamilies": [
+                  "PlayStation"
+                ],
+                "minimumPurchaseAge": 21
+              },
+              "shortDescription": "An alternate restricted entitlement offer.",
+              "verseKey": "restricted_entitlement_alternate_1"
+            }
+          ],
+          "autoConsume": false,
+          "description": "A restricted entitlement used to verify GetMinPurchaseAge generation and failable restriction expressions.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.UEM_PlaceholderIcon",
+          "id": "entitlement-restricted",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Restricted Entitlement",
+          "offerRestrictions": {
+            "blockedCountryCodes": [
+              "CA",
+              "US"
+            ],
+            "blockedPlatformFamilies": [
+              "iOS",
+              "Android"
+            ],
+            "minimumPurchaseAge": 18
+          },
+          "priceVBucks": 1500,
+          "shortDescription": "An entitlement with country, platform, and age restrictions.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "restricted_entitlement"
+        }
+      ],
+      "generatedModuleConfiguration": {
+        "assetFolderName": "EntitlementIcons",
+        "deviceClassName": "managed_transactions_device",
+        "entitlementsModuleName": "ManagedEntitlements",
+        "infoModuleName": "ManagedEntitlementInfo",
+        "offersModuleName": "ManagedOffers",
+        "pricesModuleName": "ManagedTransactionPrices"
+      },
+      "retiredVerseKeys": [
+        "retired_entitlement"
+      ],
+      "schemaVersion": 4,
+      "storefrontMembership": {
+        "allOffers": [
+          {
+            "entitlementId": "entitlement-core"
+          },
+          {
+            "entitlementId": "entitlement-consumable"
+          },
+          {
+            "entitlementId": "entitlement-auto-consume"
+          },
+          {
+            "entitlementId": "entitlement-random-odds"
+          },
+          {
+            "entitlementId": "entitlement-random-external"
+          },
+          {
+            "entitlementId": "entitlement-restricted"
+          },
+          {
+            "entitlementId": "entitlement-restricted",
+            "offerVerseKey": "restricted_entitlement_alternate_1"
+          },
+          {
+            "bundleId": "bundle-static"
+          },
+          {
+            "bundleId": "bundle-nested"
+          }
+        ],
+        "focused": [
+          {
+            "entries": [
+              {
+                "entitlementId": "entitlement-core"
+              },
+              {
+                "entitlementId": "entitlement-restricted",
+                "offerVerseKey": "restricted_entitlement_alternate_1"
+              },
+              {
+                "bundleId": "bundle-static"
+              }
+            ],
+            "generateTriggerBinding": true,
+            "id": "storefront-featured",
+            "name": "Featured Store",
+            "verseKey": "featured_store"
+          },
+          {
+            "entries": [
+              {
+                "entitlementId": "entitlement-consumable"
+              },
+              {
+                "entitlementId": "entitlement-auto-consume"
+              },
+              {
+                "entitlementId": "entitlement-random-odds"
+              },
+              {
+                "entitlementId": "entitlement-random-external"
+              },
+              {
+                "bundleId": "bundle-nested"
+              }
+            ],
+            "generateTriggerBinding": true,
+            "id": "storefront-consumables",
+            "name": "Consumables Store",
+            "verseKey": "consumables_store"
+          }
+        ]
+      }
+    },
+    "showcase": {
+      "bundles": [
+        {
+          "description": "A fixed bundle for new players.",
+          "iconTexture": "ShowcaseIcons.StarterBundle",
+          "id": "starter-bundle",
+          "items": [
+            {
+              "entitlementId": "access-pass",
+              "quantity": 1
+            },
+            {
+              "entitlementId": "ember-coins",
+              "quantity": 10
+            }
+          ],
+          "name": "Starter Bundle",
+          "priceVBucks": 800,
+          "shortDescription": "A fixed launch set.",
+          "verseKey": "starter_bundle"
+        },
+        {
+          "description": "A direct purchase that fills the player's configured coin maximum.",
+          "iconTexture": "ShowcaseIcons.EmberCoins",
+          "id": "fill-bundle",
+          "items": [
+            {
+              "entitlementId": "ember-coins",
+              "quantity": 1,
+              "quantityBehavior": "fill-to-max"
+            }
+          ],
+          "name": "Fill Bundle",
+          "priceVBucks": 500,
+          "shortDescription": "Fill the player's coin maximum.",
+          "verseKey": "fill_bundle"
+        },
+        {
+          "description": "A direct purchase whose price and quantities are calculated by project Verse.",
+          "dynamicOffer": {
+            "priceBehavior": "runtime"
+          },
+          "iconTexture": "ShowcaseIcons.EventBundle",
+          "id": "runtime-bundle",
+          "items": [
+            {
+              "entitlementId": "ember-coins",
+              "quantity": 1,
+              "quantityBehavior": "runtime"
+            },
+            {
+              "entitlementId": "season-token",
+              "quantity": 1,
+              "quantityBehavior": "runtime"
+            }
+          ],
+          "name": "Event Bundle",
+          "priceVBucks": 600,
+          "shortDescription": "Verse chooses the contents.",
+          "verseKey": "runtime_bundle"
+        }
+      ],
+      "entitlements": [
+        {
+          "autoConsume": false,
+          "description": "A durable pass for a premium route.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": true,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "ShowcaseIcons.AccessPass",
+          "id": "access-pass",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Access Pass",
+          "priceVBucks": 500,
+          "shortDescription": "Open the premium route.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "access_pass"
+        },
+        {
+          "autoConsume": false,
+          "description": "A consumable currency pack for the showcase island.",
+          "dynamicOffer": {
+            "priceBehavior": "runtime"
+          },
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "ShowcaseIcons.EmberCoins",
+          "id": "ember-coins",
+          "itemType": "consumable",
+          "maxCount": 100,
+          "name": "Ember Coins",
+          "priceVBucks": 250,
+          "shortDescription": "Spendable island currency.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "ember_coins"
+        },
+        {
+          "autoConsume": true,
+          "description": "A consumable cache with a disclosed reward table.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": true,
+            "paidRandomItemOdds": "Common 75%; Rare 20%; Epic 5%"
+          },
+          "iconTexture": "ShowcaseIcons.MysteryCache",
+          "id": "mystery-cache",
+          "itemType": "consumable",
+          "maxCount": 10,
+          "name": "Mystery Cache",
+          "priceVBucks": 400,
+          "shortDescription": "A disclosed random reward.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "mystery_cache"
+        },
+        {
+          "autoConsume": false,
+          "description": "A token used by a seasonal island event.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "ShowcaseIcons.SeasonToken",
+          "id": "season-token",
+          "itemType": "consumable",
+          "maxCount": 25,
+          "name": "Season Token",
+          "priceVBucks": 100,
+          "shortDescription": "A limited-time token.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "season_token"
+        },
+        {
+          "alternateOffers": [
+            {
+              "description": "The mobile-restricted variant of the Builder Kit.",
+              "iconTexture": "ShowcaseIcons.BuilderKit",
+              "id": "builder-kit-mobile",
+              "name": "Builder Kit Mobile",
+              "priceVBucks": 750,
+              "restrictions": {
+                "blockedCountryCodes": [],
+                "blockedPlatformFamilies": [
+                  "Android"
+                ]
+              },
+              "shortDescription": "A mobile-friendly variant.",
+              "verseKey": "builder_kit_mobile"
+            }
+          ],
+          "autoConsume": false,
+          "description": "A durable kit that unlocks a creator route.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": true,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "ShowcaseIcons.BuilderKit",
+          "id": "builder-kit",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Builder Kit",
+          "priceVBucks": 1000,
+          "shortDescription": "A durable creative kit.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "builder_kit"
+        }
+      ],
+      "generatedModuleConfiguration": {
+        "assetFolderName": "EntitlementIcons",
+        "deviceClassName": "managed_transactions_device",
+        "entitlementsModuleName": "ManagedEntitlements",
+        "infoModuleName": "ManagedEntitlementInfo",
+        "offersModuleName": "ManagedOffers",
+        "pricesModuleName": "ManagedTransactionPrices"
+      },
+      "schemaVersion": 4,
+      "storefrontMembership": {
+        "allOffers": [
+          {
+            "entitlementId": "access-pass"
+          },
+          {
+            "entitlementId": "ember-coins"
+          },
+          {
+            "entitlementId": "mystery-cache"
+          },
+          {
+            "bundleId": "starter-bundle"
+          }
+        ],
+        "focused": [
+          {
+            "entries": [
+              {
+                "entitlementId": "season-token"
+              },
+              {
+                "entitlementId": "builder-kit"
+              }
+            ],
+            "generateTriggerBinding": true,
+            "id": "seasonal-store",
+            "name": "Seasonal Store",
+            "verseKey": "seasonal_store"
+          }
+        ]
+      }
+    },
+    "api": {
+      "bundles": [
+        {
+          "description": "A static mixed bundle.",
+          "iconTexture": "EntitlementIcons.StarterBundle",
+          "id": "starter",
+          "items": [
+            {
+              "entitlementId": "access",
+              "quantity": 1
+            },
+            {
+              "entitlementId": "coins",
+              "quantity": 5
+            }
+          ],
+          "name": "Starter Bundle",
+          "priceVBucks": 550,
+          "restrictions": {
+            "blockedCountryCodes": [],
+            "blockedPlatformFamilies": [
+              "Windows"
+            ],
+            "minimumPurchaseAge": 13
+          },
+          "shortDescription": "Access and coins together.",
+          "verseKey": "starter_bundle"
+        },
+        {
+          "description": "A static bundle that exercises nested references.",
+          "iconTexture": "EntitlementIcons.NestedBundle",
+          "id": "nested",
+          "items": [
+            {
+              "bundleId": "starter",
+              "quantity": 1
+            },
+            {
+              "entitlementId": "random",
+              "quantity": 1
+            }
+          ],
+          "name": "Nested Bundle",
+          "priceVBucks": 700,
+          "shortDescription": "A nested bundle with a random item.",
+          "verseKey": "nested_bundle"
+        },
+        {
+          "description": "A dynamic bundle used to exercise its generated offer type and purchase path.",
+          "dynamicOffer": {},
+          "iconTexture": "EntitlementIcons.DynamicBundle",
+          "id": "dynamic",
+          "items": [
+            {
+              "entitlementId": "random",
+              "quantity": 1,
+              "quantityBehavior": "fill-to-max"
+            }
+          ],
+          "name": "Dynamic Bundle",
+          "priceVBucks": 150,
+          "shortDescription": "A remaining-quantity bundle.",
+          "verseKey": "dynamic_bundle"
+        }
+      ],
+      "entitlements": [
+        {
+          "autoConsume": false,
+          "description": "Generated only to inventory the public API surface.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": true,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.AccessPass",
+          "id": "access",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Access Pass",
+          "offerRestrictions": {
+            "blockedCountryCodes": [
+              "CA"
+            ],
+            "blockedPlatformFamilies": [
+              "Android"
+            ],
+            "minimumPurchaseAge": 13
+          },
+          "priceVBucks": 500,
+          "shortDescription": "Representative public API fixture item.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "access_pass"
+        },
+        {
+          "autoConsume": false,
+          "description": "Generated only to inventory the public API surface.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.SeasonPass",
+          "id": "season",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Season Pass",
+          "priceVBucks": 1000,
+          "shortDescription": "Representative public API fixture item.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "season_pass"
+        },
+        {
+          "autoConsume": false,
+          "description": "Generated only to inventory the public API surface.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.CoinPack",
+          "id": "coins",
+          "itemType": "consumable",
+          "maxCount": 25,
+          "name": "Coin Pack",
+          "priceVBucks": 100,
+          "shortDescription": "Representative public API fixture item.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "coin_pack"
+        },
+        {
+          "alternateOffers": [
+            {
+              "description": "The same disclosed random item for mobile.",
+              "iconTexture": "EntitlementIcons.MysteryItem",
+              "id": "random-mobile",
+              "name": "Mystery Item Mobile",
+              "priceVBucks": 150,
+              "restrictions": {
+                "blockedCountryCodes": [],
+                "blockedPlatformFamilies": []
+              },
+              "shortDescription": "The mobile storefront variant.",
+              "verseKey": "mystery_item_mobile"
+            }
+          ],
+          "autoConsume": true,
+          "description": "Generated only to inventory the public API surface.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": true,
+            "paidRandomItemOdds": "Common: 75%, Rare: 25%"
+          },
+          "iconTexture": "EntitlementIcons.MysteryItem",
+          "id": "random",
+          "itemType": "consumable",
+          "maxCount": 10,
+          "name": "Mystery Item",
+          "priceVBucks": 150,
+          "shortDescription": "Representative public API fixture item.",
+          "triggers": {
+            "generateButtonBinding": true,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "mystery_item"
+        }
+      ],
+      "generatedModuleConfiguration": {
+        "assetFolderName": "EntitlementIcons",
+        "deviceClassName": "phase4_public_api_device",
+        "entitlementsModuleName": "Phase4PublicApiEntitlements",
+        "infoModuleName": "Phase4PublicApiInfo",
+        "offersModuleName": "Phase4PublicApiOffers",
+        "pricesModuleName": "Phase4PublicApiPrices"
+      },
+      "schemaVersion": 4,
+      "storefrontMembership": {
+        "allOffers": [
+          {
+            "entitlementId": "access"
+          },
+          {
+            "entitlementId": "season"
+          },
+          {
+            "entitlementId": "coins"
+          },
+          {
+            "entitlementId": "random"
+          },
+          {
+            "entitlementId": "random",
+            "offerVerseKey": "mystery_item_mobile"
+          },
+          {
+            "bundleId": "starter"
+          },
+          {
+            "bundleId": "nested"
+          }
+        ],
+        "focused": [
+          {
+            "entries": [
+              {
+                "entitlementId": "coins"
+              },
+              {
+                "entitlementId": "random",
+                "offerVerseKey": "mystery_item_mobile"
+              }
+            ],
+            "generateTriggerBinding": true,
+            "id": "coin-store",
+            "name": "Coin Store",
+            "verseKey": "coin_store"
+          },
+          {
+            "entries": [
+              {
+                "bundleId": "nested"
+              }
+            ],
+            "generateTriggerBinding": false,
+            "id": "bundle-store",
+            "name": "Bundle Store",
+            "verseKey": "bundle_store"
+          }
+        ]
+      }
+    },
+    "identity": {
+      "bundles": [],
+      "entitlements": [
+        {
+          "autoConsume": false,
+          "description": "🔥 Permanent Unlimited Access to All Powers\n💯 Access to all Current and Future Hider/Seeker Powers\n⭐ Equip Powers for Zero Gold",
+          "durationDescription": "Permanent; no expiration.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.premium_power_pass_Icon",
+          "id": "power_pass",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "⭐ Premium Power Pass",
+          "priceVBucks": 300,
+          "shortDescription": "🔥 Unlocks Unlimited Use of All Powers",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": false,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "premium_power_pass"
+        },
+        {
+          "alternateOffers": [],
+          "autoConsume": false,
+          "description": "🔥 Lets you Double your Chances of Becoming Seeker",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": true,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.seeker_pass_Icon",
+          "id": "seeker_pass",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "🔦 Seeker Pass",
+          "priceVBucks": 200,
+          "shortDescription": "🔥 Lets you Double your Chances of Becoming Seeker",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "seeker_pass"
+        },
+        {
+          "autoConsume": true,
+          "description": "💰 100 Coins",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.item_100_coins_Icon",
+          "id": "coins_100",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "💰 100 Coins",
+          "priceVBucks": 50,
+          "shortDescription": "💰 100 Coins",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": false,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "item_100_coins"
+        },
+        {
+          "autoConsume": true,
+          "description": "💰 500 Coins",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.item_500_coins_Icon",
+          "id": "coins_500",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "💰 500 Coins",
+          "priceVBucks": 150,
+          "shortDescription": "💰 500 Coins",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": false,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "item_500_coins"
+        },
+        {
+          "autoConsume": true,
+          "description": "💰 1000 Coins",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.item_1000_coins_Icon",
+          "id": "coins_1000",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "💰 1000 Coins",
+          "priceVBucks": 250,
+          "shortDescription": "💰 1000 Coins",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": false,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "item_1000_coins"
+        },
+        {
+          "autoConsume": true,
+          "description": "🤑 5000 Coins",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.item_5000_coins_Icon",
+          "id": "coins_5000",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "🤑 5000 Coins",
+          "priceVBucks": 1000,
+          "shortDescription": "🤑 5000 Coins",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": false,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "item_5000_coins"
+        },
+        {
+          "autoConsume": true,
+          "description": "🤑 10000 Coins",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.item_10000_coins_Icon",
+          "id": "coins_10000",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "🤑 10000 Coins",
+          "priceVBucks": 1500,
+          "shortDescription": "🤑 10000 Coins",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": false,
+            "generateTriggerBinding": false
+          },
+          "verseKey": "item_10000_coins"
+        },
+        {
+          "alternateOffers": [],
+          "autoConsume": false,
+          "description": "Grants a persistent entitlement defined by the game integration.",
+          "flags": {
+            "consequentialToGameplay": true,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.UTM_PlaceholderIcon",
+          "id": "ent-c64e6ca8-c1d8-4fe4-bfc4-923e81e1aad7",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Durable Entitlement",
+          "priceVBucks": 100,
+          "shortDescription": "A persistent entitlement for this island.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "durable_entitlement"
+        }
+      ],
+      "generatedModuleConfiguration": {
+        "assetFolderName": "EntitlementIcons",
+        "deviceClassName": "managed_transactions_device",
+        "entitlementsModuleName": "Entitlements",
+        "infoModuleName": "ManagedEntitlementInfo",
+        "offersModuleName": "ManagedOffers",
+        "pricesModuleName": "ManagedTransactionPrices"
+      },
+      "schemaVersion": 4,
+      "storefrontMembership": {
+        "allOffers": [
+          {
+            "entitlementId": "power_pass"
+          },
+          {
+            "entitlementId": "seeker_pass"
+          },
+          {
+            "entitlementId": "coins_100"
+          },
+          {
+            "entitlementId": "coins_500"
+          },
+          {
+            "entitlementId": "coins_1000"
+          },
+          {
+            "entitlementId": "coins_5000"
+          },
+          {
+            "entitlementId": "coins_10000"
+          },
+          {
+            "entitlementId": "ent-c64e6ca8-c1d8-4fe4-bfc4-923e81e1aad7"
+          }
+        ],
+        "focused": [
+          {
+            "entries": [
+              {
+                "entitlementId": "coins_100"
+              },
+              {
+                "entitlementId": "coins_500"
+              },
+              {
+                "entitlementId": "coins_1000"
+              },
+              {
+                "entitlementId": "coins_5000"
+              },
+              {
+                "entitlementId": "coins_10000"
+              }
+            ],
+            "generateTriggerBinding": false,
+            "id": "coin_shop",
+            "name": "Coin Shop",
+            "verseKey": "coin_shop"
+          },
+          {
+            "entries": [
+              {
+                "entitlementId": "coins_100"
+              },
+              {
+                "entitlementId": "coins_500"
+              },
+              {
+                "entitlementId": "coins_1000"
+              },
+              {
+                "entitlementId": "coins_5000"
+              },
+              {
+                "entitlementId": "coins_10000"
+              },
+              {
+                "entitlementId": "power_pass"
+              }
+            ],
+            "generateTriggerBinding": false,
+            "id": "not_enough_currency",
+            "name": "Not Enough Currency",
+            "verseKey": "not_enough_currency"
+          }
+        ]
+      }
+    },
+    "presets": {
+      "bundles": [],
+      "entitlements": [
+        {
+          "autoConsume": false,
+          "description": "Grants a persistent entitlement defined by the game integration.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.DurableEntitlement",
+          "id": "preset-0",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Durable Entitlement",
+          "priceVBucks": 100,
+          "shortDescription": "A persistent entitlement for this island.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "durable_entitlement"
+        },
+        {
+          "autoConsume": false,
+          "description": "Provides a consumable entitlement whose use is handled by the game integration.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.ConsumableEntitlement",
+          "id": "preset-1",
+          "itemType": "consumable",
+          "maxCount": 10,
+          "name": "Consumable Entitlement",
+          "priceVBucks": 100,
+          "shortDescription": "A repeatable entitlement for this island.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "consumable_entitlement"
+        },
+        {
+          "autoConsume": false,
+          "description": "Grants a time-limited entitlement defined by the game integration.",
+          "durationDescription": "Define the player-facing duration in the game integration.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.TimeLimitedEntitlement",
+          "id": "preset-2",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Time-Limited Entitlement",
+          "priceVBucks": 100,
+          "shortDescription": "An entitlement available for a defined duration.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "time_limited_entitlement"
+        },
+        {
+          "autoConsume": false,
+          "description": "Provides a paid random item with outcomes disclosed to players.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": false,
+            "paidRandomItem": true,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.PaidRandomItem",
+          "id": "preset-3",
+          "itemType": "consumable",
+          "maxCount": 1,
+          "name": "Paid Random Item",
+          "priceVBucks": 100,
+          "shortDescription": "A paid entitlement with randomized outcomes.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "paid_random_offer"
+        },
+        {
+          "autoConsume": false,
+          "description": "Grants access to an area or feature defined by the game integration.",
+          "flags": {
+            "consequentialToGameplay": false,
+            "paidArea": true,
+            "paidRandomItem": false,
+            "paidRandomItemOdds": ""
+          },
+          "iconTexture": "EntitlementIcons.AccessEntitlement",
+          "id": "preset-4",
+          "itemType": "durable",
+          "maxCount": 1,
+          "name": "Access Entitlement",
+          "priceVBucks": 100,
+          "shortDescription": "An entitlement associated with restricted access.",
+          "triggers": {
+            "generateButtonBinding": false,
+            "generateSuccessTriggerBinding": true,
+            "generateTriggerBinding": true
+          },
+          "verseKey": "access_entitlement"
+        }
+      ],
+      "generatedModuleConfiguration": {
+        "assetFolderName": "EntitlementIcons",
+        "deviceClassName": "managed_transactions_device",
+        "entitlementsModuleName": "ManagedEntitlements",
+        "infoModuleName": "ManagedEntitlementInfo",
+        "offersModuleName": "ManagedOffers",
+        "pricesModuleName": "ManagedTransactionPrices"
+      },
+      "schemaVersion": 4,
+      "storefrontMembership": {
+        "allOffers": [
+          {
+            "entitlementId": "preset-0"
+          },
+          {
+            "entitlementId": "preset-1"
+          },
+          {
+            "entitlementId": "preset-2"
+          },
+          {
+            "entitlementId": "preset-3"
+          },
+          {
+            "entitlementId": "preset-4"
+          }
+        ],
+        "focused": []
+      }
+    }
+  },
+  "cases": {
+    "complex": {
+      "size": 106058,
+      "sha256": "2e302c4263c3123b441e9267877c7bc12c19d26949627977b864f778f790fffd",
+      "file": "managed_transactions.verse"
+    },
+    "complex-binding": {
+      "size": 107053,
+      "sha256": "d4da7f7c29b08f866397aecd7d79a4312ed5df042b4836c3284699d711acd993",
+      "file": "Mountain_Store.verse"
+    },
+    "showcase": {
+      "size": 82143,
+      "sha256": "6da91245ed90f1558701af53d95e157bff1a412071ca6f903eda24dfbf978d2e",
+      "file": "managed_transactions.verse"
+    },
+    "showcase-binding": {
+      "size": 83138,
+      "sha256": "a40fbc0d8a3c7e4f1e099d9f02795e81c48dc8eeefa1240e585bcd14312b2372",
+      "file": "Mountain_Store.verse"
+    },
+    "api": {
+      "size": 64750,
+      "sha256": "ac4c9af5f7c1a36f4f79fb53ae0cf3728480c0b20323778d6b287a6bb3073139",
+      "file": "phase4_public_api_fixture.verse"
+    },
+    "api-binding": {
+      "size": 65740,
+      "sha256": "de2ef6a5f8f6a33bc9bcd126686f961bd3d1ec1c92ed42763b0b7614214d1ce8",
+      "file": "Mountain_Store.verse"
+    },
+    "identity": {
+      "size": 96343,
+      "sha256": "93bef9481d8f54670b84c4a714ce1834462ff48d298f0bb7ebbd1885a6427506",
+      "file": "managed_transactions.verse"
+    },
+    "identity-binding": {
+      "size": 97423,
+      "sha256": "3d965902c7b447d3e59cd23c75cad68c31ef904954953effa2c564b8e02398fd",
+      "file": "Mountain_Store.verse"
+    },
+    "presets": {
+      "size": 63906,
+      "sha256": "2fe3a6bfdf43c37caf37d50ffb56bb4824a9b1cfadb7ba3d044ce9990b28badb",
+      "file": "managed_transactions.verse"
+    },
+    "presets-binding": {
+      "size": 64986,
+      "sha256": "cee4facf624b0634a6dedd85a89909039208db998e28979defb632f7aeb67e49",
+      "file": "Mountain_Store.verse"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "utm.private.source.1",
+  "version": "5.0.0",
+  "commit": "a3625b63bd5fb88d646a7487e802f8ea77ffa0eb",
+  "stableBase": "6f5d504dcd8bba5c438b82d014b314b11f49ae01",
+  "archive": "utm-source-4ea571f727ded1e7.zip",
+  "bytes": 1408679,
+  "sha256": "4ea571f727ded1e7d0511cb5c07c2cd2c582a203fb26b551e16b623cbf84eac2",
+  "manifestBytes": 34638,
+  "manifestSha256": "4a8302402d591f941ac15a7e43a35357452259062601b0b47aa12f25730d2462",
+  "entries": 368,
+  "inputs": 132,
+  "inputSha256": "e8342abc0dc42f3555f74f92d288eb7e799b5727262e211ec1bcbc62bc3aea2a",
+  "locks": {
+    "next/Cargo.lock": "dbf3b7d0857b8720e50e63032e9026886622b7f5f93cec249c592638acbb012a",
+    "next/desktop/Cargo.lock": "4ed4267496333549b52b624bbb3904a662fb6296fa7933c082808af479778f05",
+    "next/linux/Cargo.lock": "24f6eed5d72a212e97f9c2426c6901e418549528935147a2388084d715cb1f38",
+    "next/studio/Cargo.lock": "294d93232a13f28a12d0dd59722695108c532479a6a11a65ceaf705b0a1350d6"
+  }
+}

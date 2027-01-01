@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 4,
+  "entitlements": [
+    {
+      "id": "expedition_pass",
+      "verseKey": "expedition_pass",
+      "name": "Expedition Pass",
+      "priceVBucks": 750,
+      "shortDescription": "Unlock the alpine trails.",
+      "description": "Access the observatory, the summit lift and every marked trail on the island.",
+      "iconTexture": "EntitlementIcons.expedition_pass",
+      "itemType": "durable",
+      "maxCount": 1,
+      "autoConsume": false,
+      "alternateOffers": [
+        {
+          "id": "weekend",
+          "verseKey": "weekend_pass",
+          "name": "Weekend Pass",
+          "priceVBucks": 550,
+          "shortDescription": "Weekend access offer",
+          "description": "An alternate offer for the Expedition Pass.",
+          "iconTexture": "EntitlementIcons.expedition_pass"
+        }
+      ],
+      "flags": {
+        "paidArea": true,
+        "paidRandomItem": false,
+        "consequentialToGameplay": true,
+        "paidRandomItemOdds": ""
+      },
+      "triggers": {
+        "generateButtonBinding": true,
+        "generateTriggerBinding": true,
+        "generateSuccessTriggerBinding": true
+      }
+    },
+    {
+      "id": "prism_shards",
+      "verseKey": "prism_shards",
+      "name": "Prism Shards",
+      "priceVBucks": 250,
+      "shortDescription": "Refill your crafting pouch.",
+      "description": "A pack of bright mineral shards for the crafting station in Base Camp.",
+      "iconTexture": "EntitlementIcons.prism_shards",
+      "itemType": "consumable",
+      "maxCount": 50,
+      "autoConsume": false,
+      "alternateOffers": [],
+      "flags": {
+        "paidArea": false,
+        "paidRandomItem": false,
+        "consequentialToGameplay": false,
+        "paidRandomItemOdds": ""
+      },
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateTriggerBinding": true,
+        "generateSuccessTriggerBinding": false
+      },
+      "dynamicOffer": {
+        "priceBehavior": "runtime"
+      }
+    },
+    {
+      "id": "trail_crate",
+      "verseKey": "trail_crate",
+      "name": "Trail Supply Crate",
+      "priceVBucks": 500,
+      "shortDescription": "Stock up for the climb.",
+      "description": "One climbing rope, two torches and a return ticket to Base Camp.",
+      "iconTexture": "EntitlementIcons.trail_crate",
+      "itemType": "consumable",
+      "maxCount": 10,
+      "autoConsume": false,
+      "alternateOffers": [],
+      "flags": {
+        "paidArea": false,
+        "paidRandomItem": false,
+        "consequentialToGameplay": false,
+        "paidRandomItemOdds": ""
+      },
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateTriggerBinding": true,
+        "generateSuccessTriggerBinding": false
+      }
+    },
+    {
+      "id": "summit_badge",
+      "verseKey": "summit_badge",
+      "name": "Summit Badge",
+      "priceVBucks": 300,
+      "shortDescription": "A marker of the high peaks.",
+      "description": "Show the summit insignia beside your name in the lodge.",
+      "iconTexture": "EntitlementIcons.summit_badge",
+      "itemType": "durable",
+      "maxCount": 1,
+      "autoConsume": false,
+      "alternateOffers": [],
+      "flags": {
+        "paidArea": false,
+        "paidRandomItem": false,
+        "consequentialToGameplay": false,
+        "paidRandomItemOdds": ""
+      },
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateTriggerBinding": true,
+        "generateSuccessTriggerBinding": false
+      }
+    },
+    {
+      "id": "lift_ticket",
+      "verseKey": "lift_ticket",
+      "name": "Lift Ticket",
+      "priceVBucks": 100,
+      "shortDescription": "Ride the lift once.",
+      "description": "Redeem at Base Camp for a single ride to the northern ridge.",
+      "iconTexture": "EntitlementIcons.lift_ticket",
+      "itemType": "consumable",
+      "maxCount": 20,
+      "autoConsume": false,
+      "alternateOffers": [],
+      "flags": {
+        "paidArea": false,
+        "paidRandomItem": false,
+        "consequentialToGameplay": false,
+        "paidRandomItemOdds": ""
+      },
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateTriggerBinding": true,
+        "generateSuccessTriggerBinding": false
+      }
+    },
+    {
+      "id": "north_compass",
+      "verseKey": "north_compass",
+      "name": "Northstar Compass",
+      "priceVBucks": 400,
+      "shortDescription": "Discover concealed trails.",
+      "description": "Reveal three hidden trails on your expedition map.",
+      "iconTexture": "EntitlementIcons.north_compass",
+      "itemType": "durable",
+      "maxCount": 1,
+      "autoConsume": false,
+      "alternateOffers": [],
+      "flags": {
+        "paidArea": false,
+        "paidRandomItem": false,
+        "consequentialToGameplay": false,
+        "paidRandomItemOdds": ""
+      },
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateTriggerBinding": true,
+        "generateSuccessTriggerBinding": false
+      }
+    },
+    {
+      "id": "lantern",
+      "verseKey": "lantern",
+      "name": "Aurora Lantern",
+      "priceVBucks": 600,
+      "shortDescription": "Light the path ahead.",
+      "description": "Equip an aurora lantern at the lodge for evening expeditions.",
+      "iconTexture": "EntitlementIcons.lantern",
+      "itemType": "durable",
+      "maxCount": 1,
+      "autoConsume": false,
+      "alternateOffers": [],
+      "flags": {
+        "paidArea": false,
+        "paidRandomItem": false,
+        "consequentialToGameplay": false,
+        "paidRandomItemOdds": ""
+      },
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateTriggerBinding": true,
+        "generateSuccessTriggerBinding": false
+      }
+    }
+  ],
+  "bundles": [
+    {
+      "id": "base_camp",
+      "verseKey": "base_camp",
+      "name": "Base Camp Bundle",
+      "priceVBucks": 850,
+      "shortDescription": "Set out with the essentials.",
+      "description": "Includes the Northstar Compass and a Trail Supply Crate.",
+      "iconTexture": "EntitlementIcons.base_camp",
+      "items": [
+        {
+          "entitlementId": "north_compass",
+          "quantity": 1
+        },
+        {
+          "entitlementId": "trail_crate",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "retiredVerseKeys": [],
+  "storefrontMembership": {
+    "allOffers": [
+      {
+        "entitlementId": "expedition_pass"
+      },
+      {
+        "entitlementId": "prism_shards"
+      },
+      {
+        "entitlementId": "trail_crate"
+      },
+      {
+        "entitlementId": "summit_badge"
+      },
+      {
+        "entitlementId": "lift_ticket"
+      },
+      {
+        "entitlementId": "north_compass"
+      },
+      {
+        "entitlementId": "lantern"
+      },
+      {
+        "bundleId": "base_camp"
+      }
+    ],
+    "focused": [
+      {
+        "id": "lodge",
+        "verseKey": "lodge",
+        "name": "Mountain Lodge",
+        "entries": [
+          {
+            "entitlementId": "expedition_pass",
+            "offerVerseKey": "weekend_pass"
+          },
+          {
+            "entitlementId": "summit_badge"
+          },
+          {
+            "bundleId": "base_camp"
+          }
+        ],
+        "generateTriggerBinding": true
+      }
+    ]
+  },
+  "generatedModuleConfiguration": {
+    "assetFolderName": "EntitlementIcons",
+    "deviceClassName": "managed_transactions_device",
+    "infoModuleName": "ManagedEntitlementInfo",
+    "entitlementsModuleName": "ManagedEntitlements",
+    "offersModuleName": "ManagedOffers",
+    "pricesModuleName": "ManagedTransactionPrices"
+  }
+}

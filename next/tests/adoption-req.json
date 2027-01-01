@@ -1,0 +1,1560 @@
+{
+  "operations": [
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "power_pass",
+      "verseKey": "power_pass",
+      "publicIdentity": {
+        "apiStem": "PremiumPowerPass",
+        "metadataStem": "PremiumPowerPass",
+        "entitlementStem": "power_pass",
+        "priceStem": "premium_power_pass",
+        "offerStem": "premium_power_pass"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "seeker_pass",
+      "verseKey": "seeker_pass",
+      "publicIdentity": {
+        "apiStem": "SeekerPass",
+        "metadataStem": "SeekerPass",
+        "entitlementStem": "seeker_pass",
+        "priceStem": "seeker_pass",
+        "offerStem": "seeker_pass"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "coins_100",
+      "verseKey": "coins_100",
+      "publicIdentity": {
+        "apiStem": "Item100Coins",
+        "metadataStem": "Item100Coins",
+        "entitlementStem": "coins_100",
+        "priceStem": "item_100_coins",
+        "offerStem": "item_100_coins"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "coins_500",
+      "verseKey": "coins_500",
+      "publicIdentity": {
+        "apiStem": "Item500Coins",
+        "metadataStem": "Item500Coins",
+        "entitlementStem": "coins_500",
+        "priceStem": "item_500_coins",
+        "offerStem": "item_500_coins"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "coins_1000",
+      "verseKey": "coins_1000",
+      "publicIdentity": {
+        "apiStem": "Item1000Coins",
+        "metadataStem": "Item1000Coins",
+        "entitlementStem": "coins_1000",
+        "priceStem": "item_1000_coins",
+        "offerStem": "item_1000_coins"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "coins_5000",
+      "verseKey": "coins_5000",
+      "publicIdentity": {
+        "apiStem": "Item5000Coins",
+        "metadataStem": "Item5000Coins",
+        "entitlementStem": "coins_5000",
+        "priceStem": "item_5000_coins",
+        "offerStem": "item_5000_coins"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "coins_10000",
+      "verseKey": "coins_10000",
+      "publicIdentity": {
+        "apiStem": "Item10000Coins",
+        "metadataStem": "Item10000Coins",
+        "entitlementStem": "coins_10000",
+        "priceStem": "item_10000_coins",
+        "offerStem": "item_10000_coins"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "entitlement",
+      "targetId": "ent-c64e6ca8-c1d8-4fe4-bfc4-923e81e1aad7",
+      "verseKey": "durable_entitlement",
+      "publicIdentity": {
+        "apiStem": "DurableEntitlement",
+        "metadataStem": "DurableEntitlement",
+        "entitlementStem": "durable_entitlement",
+        "priceStem": "durable_entitlement",
+        "offerStem": "durable_entitlement"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "storefront",
+      "targetId": "coin_shop",
+      "verseKey": "coin_shop",
+      "publicIdentity": {
+        "apiStem": "CoinShop"
+      }
+    },
+    {
+      "type": "adopt_existing_identity",
+      "kind": "storefront",
+      "targetId": "not_enough_currency",
+      "verseKey": "not_enough_currency",
+      "publicIdentity": {
+        "apiStem": "NotEnoughCurrency"
+      }
+    }
+  ],
+  "migration": {
+    "mode": "existing-project",
+    "preserveUnmatchedExisting": true,
+    "authorizedDeletionIds": [],
+    "moduleConfiguration": {
+      "deviceClassName": "managed_transactions_device",
+      "infoModuleName": "ManagedEntitlementInfo",
+      "entitlementsModuleName": "Entitlements",
+      "pricesModuleName": "ManagedTransactionPrices",
+      "offersModuleName": "ManagedOffers"
+    },
+    "parity": [
+      {
+        "legacySourceIdentity": "FlashlightTag01.power_pass",
+        "proposedId": "power_pass",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "⭐ Premium Power Pass",
+          "proposed": "⭐ Premium Power Pass"
+        },
+        "description": {
+          "legacy": "🔥 Permanent Unlimited Access to All Powers\n💯 Access to all Current and Future Hider/Seeker Powers\n⭐ Equip Powers for Zero Gold",
+          "proposed": "🔥 Permanent Unlimited Access to All Powers\n💯 Access to all Current and Future Hider/Seeker Powers\n⭐ Equip Powers for Zero Gold"
+        },
+        "shortDescription": {
+          "legacy": "🔥 Unlocks Unlimited Use of All Powers",
+          "proposed": "🔥 Unlocks Unlimited Use of All Powers"
+        },
+        "itemType": {
+          "legacy": "durable",
+          "proposed": "durable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "autoConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "priceVBucks": {
+          "legacy": 300,
+          "proposed": 300
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.premium_power_pass_Icon",
+          "proposed": "EntitlementIcons.premium_power_pass_Icon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Maintain gameplay ownership mirror from authoritative entitlement events.",
+          "proposed": "Maintain gameplay ownership mirror from authoritative entitlement events."
+        },
+        "consequenceBoundary": {
+          "legacy": "grant",
+          "proposed": "grant"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Durable ownership is capped at one.",
+          "proposed": "Durable ownership is capped at one."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "power_pass",
+            "verseKey": "power_pass",
+            "apiStem": "PremiumPowerPass",
+            "metadataStem": "PremiumPowerPass",
+            "entitlementStem": "power_pass",
+            "priceStem": "premium_power_pass",
+            "offerStem": "premium_power_pass",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.PremiumPowerPass",
+              "metadata": "ManagedEntitlementInfo.PremiumPowerPass",
+              "entitlement": "Entitlements.power_pass_entitlement",
+              "price": "ManagedTransactionPrices.premium_power_pass_price",
+              "offer": "ManagedOffers.premium_power_pass_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "power_pass",
+            "verseKey": "power_pass",
+            "apiStem": "PremiumPowerPass",
+            "metadataStem": "PremiumPowerPass",
+            "entitlementStem": "power_pass",
+            "priceStem": "premium_power_pass",
+            "offerStem": "premium_power_pass",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.PremiumPowerPass",
+              "metadata": "ManagedEntitlementInfo.PremiumPowerPass",
+              "entitlement": "Entitlements.power_pass_entitlement",
+              "price": "ManagedTransactionPrices.premium_power_pass_price",
+              "offer": "ManagedOffers.premium_power_pass_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitPremiumPowerPassGrantedEvent and AwaitPremiumPowerPassRemovedEvent",
+              "mode": "persistent-granted-and-removed-events"
+            },
+            "externalState": {
+              "description": "Gameplay ownership mirror is updated from authoritative entitlement events.",
+              "mode": "mirrored"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitPremiumPowerPassGrantedEvent and AwaitPremiumPowerPassRemovedEvent",
+              "mode": "persistent-granted-and-removed-events"
+            },
+            "externalState": {
+              "description": "Gameplay ownership mirror is updated from authoritative entitlement events.",
+              "mode": "mirrored"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.seeker_pass",
+        "proposedId": "seeker_pass",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "🔦 Seeker Pass",
+          "proposed": "🔦 Seeker Pass"
+        },
+        "description": {
+          "legacy": "🔥 Lets you Double your Chances of Becoming Seeker",
+          "proposed": "🔥 Lets you Double your Chances of Becoming Seeker"
+        },
+        "shortDescription": {
+          "legacy": "🔥 Lets you Double your Chances of Becoming Seeker",
+          "proposed": "🔥 Lets you Double your Chances of Becoming Seeker"
+        },
+        "itemType": {
+          "legacy": "durable",
+          "proposed": "durable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "autoConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "priceVBucks": {
+          "legacy": 200,
+          "proposed": 200
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.seeker_pass_Icon",
+          "proposed": "EntitlementIcons.seeker_pass_Icon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Maintain gameplay ownership mirror from authoritative entitlement events.",
+          "proposed": "Maintain gameplay ownership mirror from authoritative entitlement events."
+        },
+        "consequenceBoundary": {
+          "legacy": "grant",
+          "proposed": "grant"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Durable ownership is capped at one.",
+          "proposed": "Durable ownership is capped at one."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "seeker_pass",
+            "verseKey": "seeker_pass",
+            "apiStem": "SeekerPass",
+            "metadataStem": "SeekerPass",
+            "entitlementStem": "seeker_pass",
+            "priceStem": "seeker_pass",
+            "offerStem": "seeker_pass",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.SeekerPass",
+              "metadata": "ManagedEntitlementInfo.SeekerPass",
+              "entitlement": "Entitlements.seeker_pass_entitlement",
+              "price": "ManagedTransactionPrices.seeker_pass_price",
+              "offer": "ManagedOffers.seeker_pass_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "seeker_pass",
+            "verseKey": "seeker_pass",
+            "apiStem": "SeekerPass",
+            "metadataStem": "SeekerPass",
+            "entitlementStem": "seeker_pass",
+            "priceStem": "seeker_pass",
+            "offerStem": "seeker_pass",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.SeekerPass",
+              "metadata": "ManagedEntitlementInfo.SeekerPass",
+              "entitlement": "Entitlements.seeker_pass_entitlement",
+              "price": "ManagedTransactionPrices.seeker_pass_price",
+              "offer": "ManagedOffers.seeker_pass_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitSeekerPassGrantedEvent and AwaitSeekerPassRemovedEvent",
+              "mode": "persistent-granted-and-removed-events"
+            },
+            "externalState": {
+              "description": "Gameplay ownership mirror is updated from authoritative entitlement events.",
+              "mode": "mirrored"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitSeekerPassGrantedEvent and AwaitSeekerPassRemovedEvent",
+              "mode": "persistent-granted-and-removed-events"
+            },
+            "externalState": {
+              "description": "Gameplay ownership mirror is updated from authoritative entitlement events.",
+              "mode": "mirrored"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.coins_100",
+        "proposedId": "coins_100",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "💰 100 Coins",
+          "proposed": "💰 100 Coins"
+        },
+        "description": {
+          "legacy": "💰 100 Coins",
+          "proposed": "💰 100 Coins"
+        },
+        "shortDescription": {
+          "legacy": "💰 100 Coins",
+          "proposed": "💰 100 Coins"
+        },
+        "itemType": {
+          "legacy": "consumable",
+          "proposed": "consumable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "autoConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "priceVBucks": {
+          "legacy": 50,
+          "proposed": 50
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.item_100_coins_Icon",
+          "proposed": "EntitlementIcons.item_100_coins_Icon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Add currency after successful consumed event.",
+          "proposed": "Add currency after successful consumed event."
+        },
+        "consequenceBoundary": {
+          "legacy": "successful-consumption",
+          "proposed": "successful-consumption"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Repeatable inventory grant with auto-consume.",
+          "proposed": "Repeatable inventory grant with auto-consume."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "coins_100",
+            "verseKey": "coins_100",
+            "apiStem": "Item100Coins",
+            "metadataStem": "Item100Coins",
+            "entitlementStem": "coins_100",
+            "priceStem": "item_100_coins",
+            "offerStem": "item_100_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item100Coins",
+              "metadata": "ManagedEntitlementInfo.Item100Coins",
+              "entitlement": "Entitlements.coins_100_entitlement",
+              "price": "ManagedTransactionPrices.item_100_coins_price",
+              "offer": "ManagedOffers.item_100_coins_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "coins_100",
+            "verseKey": "coins_100",
+            "apiStem": "Item100Coins",
+            "metadataStem": "Item100Coins",
+            "entitlementStem": "coins_100",
+            "priceStem": "item_100_coins",
+            "offerStem": "item_100_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item100Coins",
+              "metadata": "ManagedEntitlementInfo.Item100Coins",
+              "entitlement": "Entitlements.coins_100_entitlement",
+              "price": "ManagedTransactionPrices.item_100_coins_price",
+              "offer": "ManagedOffers.item_100_coins_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem100CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem100CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.coins_500",
+        "proposedId": "coins_500",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "💰 500 Coins",
+          "proposed": "💰 500 Coins"
+        },
+        "description": {
+          "legacy": "💰 500 Coins",
+          "proposed": "💰 500 Coins"
+        },
+        "shortDescription": {
+          "legacy": "💰 500 Coins",
+          "proposed": "💰 500 Coins"
+        },
+        "itemType": {
+          "legacy": "consumable",
+          "proposed": "consumable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "autoConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "priceVBucks": {
+          "legacy": 150,
+          "proposed": 150
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.item_500_coins_Icon",
+          "proposed": "EntitlementIcons.item_500_coins_Icon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Add currency after successful consumed event.",
+          "proposed": "Add currency after successful consumed event."
+        },
+        "consequenceBoundary": {
+          "legacy": "successful-consumption",
+          "proposed": "successful-consumption"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Repeatable inventory grant with auto-consume.",
+          "proposed": "Repeatable inventory grant with auto-consume."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "coins_500",
+            "verseKey": "coins_500",
+            "apiStem": "Item500Coins",
+            "metadataStem": "Item500Coins",
+            "entitlementStem": "coins_500",
+            "priceStem": "item_500_coins",
+            "offerStem": "item_500_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item500Coins",
+              "metadata": "ManagedEntitlementInfo.Item500Coins",
+              "entitlement": "Entitlements.coins_500_entitlement",
+              "price": "ManagedTransactionPrices.item_500_coins_price",
+              "offer": "ManagedOffers.item_500_coins_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "coins_500",
+            "verseKey": "coins_500",
+            "apiStem": "Item500Coins",
+            "metadataStem": "Item500Coins",
+            "entitlementStem": "coins_500",
+            "priceStem": "item_500_coins",
+            "offerStem": "item_500_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item500Coins",
+              "metadata": "ManagedEntitlementInfo.Item500Coins",
+              "entitlement": "Entitlements.coins_500_entitlement",
+              "price": "ManagedTransactionPrices.item_500_coins_price",
+              "offer": "ManagedOffers.item_500_coins_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem500CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem500CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.coins_1000",
+        "proposedId": "coins_1000",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "💰 1000 Coins",
+          "proposed": "💰 1000 Coins"
+        },
+        "description": {
+          "legacy": "💰 1000 Coins",
+          "proposed": "💰 1000 Coins"
+        },
+        "shortDescription": {
+          "legacy": "💰 1000 Coins",
+          "proposed": "💰 1000 Coins"
+        },
+        "itemType": {
+          "legacy": "consumable",
+          "proposed": "consumable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "autoConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "priceVBucks": {
+          "legacy": 250,
+          "proposed": 250
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.item_1000_coins_Icon",
+          "proposed": "EntitlementIcons.item_1000_coins_Icon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Add currency after successful consumed event.",
+          "proposed": "Add currency after successful consumed event."
+        },
+        "consequenceBoundary": {
+          "legacy": "successful-consumption",
+          "proposed": "successful-consumption"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Repeatable inventory grant with auto-consume.",
+          "proposed": "Repeatable inventory grant with auto-consume."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "coins_1000",
+            "verseKey": "coins_1000",
+            "apiStem": "Item1000Coins",
+            "metadataStem": "Item1000Coins",
+            "entitlementStem": "coins_1000",
+            "priceStem": "item_1000_coins",
+            "offerStem": "item_1000_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item1000Coins",
+              "metadata": "ManagedEntitlementInfo.Item1000Coins",
+              "entitlement": "Entitlements.coins_1000_entitlement",
+              "price": "ManagedTransactionPrices.item_1000_coins_price",
+              "offer": "ManagedOffers.item_1000_coins_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "coins_1000",
+            "verseKey": "coins_1000",
+            "apiStem": "Item1000Coins",
+            "metadataStem": "Item1000Coins",
+            "entitlementStem": "coins_1000",
+            "priceStem": "item_1000_coins",
+            "offerStem": "item_1000_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item1000Coins",
+              "metadata": "ManagedEntitlementInfo.Item1000Coins",
+              "entitlement": "Entitlements.coins_1000_entitlement",
+              "price": "ManagedTransactionPrices.item_1000_coins_price",
+              "offer": "ManagedOffers.item_1000_coins_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem1000CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem1000CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.coins_5000",
+        "proposedId": "coins_5000",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "🤑 5000 Coins",
+          "proposed": "🤑 5000 Coins"
+        },
+        "description": {
+          "legacy": "🤑 5000 Coins",
+          "proposed": "🤑 5000 Coins"
+        },
+        "shortDescription": {
+          "legacy": "🤑 5000 Coins",
+          "proposed": "🤑 5000 Coins"
+        },
+        "itemType": {
+          "legacy": "consumable",
+          "proposed": "consumable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "autoConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "priceVBucks": {
+          "legacy": 1000,
+          "proposed": 1000
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.item_5000_coins_Icon",
+          "proposed": "EntitlementIcons.item_5000_coins_Icon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Add currency after successful consumed event.",
+          "proposed": "Add currency after successful consumed event."
+        },
+        "consequenceBoundary": {
+          "legacy": "successful-consumption",
+          "proposed": "successful-consumption"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Repeatable inventory grant with auto-consume.",
+          "proposed": "Repeatable inventory grant with auto-consume."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "coins_5000",
+            "verseKey": "coins_5000",
+            "apiStem": "Item5000Coins",
+            "metadataStem": "Item5000Coins",
+            "entitlementStem": "coins_5000",
+            "priceStem": "item_5000_coins",
+            "offerStem": "item_5000_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item5000Coins",
+              "metadata": "ManagedEntitlementInfo.Item5000Coins",
+              "entitlement": "Entitlements.coins_5000_entitlement",
+              "price": "ManagedTransactionPrices.item_5000_coins_price",
+              "offer": "ManagedOffers.item_5000_coins_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "coins_5000",
+            "verseKey": "coins_5000",
+            "apiStem": "Item5000Coins",
+            "metadataStem": "Item5000Coins",
+            "entitlementStem": "coins_5000",
+            "priceStem": "item_5000_coins",
+            "offerStem": "item_5000_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item5000Coins",
+              "metadata": "ManagedEntitlementInfo.Item5000Coins",
+              "entitlement": "Entitlements.coins_5000_entitlement",
+              "price": "ManagedTransactionPrices.item_5000_coins_price",
+              "offer": "ManagedOffers.item_5000_coins_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem5000CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem5000CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.coins_10000",
+        "proposedId": "coins_10000",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "🤑 10000 Coins",
+          "proposed": "🤑 10000 Coins"
+        },
+        "description": {
+          "legacy": "🤑 10000 Coins",
+          "proposed": "🤑 10000 Coins"
+        },
+        "shortDescription": {
+          "legacy": "🤑 10000 Coins",
+          "proposed": "🤑 10000 Coins"
+        },
+        "itemType": {
+          "legacy": "consumable",
+          "proposed": "consumable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "autoConsume": {
+          "legacy": true,
+          "proposed": true
+        },
+        "priceVBucks": {
+          "legacy": 1500,
+          "proposed": 1500
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.item_10000_coins_Icon",
+          "proposed": "EntitlementIcons.item_10000_coins_Icon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Add currency after successful consumed event.",
+          "proposed": "Add currency after successful consumed event."
+        },
+        "consequenceBoundary": {
+          "legacy": "successful-consumption",
+          "proposed": "successful-consumption"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Repeatable inventory grant with auto-consume.",
+          "proposed": "Repeatable inventory grant with auto-consume."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "coins_10000",
+            "verseKey": "coins_10000",
+            "apiStem": "Item10000Coins",
+            "metadataStem": "Item10000Coins",
+            "entitlementStem": "coins_10000",
+            "priceStem": "item_10000_coins",
+            "offerStem": "item_10000_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item10000Coins",
+              "metadata": "ManagedEntitlementInfo.Item10000Coins",
+              "entitlement": "Entitlements.coins_10000_entitlement",
+              "price": "ManagedTransactionPrices.item_10000_coins_price",
+              "offer": "ManagedOffers.item_10000_coins_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "coins_10000",
+            "verseKey": "coins_10000",
+            "apiStem": "Item10000Coins",
+            "metadataStem": "Item10000Coins",
+            "entitlementStem": "coins_10000",
+            "priceStem": "item_10000_coins",
+            "offerStem": "item_10000_coins",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.Item10000Coins",
+              "metadata": "ManagedEntitlementInfo.Item10000Coins",
+              "entitlement": "Entitlements.coins_10000_entitlement",
+              "price": "ManagedTransactionPrices.item_10000_coins_price",
+              "offer": "ManagedOffers.item_10000_coins_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem10000CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitItem10000CoinsConsumedEvent",
+              "mode": "persistent-consumed-event"
+            },
+            "externalState": {
+              "description": "Currency balance is updated after successful consumed event.",
+              "mode": "event-driven"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.ent-c64e6ca8-c1d8-4fe4-bfc4-923e81e1aad7",
+        "proposedId": "ent-c64e6ca8-c1d8-4fe4-bfc4-923e81e1aad7",
+        "kind": "entitlement",
+        "status": "confirmed",
+        "name": {
+          "legacy": "Durable Entitlement",
+          "proposed": "Durable Entitlement"
+        },
+        "description": {
+          "legacy": "Grants a persistent entitlement defined by the game integration.",
+          "proposed": "Grants a persistent entitlement defined by the game integration."
+        },
+        "shortDescription": {
+          "legacy": "A persistent entitlement for this island.",
+          "proposed": "A persistent entitlement for this island."
+        },
+        "itemType": {
+          "legacy": "durable",
+          "proposed": "durable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "autoConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "priceVBucks": {
+          "legacy": 100,
+          "proposed": 100
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "EntitlementIcons.UTM_PlaceholderIcon",
+          "proposed": "EntitlementIcons.UTM_PlaceholderIcon"
+        },
+        "gameplayConsequence": {
+          "legacy": "Maintain gameplay ownership mirror from authoritative entitlement events.",
+          "proposed": "Maintain gameplay ownership mirror from authoritative entitlement events."
+        },
+        "consequenceBoundary": {
+          "legacy": "grant",
+          "proposed": "grant"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Durable ownership is capped at one.",
+          "proposed": "Durable ownership is capped at one."
+        },
+        "relationships": {
+          "legacy": "No bundle or alternate relationship.",
+          "proposed": "No bundle or alternate relationship."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "entitlement",
+            "stableId": "ent-c64e6ca8-c1d8-4fe4-bfc4-923e81e1aad7",
+            "verseKey": "durable_entitlement",
+            "apiStem": "DurableEntitlement",
+            "metadataStem": "DurableEntitlement",
+            "entitlementStem": "durable_entitlement",
+            "priceStem": "durable_entitlement",
+            "offerStem": "durable_entitlement",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.DurableEntitlement",
+              "metadata": "ManagedEntitlementInfo.DurableEntitlement",
+              "entitlement": "Entitlements.durable_entitlement_entitlement",
+              "price": "ManagedTransactionPrices.durable_entitlement_price",
+              "offer": "ManagedOffers.durable_entitlement_offer"
+            }
+          },
+          "proposed": {
+            "kind": "entitlement",
+            "stableId": "ent-c64e6ca8-c1d8-4fe4-bfc4-923e81e1aad7",
+            "verseKey": "durable_entitlement",
+            "apiStem": "DurableEntitlement",
+            "metadataStem": "DurableEntitlement",
+            "entitlementStem": "durable_entitlement",
+            "priceStem": "durable_entitlement",
+            "offerStem": "durable_entitlement",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.DurableEntitlement",
+              "metadata": "ManagedEntitlementInfo.DurableEntitlement",
+              "entitlement": "Entitlements.durable_entitlement_entitlement",
+              "price": "ManagedTransactionPrices.durable_entitlement_price",
+              "offer": "ManagedOffers.durable_entitlement_offer"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitDurableEntitlementGrantedEvent and AwaitDurableEntitlementRemovedEvent",
+              "mode": "persistent-granted-and-removed-events"
+            },
+            "externalState": {
+              "description": "Gameplay ownership mirror is updated from authoritative entitlement events.",
+              "mode": "mirrored"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "ReconcilePlayerEntitlements",
+              "mode": "reconciliation"
+            },
+            "liveChange": {
+              "source": "AwaitDurableEntitlementGrantedEvent and AwaitDurableEntitlementRemovedEvent",
+              "mode": "persistent-granted-and-removed-events"
+            },
+            "externalState": {
+              "description": "Gameplay ownership mirror is updated from authoritative entitlement events.",
+              "mode": "mirrored"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.coin_shop",
+        "proposedId": "coin_shop",
+        "kind": "storefront",
+        "status": "confirmed",
+        "name": {
+          "legacy": "Coin Shop",
+          "proposed": "Coin Shop"
+        },
+        "description": {
+          "legacy": "Coin Shop",
+          "proposed": "Coin Shop"
+        },
+        "shortDescription": {
+          "legacy": "Coin Shop",
+          "proposed": "Coin Shop"
+        },
+        "itemType": {
+          "legacy": "durable",
+          "proposed": "durable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "autoConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "priceVBucks": {
+          "legacy": 0,
+          "proposed": 0
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "none",
+          "proposed": "none"
+        },
+        "gameplayConsequence": {
+          "legacy": "Storefront composition only.",
+          "proposed": "Storefront composition only."
+        },
+        "consequenceBoundary": {
+          "legacy": "other",
+          "proposed": "other"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Not applicable.",
+          "proposed": "Not applicable."
+        },
+        "relationships": {
+          "legacy": "References the exact configured offers in order.",
+          "proposed": "References the exact configured offers in order."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "storefront",
+            "stableId": "coin_shop",
+            "verseKey": "coin_shop",
+            "apiStem": "CoinShop",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.CoinShop",
+              "title": "managed_transactions_device.CoinShopTitle",
+              "show": "managed_transactions_device.ShowCoinShopOffers",
+              "open": "managed_transactions_device.OpenCoinShop"
+            }
+          },
+          "proposed": {
+            "kind": "storefront",
+            "stableId": "coin_shop",
+            "verseKey": "coin_shop",
+            "apiStem": "CoinShop",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.CoinShop",
+              "title": "managed_transactions_device.CoinShopTitle",
+              "show": "managed_transactions_device.ShowCoinShopOffers",
+              "open": "managed_transactions_device.OpenCoinShop"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "none",
+              "mode": "none"
+            },
+            "liveChange": {
+              "source": "none",
+              "mode": "none"
+            },
+            "externalState": {
+              "description": "No external gameplay state.",
+              "mode": "none"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "none",
+              "mode": "none"
+            },
+            "liveChange": {
+              "source": "none",
+              "mode": "none"
+            },
+            "externalState": {
+              "description": "No external gameplay state.",
+              "mode": "none"
+            }
+          }
+        }
+      },
+      {
+        "legacySourceIdentity": "FlashlightTag01.not_enough_currency",
+        "proposedId": "not_enough_currency",
+        "kind": "storefront",
+        "status": "confirmed",
+        "name": {
+          "legacy": "Not Enough Currency",
+          "proposed": "Not Enough Currency"
+        },
+        "description": {
+          "legacy": "Not Enough Currency",
+          "proposed": "Not Enough Currency"
+        },
+        "shortDescription": {
+          "legacy": "Not Enough Currency",
+          "proposed": "Not Enough Currency"
+        },
+        "itemType": {
+          "legacy": "durable",
+          "proposed": "durable"
+        },
+        "maxCount": {
+          "legacy": 1,
+          "proposed": 1
+        },
+        "immediateConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "autoConsume": {
+          "legacy": false,
+          "proposed": false
+        },
+        "priceVBucks": {
+          "legacy": 0,
+          "proposed": 0
+        },
+        "restrictions": {
+          "legacy": null,
+          "proposed": null
+        },
+        "iconSource": {
+          "legacy": "none",
+          "proposed": "none"
+        },
+        "gameplayConsequence": {
+          "legacy": "Storefront composition only.",
+          "proposed": "Storefront composition only."
+        },
+        "consequenceBoundary": {
+          "legacy": "other",
+          "proposed": "other"
+        },
+        "repeatedPurchaseBehavior": {
+          "legacy": "Not applicable.",
+          "proposed": "Not applicable."
+        },
+        "relationships": {
+          "legacy": "References the exact configured offers in order.",
+          "proposed": "References the exact configured offers in order."
+        },
+        "publicIdentity": {
+          "legacy": {
+            "kind": "storefront",
+            "stableId": "not_enough_currency",
+            "verseKey": "not_enough_currency",
+            "apiStem": "NotEnoughCurrency",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.NotEnoughCurrency",
+              "title": "managed_transactions_device.NotEnoughCurrencyTitle",
+              "show": "managed_transactions_device.ShowNotEnoughCurrencyOffers",
+              "open": "managed_transactions_device.OpenNotEnoughCurrency"
+            }
+          },
+          "proposed": {
+            "kind": "storefront",
+            "stableId": "not_enough_currency",
+            "verseKey": "not_enough_currency",
+            "apiStem": "NotEnoughCurrency",
+            "modules": {
+              "info": "ManagedEntitlementInfo",
+              "entitlements": "Entitlements",
+              "prices": "ManagedTransactionPrices",
+              "offers": "ManagedOffers",
+              "device": "managed_transactions_device",
+              "targetFile": "managed_transactions.verse"
+            },
+            "paths": {
+              "api": "managed_transactions_device.NotEnoughCurrency",
+              "title": "managed_transactions_device.NotEnoughCurrencyTitle",
+              "show": "managed_transactions_device.ShowNotEnoughCurrencyOffers",
+              "open": "managed_transactions_device.OpenNotEnoughCurrency"
+            }
+          }
+        },
+        "runtimePropagation": {
+          "legacy": {
+            "initialState": {
+              "source": "none",
+              "mode": "none"
+            },
+            "liveChange": {
+              "source": "none",
+              "mode": "none"
+            },
+            "externalState": {
+              "description": "No external gameplay state.",
+              "mode": "none"
+            }
+          },
+          "proposed": {
+            "initialState": {
+              "source": "none",
+              "mode": "none"
+            },
+            "liveChange": {
+              "source": "none",
+              "mode": "none"
+            },
+            "externalState": {
+              "description": "No external gameplay state.",
+              "mode": "none"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

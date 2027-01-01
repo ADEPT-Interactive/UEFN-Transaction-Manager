@@ -1,0 +1,11 @@
+# Private Rust candidates must match the reviewed source bytes under both
+# Windows Git and Linux Git. Preserve the existing mixed line endings exactly.
+# More specific LF requirements remain in next/.gitattributes.
+/next/** -text
+/.github/workflows/utm5-offline.yml -text
+/LICENSE -text
+/public/uem-mark.svg -text
+/electron/assets/uem-icon.ico binary
+/electron/assets/adept-insignia.png binary
+/scripts/utm5-release/** text eol=lf
+/docs/assets/utm5/*.png binary

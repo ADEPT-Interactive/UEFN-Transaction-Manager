@@ -1,0 +1,15 @@
+name: UTM 5 manual release checks
+on:
+  push:
+    branches:
+      - release/utm-5-manual
+permissions:
+  contents: read
+concurrency:
+  group: utm5-manual-release-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    uses: ./.github/workflows/utm5-offline.yml
+    with:
+      descriptor_sha256: 'ab4ab64107ab725242fb028034092172f4a041bf95ca61bb941416300b4e77e7'

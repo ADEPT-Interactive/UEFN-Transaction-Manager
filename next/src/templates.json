@@ -1,0 +1,133 @@
+[
+  {
+    "key": "durable",
+    "title": "Permanent unlock",
+    "example": "VIP Pass",
+    "summary": "Owned once and restored when a player returns.",
+    "offer": {
+      "autoConsume": false,
+      "description": "Grants a persistent entitlement defined by the game integration.",
+      "flags": {
+        "consequentialToGameplay": false,
+        "paidArea": false,
+        "paidRandomItem": false,
+        "paidRandomItemOdds": ""
+      },
+      "itemType": "durable",
+      "maxCount": 1,
+      "name": "Durable Entitlement",
+      "priceVBucks": 100,
+      "shortDescription": "A persistent entitlement for this island.",
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateSuccessTriggerBinding": true,
+        "generateTriggerBinding": true
+      }
+    }
+  },
+  {
+    "key": "consumable",
+    "title": "Consumable stack",
+    "example": "Health Potion Pack",
+    "summary": "Players can hold up to ten. Your game decides when to consume one.",
+    "offer": {
+      "autoConsume": false,
+      "description": "Provides a consumable entitlement whose use is handled by the game integration.",
+      "flags": {
+        "consequentialToGameplay": false,
+        "paidArea": false,
+        "paidRandomItem": false,
+        "paidRandomItemOdds": ""
+      },
+      "itemType": "consumable",
+      "maxCount": 10,
+      "name": "Consumable Entitlement",
+      "priceVBucks": 100,
+      "shortDescription": "A repeatable entitlement for this island.",
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateSuccessTriggerBinding": true,
+        "generateTriggerBinding": true
+      }
+    }
+  },
+  {
+    "key": "timed",
+    "title": "Timed access",
+    "example": "30-Day VIP Access",
+    "summary": "Tell players how long it lasts. Your game must enforce the time limit.",
+    "offer": {
+      "autoConsume": false,
+      "description": "Grants a time-limited entitlement defined by the game integration.",
+      "durationDescription": "Define the player-facing duration in the game integration.",
+      "flags": {
+        "consequentialToGameplay": false,
+        "paidArea": false,
+        "paidRandomItem": false,
+        "paidRandomItemOdds": ""
+      },
+      "itemType": "durable",
+      "maxCount": 1,
+      "name": "Time-Limited Entitlement",
+      "priceVBucks": 100,
+      "shortDescription": "An entitlement available for a defined duration.",
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateSuccessTriggerBinding": true,
+        "generateTriggerBinding": true
+      }
+    }
+  },
+  {
+    "key": "random",
+    "title": "Paid random item",
+    "example": "Mystery Crate",
+    "summary": "One at a time. State the actual odds for every possible outcome.",
+    "offer": {
+      "autoConsume": false,
+      "description": "Provides a paid random item with outcomes disclosed to players.",
+      "flags": {
+        "consequentialToGameplay": false,
+        "paidArea": false,
+        "paidRandomItem": true,
+        "paidRandomItemOdds": ""
+      },
+      "itemType": "consumable",
+      "maxCount": 1,
+      "name": "Paid Random Item",
+      "priceVBucks": 100,
+      "shortDescription": "A paid entitlement with randomized outcomes.",
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateSuccessTriggerBinding": true,
+        "generateTriggerBinding": true
+      }
+    }
+  },
+  {
+    "key": "access",
+    "title": "Paid area",
+    "example": "VIP Area Pass",
+    "summary": "Marks access to a paid area. Your game controls the gate.",
+    "offer": {
+      "autoConsume": false,
+      "description": "Grants access to an area or feature defined by the game integration.",
+      "flags": {
+        "consequentialToGameplay": false,
+        "paidArea": true,
+        "paidRandomItem": false,
+        "paidRandomItemOdds": ""
+      },
+      "itemType": "durable",
+      "maxCount": 1,
+      "name": "Access Entitlement",
+      "priceVBucks": 100,
+      "shortDescription": "An entitlement associated with restricted access.",
+      "triggers": {
+        "generateButtonBinding": false,
+        "generateSuccessTriggerBinding": true,
+        "generateTriggerBinding": true
+      }
+    }
+  }
+]

@@ -2,15 +2,27 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { S3Client, PutObjectCommand, CopyObjectCommand, DeleteObjectsCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
-import { pruneUpdates, releaseObjectNames } from './update-retention.mjs';
+import { S3Client, GetObjectCommand, PutObjectCommand, CopyObjectCommand, DeleteObjectsCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
+import { checkPromotionOrigin, pruneUpdates, readUpdatePair, releaseObjectNames, bridgeFullDownload, assertBridgeBlockmapAbsent } from './update-retention.mjs';
+import { assertLegacyVersion } from './legacy-release-guard.mjs';
 
 const DEFAULT_BUCKET = 'adept-software-updates';
 const DEFAULT_PREFIX = 'uem/stable';
 const DEFAULT_PUBLIC_URL = 'https://updates.adeptinteractive.net/';
+const testRun = /^uem\/test\/[A-Za-z0-9_-]+\/?$/;
+
+function assertChannel(args) {
+  if (args.prefix === DEFAULT_PREFIX && args.bucket === DEFAULT_BUCKET) {
+    assertLegacyVersion(args.version);
+  } else if (!testRun.test(args.prefix)) {
+    throw new Error('Expected the legacy stable channel or an isolated test run.');
+  }
+  releaseObjectNames(args.version);
+}
 
 function usage() {
   console.error('Usage: node scripts/publish-updates.mjs <stage|verify|promote|prune|delete-prefix> --version <version> [options]\nprune previews deletions by default; --apply true executes the verified cleanup.');
+  console.error('Stable writes require --source-revision <commit>. Promotion also requires --github-installer-url and --github-portable-url for that tag.');
   process.exit(2);
 }
 
@@ -18,10 +30,14 @@ function parseArgs(argv) {
   const [command, ...rest] = argv;
   if (!command || !['stage', 'verify', 'promote', 'prune', 'delete-prefix'].includes(command)) usage();
   const args = { command, bucket: DEFAULT_BUCKET, prefix: DEFAULT_PREFIX, publicUrl: DEFAULT_PUBLIC_URL, releaseDirectory: 'release' };
+  const seen = new Set();
   for (let index = 0; index < rest.length; index += 1) {
     const key = rest[index];
     if (!key.startsWith('--') || index + 1 >= rest.length) usage();
     const name = key.slice(2).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    if (!['version', 'bucket', 'prefix', 'publicUrl', 'releaseDirectory', 'githubInstallerUrl',
+          'githubPortableUrl', 'sourceRevision', 'apply'].includes(name) || seen.has(name)) usage();
+    seen.add(name);
     args[name] = rest[++index];
   }
   if (!args.version && command !== 'delete-prefix') usage();
@@ -65,14 +81,14 @@ async function releaseFiles(args) {
     { local: path.join(root, portableName), name: portableName, type: 'application/zip', cache: 'public, max-age=31536000, immutable' },
     { local: path.join(root, 'portable-latest.json'), name: `manifests/${portableManifestName}`, type: 'application/json; charset=utf-8', cache: 'public, max-age=31536000, immutable' },
   ];
-  for (const entry of entries) entry.body = await fs.readFile(entry.local);
-  return entries;
+  const allowed = new Set(releaseObjectNames(args.version));
+  const selected = entries.filter(entry => allowed.has(entry.name));
+  for (const entry of selected) entry.body = await fs.readFile(entry.local);
+  return selected;
 }
 
 async function remoteVersionedFiles(args) {
-  const installerName = `UEFN-Transaction-Manager-Setup-${args.version}.exe`;
-  const portableName = `UEFN-Transaction-Manager-${args.version}-Portable.zip`;
-  const names = [installerName, `${installerName}.blockmap`, `manifests/${args.version}.yml`, portableName, `manifests/portable-${args.version}.json`];
+  const names = releaseObjectNames(args.version);
   const entries = [];
   for (const name of names) {
     const response = await fetch(publicObjectUrl(args.publicUrl, objectKey(args.prefix, name)));
@@ -84,11 +100,81 @@ async function remoteVersionedFiles(args) {
 
 function sha256(body) { return crypto.createHash('sha256').update(body).digest('hex'); }
 
-async function putVersioned(s3, args, entries) {
+// Run this before the first write, even when invoked as a module. The public
+// CDN may be serving a valid pair from the wrong commit or release.
+export function validateVersioned(args, entries) {
+  assertChannel(args);
+  const names = releaseObjectNames(args.version);
+  const byName = new Map(entries.map(entry => [entry.name, entry.body]));
+  if (entries.length !== names.length || names.some(name => !Buffer.isBuffer(byName.get(name)) || !byName.get(name).length)) {
+    throw new Error(`Expected exactly ${bridgeFullDownload(args.version) ? 'four' : 'five'} non-empty versioned UTM artifacts.`);
+  }
+  const installer = byName.get(`UEFN-Transaction-Manager-Setup-${args.version}.exe`);
+  const yml = byName.get(`manifests/${args.version}.yml`);
+  const archive = byName.get(`UEFN-Transaction-Manager-${args.version}-Portable.zip`);
+  const json = byName.get(`manifests/portable-${args.version}.json`);
+  const feeds = { 'latest.yml': yml, 'portable-latest.json': json };
+  const { installed, portable } = readUpdatePair(args.version, feeds);
+  const digest = crypto.createHash('sha512').update(installer).digest('base64');
+  if (installed.sha512 !== digest || installed.files[0].sha512 !== digest || installed.files[0].size !== installer.length) {
+    throw new Error('Installed update SHA-512 or size does not match the versioned installer.');
+  }
+  if (portable.sha256 !== sha256(archive) || portable.size !== archive.length) {
+    throw new Error('Portable update SHA-256 or size does not match the versioned archive.');
+  }
+  if (typeof portable.sourceRevision !== 'string' || !/^[0-9a-f]{40}$/.test(portable.sourceRevision) ||
+      (args.sourceRevision !== undefined && portable.sourceRevision !== args.sourceRevision)) {
+    throw new Error('The portable source revision does not match the release.');
+  }
+  return feeds;
+}
+
+// Match the committed origin bytes before resuming an interrupted stage. A
+// cached public response or a multipart ETag cannot prove object identity.
+async function alreadyStaged(s3, args, entry) {
+  const key = objectKey(args.prefix, entry.name);
+  let existing;
+  try {
+    existing = await s3.send(new GetObjectCommand({ Bucket: args.bucket, Key: key }));
+  } catch (error) {
+    if (error?.name === 'NoSuchKey' && error.$metadata?.httpStatusCode === 404) return false;
+    throw error;
+  }
+  const conflict = () => new Error(`Refusing to replace a different immutable update object: ${key}`);
+  try {
+    if (existing.ContentLength !== entry.body.length || existing.ContentType !== entry.type ||
+        existing.CacheControl !== entry.cache) throw conflict();
+    let pos = 0;
+    for await (const chunk of existing.Body) {
+      const end = pos + chunk.length;
+      if (end > entry.body.length || !entry.body.subarray(pos, end).equals(chunk)) throw conflict();
+      pos = end;
+    }
+    if (pos !== entry.body.length) throw conflict();
+    return true;
+  } finally {
+    existing.Body?.destroy?.();
+  }
+}
+
+export async function putVersioned(s3, args, entries, {log=console.log} = {}) {
+  validateVersioned(args, entries);
+  s3 ??= client();
+  await assertBridgeBlockmapAbsent(s3, args);
+  const pending = [];
   for (const entry of entries) {
+    if (!(await alreadyStaged(s3, args, entry))) pending.push(entry);
+  }
+  for (const entry of pending) {
     const key = objectKey(args.prefix, entry.name);
-    await s3.send(new PutObjectCommand({ Bucket: args.bucket, Key: key, Body: entry.body, ContentType: entry.type, CacheControl: entry.cache }));
-    console.log(`Uploaded immutable object ${key} (${entry.body.length} bytes, sha256 ${sha256(entry.body)})`);
+    try {
+      await s3.send(new PutObjectCommand({ Bucket: args.bucket, Key: key, Body: entry.body,
+        ContentType: entry.type, CacheControl: entry.cache, IfNoneMatch: '*' }));
+    } catch (error) {
+      if (error?.$metadata?.httpStatusCode !== 412 || !(await alreadyStaged(s3, args, entry))) throw error;
+      continue;
+    }
+    log(`Uploaded immutable object ${key} (${entry.body.length} bytes, sha256 ${sha256(entry.body)})`);
   }
 }
 
@@ -122,35 +208,36 @@ async function verifyUnknown(publicUrl, prefix) {
 }
 
 async function verifyVersioned(args, entries) {
-  const results = [];
+  const feeds = validateVersioned(args, entries);
   for (const entry of entries) {
     const url = publicObjectUrl(args.publicUrl, objectKey(args.prefix, entry.name));
-    results.push(await verifyPublicObject(url, entry.body, entry.name, { range: entry.name.endsWith('.exe') }));
+    await verifyPublicObject(url, entry.body, entry.name, { range: entry.name.endsWith('.exe') });
   }
-  const manifest = entries.find(entry => entry.name.startsWith('manifests/'));
-  const manifestText = manifest.body.toString('utf8');
-  const installer = entries.find(entry => entry.name.endsWith('.exe'));
-  if (!manifestText.includes(installer.name)) throw new Error('Immutable manifest does not reference the versioned installer.');
-  if (!manifestText.includes('version: ' + args.version)) throw new Error('Immutable manifest does not declare the requested version.');
-  const portableManifest = entries.find(entry => entry.name === `manifests/portable-${args.version}.json`);
-  const portableArchive = entries.find(entry => entry.name === `UEFN-Transaction-Manager-${args.version}-Portable.zip`);
-  if (!portableManifest || !portableArchive) throw new Error('Portable update objects are missing from the staged release.');
-  const portableText = JSON.parse(portableManifest.body.toString('utf8'));
-  if (portableText.version !== args.version || portableText.filename !== portableArchive.name || portableText.sha256 !== sha256(portableArchive.body) || portableText.size !== portableArchive.body.length) throw new Error('Portable update metadata does not match its immutable archive.');
   await verifyUnknown(args.publicUrl, args.prefix);
-  return results;
+  if (bridgeFullDownload(args.version)) {
+    const blockmap = `UEFN-Transaction-Manager-Setup-${args.version}.exe.blockmap`;
+    const response = await fetch(publicObjectUrl(args.publicUrl, objectKey(args.prefix, blockmap)), { method: 'HEAD', redirect: 'manual', cache: 'no-store' });
+    if (response.status !== 404) throw new Error('Compatibility bridge requires a missing differential blockmap before promotion.');
+  }
+  return feeds;
 }
 
-export async function promote(args, entries, s3 = client()) {
-  await verifyVersioned(args, entries);
-  const installer = entries.find(entry => entry.name.endsWith('.exe'));
-  if (args.githubInstallerUrl) {
-    const githubResponse = await fetch(args.githubInstallerUrl);
-    if (githubResponse.status !== 200) throw new Error(`GitHub human installer returned ${githubResponse.status}.`);
-    const githubBody = Buffer.from(await githubResponse.arrayBuffer());
-    if (sha256(githubBody) !== sha256(installer.body)) throw new Error('GitHub human installer bytes do not match the staged R2 installer.');
-    console.log(`Verified GitHub human installer byte identity: sha256 ${sha256(githubBody)}`);
+export async function promote(args, entries, s3) {
+  assertChannel(args);
+  if (args.prefix === DEFAULT_PREFIX && (!args.githubInstallerUrl || !args.githubPortableUrl || !args.sourceRevision)) {
+    throw new Error('Stable promotion requires both tagged downloads and the source revision.');
   }
+  const feeds = await verifyVersioned(args, entries);
+  for (const [label, url, ext] of [['installer', args.githubInstallerUrl, '.exe'], ['portable', args.githubPortableUrl, '.zip']]) {
+    if (!url) continue;
+    const asset = entries.find(entry => entry.name.endsWith(ext));
+    const response = await fetch(url);
+    if (response.status !== 200) throw new Error(`GitHub human ${label} returned ${response.status}.`);
+    if (sha256(Buffer.from(await response.arrayBuffer())) !== sha256(asset.body)) throw new Error(`GitHub ${label} does not match the staged bytes.`);
+    console.log(`Verified GitHub human ${label} byte identity: sha256 ${sha256(asset.body)}`);
+  }
+  s3 ??= client();
+  if (args.prefix === DEFAULT_PREFIX) await checkPromotionOrigin(s3, args, feeds);
   const sourceKey = objectKey(args.prefix, `manifests/${args.version}.yml`);
   const portableSourceKey = objectKey(args.prefix, `manifests/portable-${args.version}.json`);
   const latestKey = objectKey(args.prefix, 'latest.yml');
@@ -173,29 +260,34 @@ export async function promote(args, entries, s3 = client()) {
     CacheControl: 'no-store, no-cache, must-revalidate',
   }));
   console.log(`Promoted ${portableSourceKey} to ${portableLatestKey} as the final mutable publication step.`);
-  const latest = await verifyPublicObject(publicObjectUrl(args.publicUrl, latestKey), entries.find(entry => entry.name.startsWith('manifests/')).body, 'latest.yml');
+  const latest = await verifyPublicObject(publicObjectUrl(args.publicUrl, latestKey), feeds['latest.yml'], 'latest.yml');
   const cacheControl = latest.head.headers.get('cache-control') ?? '';
   if (!/no-store|no-cache|must-revalidate/i.test(cacheControl)) throw new Error(`latest.yml is missing no-cache policy: ${cacheControl}`);
   console.log(`Verified latest.yml mutable cache policy: ${cacheControl}`);
-  const portableLatest = await verifyPublicObject(publicObjectUrl(args.publicUrl, portableLatestKey), entries.find(entry => entry.name === `manifests/portable-${args.version}.json`).body, 'portable-latest.json');
+  const portableLatest = await verifyPublicObject(publicObjectUrl(args.publicUrl, portableLatestKey), feeds['portable-latest.json'], 'portable-latest.json');
   const portableCacheControl = portableLatest.head.headers.get('cache-control') ?? '';
   if (!/no-store|no-cache|must-revalidate/i.test(portableCacheControl)) throw new Error(`portable-latest.json is missing no-cache policy: ${portableCacheControl}`);
   console.log(`Verified portable-latest.json mutable cache policy: ${portableCacheControl}`);
-  await pruneUpdates(s3, args, {
-    'latest.yml': entries.find(entry => entry.name === `manifests/${args.version}.yml`).body,
-    'portable-latest.json': entries.find(entry => entry.name === `manifests/portable-${args.version}.json`).body,
-  }, { dryRun: false });
+  if (args.prefix === DEFAULT_PREFIX) await pruneUpdates(s3, args, feeds, { dryRun: false });
 }
 
-async function deletePrefix(args) {
-  if (!args.prefix.startsWith('uem/test/')) throw new Error('delete-prefix is restricted to uem/test/<unique-run-id>/ prefixes.');
-  const s3 = client();
+export async function deletePrefix(args, s3) {
+  if (!testRun.test(args.prefix)) throw new Error('delete-prefix is restricted to uem/test/<unique-run-id>/ prefixes.');
+  const boundary = args.prefix.replace(/\/?$/, '/');
+  s3 ??= client();
   let continuationToken;
+  const seen = new Set();
   do {
-    const listed = await s3.send(new ListObjectsV2Command({ Bucket: args.bucket, Prefix: args.prefix, ContinuationToken: continuationToken }));
-    const objects = (listed.Contents ?? []).filter(object => object.Key).map(object => ({ Key: object.Key }));
+    const listed = await s3.send(new ListObjectsV2Command({ Bucket: args.bucket, Prefix: boundary, ContinuationToken: continuationToken }));
+    if (listed.IsTruncated && (!listed.NextContinuationToken || seen.has(listed.NextContinuationToken))) {
+      throw new Error('Incomplete test cleanup listing.');
+    }
+    seen.add(listed.NextContinuationToken);
+    const objects = (listed.Contents ?? []).map(object => ({ Key: object.Key }));
+    if (objects.some(object => !object.Key?.startsWith(boundary))) throw new Error('Test cleanup crossed its run boundary.');
     if (objects.length > 0) {
-      await s3.send(new DeleteObjectsCommand({ Bucket: args.bucket, Delete: { Objects: objects, Quiet: true } }));
+      const deleted = await s3.send(new DeleteObjectsCommand({ Bucket: args.bucket, Delete: { Objects: objects, Quiet: true } }));
+      if (deleted.Errors?.length) throw new Error('Test cleanup did not delete every requested object.');
       console.log(`Deleted ${objects.length} test objects under ${args.prefix}.`);
     }
     continuationToken = listed.IsTruncated ? listed.NextContinuationToken : undefined;
@@ -206,20 +298,19 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.command === 'delete-prefix') await deletePrefix(args);
   else {
+    assertChannel(args);
+    if (args.command === 'stage' && args.prefix === DEFAULT_PREFIX && !args.sourceRevision) usage();
     const entries = args.command === 'stage' ? await releaseFiles(args) : await remoteVersionedFiles(args);
     if (args.command === 'stage') {
-      await putVersioned(client(), args, entries);
+      await putVersioned(null, args, entries);
       await verifyVersioned(args, entries);
     } else if (args.command === 'verify') {
       await verifyVersioned(args, entries);
     } else if (args.command === 'promote') {
       await promote(args, entries);
     } else if (args.command === 'prune') {
-      await verifyVersioned(args, entries);
-      await pruneUpdates(client(), args, {
-        'latest.yml': entries.find(entry => entry.name === `manifests/${args.version}.yml`).body,
-        'portable-latest.json': entries.find(entry => entry.name === `manifests/portable-${args.version}.json`).body,
-      }, { dryRun: args.apply !== 'true' });
+      const feeds = await verifyVersioned(args, entries);
+      await pruneUpdates(client(), args, feeds, { dryRun: args.apply !== 'true' });
     }
   }
 }

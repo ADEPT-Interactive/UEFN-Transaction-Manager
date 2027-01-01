@@ -1,0 +1,1522 @@
+# managed_transactions.verse
+# Generated and managed by ADEPT Interactive UEFN Transaction Manager. Do not edit manually.
+# Configure through Transaction Manager and integrate from your own Verse using the generated public API; regeneration may replace this file.
+
+# UEFN_ENTITLEMENT_MANAGER_DATA_BEGIN
+# UEM_DATA eyJidW5kbGVzIjpbXSwiZW50aXRsZW1lbnRzIjpbeyJhdXRvQ29uc3VtZSI6ZmFsc2UsImRlc2NyaXB0aW9uIjoi8J+UpSBQZXJt
+# UEM_DATA YW5lbnQgVW5saW1pdGVkIEFjY2VzcyB0byBBbGwgUG93ZXJzXG7wn5KvIEFjY2VzcyB0byBhbGwgQ3VycmVudCBhbmQgRnV0dXJl
+# UEM_DATA IEhpZGVyL1NlZWtlciBQb3dlcnNcbuKtkCBFcXVpcCBQb3dlcnMgZm9yIFplcm8gR29sZCIsImR1cmF0aW9uRGVzY3JpcHRpb24i
+# UEM_DATA OiJQZXJtYW5lbnQ7IG5vIGV4cGlyYXRpb24uIiwiZmxhZ3MiOnsiY29uc2VxdWVudGlhbFRvR2FtZXBsYXkiOnRydWUsInBhaWRB
+# UEM_DATA cmVhIjpmYWxzZSwicGFpZFJhbmRvbUl0ZW0iOmZhbHNlLCJwYWlkUmFuZG9tSXRlbU9kZHMiOiIifSwiaWNvblRleHR1cmUiOiJF
+# UEM_DATA bnRpdGxlbWVudEljb25zLnByZW1pdW1fcG93ZXJfcGFzc19JY29uIiwiaWQiOiJwb3dlcl9wYXNzIiwiaXRlbVR5cGUiOiJkdXJh
+# UEM_DATA YmxlIiwibWF4Q291bnQiOjEsIm5hbWUiOiLirZAgUHJlbWl1bSBQb3dlciBQYXNzIiwicHJpY2VWQnVja3MiOjMwMCwicHVibGlj
+# UEM_DATA SWRlbnRpdHkiOnsiYXBpU3RlbSI6IlByZW1pdW1Qb3dlclBhc3MiLCJlbnRpdGxlbWVudFN0ZW0iOiJwb3dlcl9wYXNzIiwibWV0
+# UEM_DATA YWRhdGFTdGVtIjoiUHJlbWl1bVBvd2VyUGFzcyIsIm9mZmVyU3RlbSI6InByZW1pdW1fcG93ZXJfcGFzcyIsInByaWNlU3RlbSI6
+# UEM_DATA InByZW1pdW1fcG93ZXJfcGFzcyJ9LCJzaG9ydERlc2NyaXB0aW9uIjoi8J+UpSBVbmxvY2tzIFVubGltaXRlZCBVc2Ugb2YgQWxs
+# UEM_DATA IFBvd2VycyIsInRyaWdnZXJzIjp7ImdlbmVyYXRlQnV0dG9uQmluZGluZyI6ZmFsc2UsImdlbmVyYXRlU3VjY2Vzc1RyaWdnZXJC
+# UEM_DATA aW5kaW5nIjpmYWxzZSwiZ2VuZXJhdGVUcmlnZ2VyQmluZGluZyI6ZmFsc2V9LCJ2ZXJzZUtleSI6InBvd2VyX3Bhc3MifSx7ImFs
+# UEM_DATA dGVybmF0ZU9mZmVycyI6W10sImF1dG9Db25zdW1lIjpmYWxzZSwiZGVzY3JpcHRpb24iOiLwn5SlIExldHMgeW91IERvdWJsZSB5
+# UEM_DATA b3VyIENoYW5jZXMgb2YgQmVjb21pbmcgU2Vla2VyIiwiZmxhZ3MiOnsiY29uc2VxdWVudGlhbFRvR2FtZXBsYXkiOnRydWUsInBh
+# UEM_DATA aWRBcmVhIjpmYWxzZSwicGFpZFJhbmRvbUl0ZW0iOnRydWUsInBhaWRSYW5kb21JdGVtT2RkcyI6IiJ9LCJpY29uVGV4dHVyZSI6
+# UEM_DATA IkVudGl0bGVtZW50SWNvbnMuc2Vla2VyX3Bhc3NfSWNvbiIsImlkIjoic2Vla2VyX3Bhc3MiLCJpdGVtVHlwZSI6ImR1cmFibGUi
+# UEM_DATA LCJtYXhDb3VudCI6MSwibmFtZSI6IvCflKYgU2Vla2VyIFBhc3MiLCJwcmljZVZCdWNrcyI6MjAwLCJwdWJsaWNJZGVudGl0eSI6
+# UEM_DATA eyJhcGlTdGVtIjoiU2Vla2VyUGFzcyIsImVudGl0bGVtZW50U3RlbSI6InNlZWtlcl9wYXNzIiwibWV0YWRhdGFTdGVtIjoiU2Vl
+# UEM_DATA a2VyUGFzcyIsIm9mZmVyU3RlbSI6InNlZWtlcl9wYXNzIiwicHJpY2VTdGVtIjoic2Vla2VyX3Bhc3MifSwic2hvcnREZXNjcmlw
+# UEM_DATA dGlvbiI6IvCflKUgTGV0cyB5b3UgRG91YmxlIHlvdXIgQ2hhbmNlcyBvZiBCZWNvbWluZyBTZWVrZXIiLCJ0cmlnZ2VycyI6eyJn
+# UEM_DATA ZW5lcmF0ZUJ1dHRvbkJpbmRpbmciOmZhbHNlLCJnZW5lcmF0ZVN1Y2Nlc3NUcmlnZ2VyQmluZGluZyI6dHJ1ZSwiZ2VuZXJhdGVU
+# UEM_DATA cmlnZ2VyQmluZGluZyI6dHJ1ZX0sInZlcnNlS2V5Ijoic2Vla2VyX3Bhc3MifSx7ImF1dG9Db25zdW1lIjp0cnVlLCJkZXNjcmlw
+# UEM_DATA dGlvbiI6IvCfkrAgMTAwIENvaW5zIiwiZmxhZ3MiOnsiY29uc2VxdWVudGlhbFRvR2FtZXBsYXkiOnRydWUsInBhaWRBcmVhIjpm
+# UEM_DATA YWxzZSwicGFpZFJhbmRvbUl0ZW0iOmZhbHNlLCJwYWlkUmFuZG9tSXRlbU9kZHMiOiIifSwiaWNvblRleHR1cmUiOiJFbnRpdGxl
+# UEM_DATA bWVudEljb25zLml0ZW1fMTAwX2NvaW5zX0ljb24iLCJpZCI6ImNvaW5zXzEwMCIsIml0ZW1UeXBlIjoiY29uc3VtYWJsZSIsIm1h
+# UEM_DATA eENvdW50IjoxLCJuYW1lIjoi8J+SsCAxMDAgQ29pbnMiLCJwcmljZVZCdWNrcyI6NTAsInB1YmxpY0lkZW50aXR5Ijp7ImFwaVN0
+# UEM_DATA ZW0iOiJJdGVtMTAwQ29pbnMiLCJlbnRpdGxlbWVudFN0ZW0iOiJjb2luc18xMDAiLCJtZXRhZGF0YVN0ZW0iOiJJdGVtMTAwQ29p
+# UEM_DATA bnMiLCJvZmZlclN0ZW0iOiJpdGVtXzEwMF9jb2lucyIsInByaWNlU3RlbSI6Iml0ZW1fMTAwX2NvaW5zIn0sInNob3J0RGVzY3Jp
+# UEM_DATA cHRpb24iOiLwn5KwIDEwMCBDb2lucyIsInRyaWdnZXJzIjp7ImdlbmVyYXRlQnV0dG9uQmluZGluZyI6ZmFsc2UsImdlbmVyYXRl
+# UEM_DATA U3VjY2Vzc1RyaWdnZXJCaW5kaW5nIjpmYWxzZSwiZ2VuZXJhdGVUcmlnZ2VyQmluZGluZyI6ZmFsc2V9LCJ2ZXJzZUtleSI6ImNv
+# UEM_DATA aW5zXzEwMCJ9LHsiYXV0b0NvbnN1bWUiOnRydWUsImRlc2NyaXB0aW9uIjoi8J+SsCA1MDAgQ29pbnMiLCJmbGFncyI6eyJjb25z
+# UEM_DATA ZXF1ZW50aWFsVG9HYW1lcGxheSI6dHJ1ZSwicGFpZEFyZWEiOmZhbHNlLCJwYWlkUmFuZG9tSXRlbSI6ZmFsc2UsInBhaWRSYW5k
+# UEM_DATA b21JdGVtT2RkcyI6IiJ9LCJpY29uVGV4dHVyZSI6IkVudGl0bGVtZW50SWNvbnMuaXRlbV81MDBfY29pbnNfSWNvbiIsImlkIjoi
+# UEM_DATA Y29pbnNfNTAwIiwiaXRlbVR5cGUiOiJjb25zdW1hYmxlIiwibWF4Q291bnQiOjEsIm5hbWUiOiLwn5KwIDUwMCBDb2lucyIsInBy
+# UEM_DATA aWNlVkJ1Y2tzIjoxNTAsInB1YmxpY0lkZW50aXR5Ijp7ImFwaVN0ZW0iOiJJdGVtNTAwQ29pbnMiLCJlbnRpdGxlbWVudFN0ZW0i
+# UEM_DATA OiJjb2luc181MDAiLCJtZXRhZGF0YVN0ZW0iOiJJdGVtNTAwQ29pbnMiLCJvZmZlclN0ZW0iOiJpdGVtXzUwMF9jb2lucyIsInBy
+# UEM_DATA aWNlU3RlbSI6Iml0ZW1fNTAwX2NvaW5zIn0sInNob3J0RGVzY3JpcHRpb24iOiLwn5KwIDUwMCBDb2lucyIsInRyaWdnZXJzIjp7
+# UEM_DATA ImdlbmVyYXRlQnV0dG9uQmluZGluZyI6ZmFsc2UsImdlbmVyYXRlU3VjY2Vzc1RyaWdnZXJCaW5kaW5nIjpmYWxzZSwiZ2VuZXJh
+# UEM_DATA dGVUcmlnZ2VyQmluZGluZyI6ZmFsc2V9LCJ2ZXJzZUtleSI6ImNvaW5zXzUwMCJ9LHsiYXV0b0NvbnN1bWUiOnRydWUsImRlc2Ny
+# UEM_DATA aXB0aW9uIjoi8J+SsCAxMDAwIENvaW5zIiwiZmxhZ3MiOnsiY29uc2VxdWVudGlhbFRvR2FtZXBsYXkiOnRydWUsInBhaWRBcmVh
+# UEM_DATA IjpmYWxzZSwicGFpZFJhbmRvbUl0ZW0iOmZhbHNlLCJwYWlkUmFuZG9tSXRlbU9kZHMiOiIifSwiaWNvblRleHR1cmUiOiJFbnRp
+# UEM_DATA dGxlbWVudEljb25zLml0ZW1fMTAwMF9jb2luc19JY29uIiwiaWQiOiJjb2luc18xMDAwIiwiaXRlbVR5cGUiOiJjb25zdW1hYmxl
+# UEM_DATA IiwibWF4Q291bnQiOjEsIm5hbWUiOiLwn5KwIDEwMDAgQ29pbnMiLCJwcmljZVZCdWNrcyI6MjUwLCJwdWJsaWNJZGVudGl0eSI6
+# UEM_DATA eyJhcGlTdGVtIjoiSXRlbTEwMDBDb2lucyIsImVudGl0bGVtZW50U3RlbSI6ImNvaW5zXzEwMDAiLCJtZXRhZGF0YVN0ZW0iOiJJ
+# UEM_DATA dGVtMTAwMENvaW5zIiwib2ZmZXJTdGVtIjoiaXRlbV8xMDAwX2NvaW5zIiwicHJpY2VTdGVtIjoiaXRlbV8xMDAwX2NvaW5zIn0s
+# UEM_DATA InNob3J0RGVzY3JpcHRpb24iOiLwn5KwIDEwMDAgQ29pbnMiLCJ0cmlnZ2VycyI6eyJnZW5lcmF0ZUJ1dHRvbkJpbmRpbmciOmZh
+# UEM_DATA bHNlLCJnZW5lcmF0ZVN1Y2Nlc3NUcmlnZ2VyQmluZGluZyI6ZmFsc2UsImdlbmVyYXRlVHJpZ2dlckJpbmRpbmciOmZhbHNlfSwi
+# UEM_DATA dmVyc2VLZXkiOiJjb2luc18xMDAwIn0seyJhdXRvQ29uc3VtZSI6dHJ1ZSwiZGVzY3JpcHRpb24iOiLwn6SRIDUwMDAgQ29pbnMi
+# UEM_DATA LCJmbGFncyI6eyJjb25zZXF1ZW50aWFsVG9HYW1lcGxheSI6dHJ1ZSwicGFpZEFyZWEiOmZhbHNlLCJwYWlkUmFuZG9tSXRlbSI6
+# UEM_DATA ZmFsc2UsInBhaWRSYW5kb21JdGVtT2RkcyI6IiJ9LCJpY29uVGV4dHVyZSI6IkVudGl0bGVtZW50SWNvbnMuaXRlbV81MDAwX2Nv
+# UEM_DATA aW5zX0ljb24iLCJpZCI6ImNvaW5zXzUwMDAiLCJpdGVtVHlwZSI6ImNvbnN1bWFibGUiLCJtYXhDb3VudCI6MSwibmFtZSI6IvCf
+# UEM_DATA pJEgNTAwMCBDb2lucyIsInByaWNlVkJ1Y2tzIjoxMDAwLCJwdWJsaWNJZGVudGl0eSI6eyJhcGlTdGVtIjoiSXRlbTUwMDBDb2lu
+# UEM_DATA cyIsImVudGl0bGVtZW50U3RlbSI6ImNvaW5zXzUwMDAiLCJtZXRhZGF0YVN0ZW0iOiJJdGVtNTAwMENvaW5zIiwib2ZmZXJTdGVt
+# UEM_DATA IjoiaXRlbV81MDAwX2NvaW5zIiwicHJpY2VTdGVtIjoiaXRlbV81MDAwX2NvaW5zIn0sInNob3J0RGVzY3JpcHRpb24iOiLwn6SR
+# UEM_DATA IDUwMDAgQ29pbnMiLCJ0cmlnZ2VycyI6eyJnZW5lcmF0ZUJ1dHRvbkJpbmRpbmciOmZhbHNlLCJnZW5lcmF0ZVN1Y2Nlc3NUcmln
+# UEM_DATA Z2VyQmluZGluZyI6ZmFsc2UsImdlbmVyYXRlVHJpZ2dlckJpbmRpbmciOmZhbHNlfSwidmVyc2VLZXkiOiJjb2luc181MDAwIn0s
+# UEM_DATA eyJhdXRvQ29uc3VtZSI6dHJ1ZSwiZGVzY3JpcHRpb24iOiLwn6SRIDEwMDAwIENvaW5zIiwiZmxhZ3MiOnsiY29uc2VxdWVudGlh
+# UEM_DATA bFRvR2FtZXBsYXkiOnRydWUsInBhaWRBcmVhIjpmYWxzZSwicGFpZFJhbmRvbUl0ZW0iOmZhbHNlLCJwYWlkUmFuZG9tSXRlbU9k
+# UEM_DATA ZHMiOiIifSwiaWNvblRleHR1cmUiOiJFbnRpdGxlbWVudEljb25zLml0ZW1fMTAwMDBfY29pbnNfSWNvbiIsImlkIjoiY29pbnNf
+# UEM_DATA MTAwMDAiLCJpdGVtVHlwZSI6ImNvbnN1bWFibGUiLCJtYXhDb3VudCI6MSwibmFtZSI6IvCfpJEgMTAwMDAgQ29pbnMiLCJwcmlj
+# UEM_DATA ZVZCdWNrcyI6MTUwMCwicHVibGljSWRlbnRpdHkiOnsiYXBpU3RlbSI6Ikl0ZW0xMDAwMENvaW5zIiwiZW50aXRsZW1lbnRTdGVt
+# UEM_DATA IjoiY29pbnNfMTAwMDAiLCJtZXRhZGF0YVN0ZW0iOiJJdGVtMTAwMDBDb2lucyIsIm9mZmVyU3RlbSI6Iml0ZW1fMTAwMDBfY29p
+# UEM_DATA bnMiLCJwcmljZVN0ZW0iOiJpdGVtXzEwMDAwX2NvaW5zIn0sInNob3J0RGVzY3JpcHRpb24iOiLwn6SRIDEwMDAwIENvaW5zIiwi
+# UEM_DATA dHJpZ2dlcnMiOnsiZ2VuZXJhdGVCdXR0b25CaW5kaW5nIjpmYWxzZSwiZ2VuZXJhdGVTdWNjZXNzVHJpZ2dlckJpbmRpbmciOmZh
+# UEM_DATA bHNlLCJnZW5lcmF0ZVRyaWdnZXJCaW5kaW5nIjpmYWxzZX0sInZlcnNlS2V5IjoiY29pbnNfMTAwMDAifSx7ImFsdGVybmF0ZU9m
+# UEM_DATA ZmVycyI6W10sImF1dG9Db25zdW1lIjpmYWxzZSwiZGVzY3JpcHRpb24iOiJHcmFudHMgYSBwZXJzaXN0ZW50IGVudGl0bGVtZW50
+# UEM_DATA IGRlZmluZWQgYnkgdGhlIGdhbWUgaW50ZWdyYXRpb24uIiwiZmxhZ3MiOnsiY29uc2VxdWVudGlhbFRvR2FtZXBsYXkiOnRydWUs
+# UEM_DATA InBhaWRBcmVhIjpmYWxzZSwicGFpZFJhbmRvbUl0ZW0iOmZhbHNlLCJwYWlkUmFuZG9tSXRlbU9kZHMiOiIifSwiaWNvblRleHR1
+# UEM_DATA cmUiOiJFbnRpdGxlbWVudEljb25zLlVUTV9QbGFjZWhvbGRlckljb24iLCJpZCI6ImVudC1jNjRlNmNhOC1jMWQ4LTRmZTQtYmZj
+# UEM_DATA NC05MjNlODFlMWFhZDciLCJpdGVtVHlwZSI6ImR1cmFibGUiLCJtYXhDb3VudCI6MSwibmFtZSI6IkR1cmFibGUgRW50aXRsZW1l
+# UEM_DATA bnQiLCJwcmljZVZCdWNrcyI6MTAwLCJwdWJsaWNJZGVudGl0eSI6eyJhcGlTdGVtIjoiRHVyYWJsZUVudGl0bGVtZW50IiwiZW50
+# UEM_DATA aXRsZW1lbnRTdGVtIjoiZHVyYWJsZV9lbnRpdGxlbWVudCIsIm1ldGFkYXRhU3RlbSI6IkR1cmFibGVFbnRpdGxlbWVudCIsIm9m
+# UEM_DATA ZmVyU3RlbSI6ImR1cmFibGVfZW50aXRsZW1lbnQiLCJwcmljZVN0ZW0iOiJkdXJhYmxlX2VudGl0bGVtZW50In0sInNob3J0RGVz
+# UEM_DATA Y3JpcHRpb24iOiJBIHBlcnNpc3RlbnQgZW50aXRsZW1lbnQgZm9yIHRoaXMgaXNsYW5kLiIsInRyaWdnZXJzIjp7ImdlbmVyYXRl
+# UEM_DATA QnV0dG9uQmluZGluZyI6ZmFsc2UsImdlbmVyYXRlU3VjY2Vzc1RyaWdnZXJCaW5kaW5nIjp0cnVlLCJnZW5lcmF0ZVRyaWdnZXJC
+# UEM_DATA aW5kaW5nIjp0cnVlfSwidmVyc2VLZXkiOiJkdXJhYmxlX2VudGl0bGVtZW50In1dLCJnZW5lcmF0ZWRNb2R1bGVDb25maWd1cmF0
+# UEM_DATA aW9uIjp7ImFzc2V0Rm9sZGVyTmFtZSI6IkVudGl0bGVtZW50SWNvbnMiLCJkZXZpY2VDbGFzc05hbWUiOiJtYW5hZ2VkX3RyYW5z
+# UEM_DATA YWN0aW9uc19kZXZpY2UiLCJlbnRpdGxlbWVudHNNb2R1bGVOYW1lIjoiRW50aXRsZW1lbnRzIiwiaW5mb01vZHVsZU5hbWUiOiJN
+# UEM_DATA YW5hZ2VkRW50aXRsZW1lbnRJbmZvIiwib2ZmZXJzTW9kdWxlTmFtZSI6Ik1hbmFnZWRPZmZlcnMiLCJwcmljZXNNb2R1bGVOYW1l
+# UEM_DATA IjoiTWFuYWdlZFRyYW5zYWN0aW9uUHJpY2VzIn0sInJldGlyZWRWZXJzZUtleXMiOlsicHJlbWl1bV9wb3dlcl9wYXNzIiwiaXRl
+# UEM_DATA bV8xMDBfY29pbnMiLCJpdGVtXzUwMF9jb2lucyIsIml0ZW1fMTAwMF9jb2lucyIsIml0ZW1fNTAwMF9jb2lucyIsIml0ZW1fMTAw
+# UEM_DATA MDBfY29pbnMiXSwic2NoZW1hVmVyc2lvbiI6NCwic3RvcmVmcm9udE1lbWJlcnNoaXAiOnsiYWxsT2ZmZXJzIjpbeyJlbnRpdGxl
+# UEM_DATA bWVudElkIjoicG93ZXJfcGFzcyJ9LHsiZW50aXRsZW1lbnRJZCI6InNlZWtlcl9wYXNzIn0seyJlbnRpdGxlbWVudElkIjoiY29p
+# UEM_DATA bnNfMTAwIn0seyJlbnRpdGxlbWVudElkIjoiY29pbnNfNTAwIn0seyJlbnRpdGxlbWVudElkIjoiY29pbnNfMTAwMCJ9LHsiZW50
+# UEM_DATA aXRsZW1lbnRJZCI6ImNvaW5zXzUwMDAifSx7ImVudGl0bGVtZW50SWQiOiJjb2luc18xMDAwMCJ9LHsiZW50aXRsZW1lbnRJZCI6
+# UEM_DATA ImVudC1jNjRlNmNhOC1jMWQ4LTRmZTQtYmZjNC05MjNlODFlMWFhZDcifV0sImZvY3VzZWQiOlt7ImVudHJpZXMiOlt7ImVudGl0
+# UEM_DATA bGVtZW50SWQiOiJjb2luc18xMDAifSx7ImVudGl0bGVtZW50SWQiOiJjb2luc181MDAifSx7ImVudGl0bGVtZW50SWQiOiJjb2lu
+# UEM_DATA c18xMDAwIn0seyJlbnRpdGxlbWVudElkIjoiY29pbnNfNTAwMCJ9LHsiZW50aXRsZW1lbnRJZCI6ImNvaW5zXzEwMDAwIn1dLCJn
+# UEM_DATA ZW5lcmF0ZVRyaWdnZXJCaW5kaW5nIjpmYWxzZSwiaWQiOiJjb2luX3Nob3AiLCJuYW1lIjoiQ29pbiBTaG9wIiwicHVibGljSWRl
+# UEM_DATA bnRpdHkiOnsiYXBpU3RlbSI6IkNvaW5TaG9wIn0sInZlcnNlS2V5IjoiY29pbl9zaG9wIn0seyJlbnRyaWVzIjpbeyJlbnRpdGxl
+# UEM_DATA bWVudElkIjoiY29pbnNfMTAwIn0seyJlbnRpdGxlbWVudElkIjoiY29pbnNfNTAwIn0seyJlbnRpdGxlbWVudElkIjoiY29pbnNf
+# UEM_DATA MTAwMCJ9LHsiZW50aXRsZW1lbnRJZCI6ImNvaW5zXzUwMDAifSx7ImVudGl0bGVtZW50SWQiOiJjb2luc18xMDAwMCJ9LHsiZW50
+# UEM_DATA aXRsZW1lbnRJZCI6InBvd2VyX3Bhc3MifV0sImdlbmVyYXRlVHJpZ2dlckJpbmRpbmciOmZhbHNlLCJpZCI6Im5vdF9lbm91Z2hf
+# UEM_DATA Y3VycmVuY3kiLCJuYW1lIjoiTm90IEVub3VnaCBDdXJyZW5jeSIsInB1YmxpY0lkZW50aXR5Ijp7ImFwaVN0ZW0iOiJOb3RFbm91
+# UEM_DATA Z2hDdXJyZW5jeSJ9LCJ2ZXJzZUtleSI6Im5vdF9lbm91Z2hfY3VycmVuY3kifV19fQ==
+# UEFN_ENTITLEMENT_MANAGER_DATA_END
+
+
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Marketplace }
+using { /Fortnite.com/Playspaces }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/Assets }
+using { /Verse.org/Concurrency }
+using { /Verse.org/Simulation }
+
+UEMLogChannel := class(log_channel){}
+
+EntitlementIcons<public> := module {}
+
+ManagedEntitlementInfo<public> := module:
+    PremiumPowerPass<public> := module:
+        Name<public><localizes>:message = "⭐ Premium Power Pass"
+        Description<public><localizes>:message = "🔥 Permanent Unlimited Access to All Powers\n💯 Access to all Current and Future Hider/Seeker Powers\n⭐ Equip Powers for Zero Gold\nDuration: Permanent; no expiration."
+        ShortDescription<public><localizes>:message = "🔥 Unlocks Unlimited Use of All Powers"
+
+    SeekerPass<public> := module:
+        Name<public><localizes>:message = "🔦 Seeker Pass"
+        Description<public><localizes>:message = "🔥 Lets you Double your Chances of Becoming Seeker"
+        ShortDescription<public><localizes>:message = "🔥 Lets you Double your Chances of Becoming Seeker"
+
+    Item100Coins<public> := module:
+        Name<public><localizes>:message = "💰 100 Coins"
+        Description<public><localizes>:message = "💰 100 Coins"
+        ShortDescription<public><localizes>:message = "💰 100 Coins"
+
+    Item500Coins<public> := module:
+        Name<public><localizes>:message = "💰 500 Coins"
+        Description<public><localizes>:message = "💰 500 Coins"
+        ShortDescription<public><localizes>:message = "💰 500 Coins"
+
+    Item1000Coins<public> := module:
+        Name<public><localizes>:message = "💰 1000 Coins"
+        Description<public><localizes>:message = "💰 1000 Coins"
+        ShortDescription<public><localizes>:message = "💰 1000 Coins"
+
+    Item5000Coins<public> := module:
+        Name<public><localizes>:message = "🤑 5000 Coins"
+        Description<public><localizes>:message = "🤑 5000 Coins"
+        ShortDescription<public><localizes>:message = "🤑 5000 Coins"
+
+    Item10000Coins<public> := module:
+        Name<public><localizes>:message = "🤑 10000 Coins"
+        Description<public><localizes>:message = "🤑 10000 Coins"
+        ShortDescription<public><localizes>:message = "🤑 10000 Coins"
+
+    DurableEntitlement<public> := module:
+        Name<public><localizes>:message = "Durable Entitlement"
+        Description<public><localizes>:message = "Grants a persistent entitlement defined by the game integration."
+        ShortDescription<public><localizes>:message = "A persistent entitlement for this island."
+
+Entitlements<public> := module:
+    using { ManagedEntitlementInfo }
+
+    basic_entitlement<public> := class<abstract><castable>(entitlement){}
+
+    power_pass_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = PremiumPowerPass.Name
+        var Description<override>:message = PremiumPowerPass.Description
+        var ShortDescription<override>:message = PremiumPowerPass.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.premium_power_pass_Icon
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = false
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    seeker_pass_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = SeekerPass.Name
+        var Description<override>:message = SeekerPass.Description
+        var ShortDescription<override>:message = SeekerPass.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.seeker_pass_Icon
+        PaidRandomItem<override>:logic = true
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = false
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    coins_100_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = Item100Coins.Name
+        var Description<override>:message = Item100Coins.Description
+        var ShortDescription<override>:message = Item100Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_100_coins_Icon
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = true
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    coins_500_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = Item500Coins.Name
+        var Description<override>:message = Item500Coins.Description
+        var ShortDescription<override>:message = Item500Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_500_coins_Icon
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = true
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    coins_1000_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = Item1000Coins.Name
+        var Description<override>:message = Item1000Coins.Description
+        var ShortDescription<override>:message = Item1000Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_1000_coins_Icon
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = true
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    coins_5000_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = Item5000Coins.Name
+        var Description<override>:message = Item5000Coins.Description
+        var ShortDescription<override>:message = Item5000Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_5000_coins_Icon
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = true
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    coins_10000_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = Item10000Coins.Name
+        var Description<override>:message = Item10000Coins.Description
+        var ShortDescription<override>:message = Item10000Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_10000_coins_Icon
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = true
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+    durable_entitlement_entitlement<public> := class<concrete>(basic_entitlement):
+        var Name<override>:message = DurableEntitlement.Name
+        var Description<override>:message = DurableEntitlement.Description
+        var ShortDescription<override>:message = DurableEntitlement.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.UTM_PlaceholderIcon
+        PaidRandomItem<override>:logic = false
+        PaidArea<override>:logic = false
+        Consumable<override>:logic = false
+        MaxCount<override>:int = 1
+        ConsequentialToGameplay<override>:logic = true
+
+ManagedTransactionPrices<public> := module:
+    premium_power_pass_price<public>:float = 300.0
+    seeker_pass_price<public>:float = 200.0
+    item_100_coins_price<public>:float = 50.0
+    item_500_coins_price<public>:float = 150.0
+    item_1000_coins_price<public>:float = 250.0
+    item_5000_coins_price<public>:float = 1000.0
+    item_10000_coins_price<public>:float = 1500.0
+    durable_entitlement_price<public>:float = 100.0
+
+ManagedOffers<public> := module:
+    using { ManagedEntitlementInfo }
+    using { Entitlements }
+    using { ManagedTransactionPrices }
+
+    premium_power_pass_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.PremiumPowerPass.Name
+        var Description<override>:message = ManagedEntitlementInfo.PremiumPowerPass.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.PremiumPowerPass.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.premium_power_pass_Icon
+        EntitlementType<override>:concrete_subtype(entitlement) = power_pass_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.premium_power_pass_price)
+    seeker_pass_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.SeekerPass.Name
+        var Description<override>:message = ManagedEntitlementInfo.SeekerPass.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.SeekerPass.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.seeker_pass_Icon
+        EntitlementType<override>:concrete_subtype(entitlement) = seeker_pass_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.seeker_pass_price)
+    item_100_coins_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.Item100Coins.Name
+        var Description<override>:message = ManagedEntitlementInfo.Item100Coins.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.Item100Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_100_coins_Icon
+        EntitlementType<override>:concrete_subtype(entitlement) = coins_100_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.item_100_coins_price)
+    item_500_coins_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.Item500Coins.Name
+        var Description<override>:message = ManagedEntitlementInfo.Item500Coins.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.Item500Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_500_coins_Icon
+        EntitlementType<override>:concrete_subtype(entitlement) = coins_500_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.item_500_coins_price)
+    item_1000_coins_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.Item1000Coins.Name
+        var Description<override>:message = ManagedEntitlementInfo.Item1000Coins.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.Item1000Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_1000_coins_Icon
+        EntitlementType<override>:concrete_subtype(entitlement) = coins_1000_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.item_1000_coins_price)
+    item_5000_coins_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.Item5000Coins.Name
+        var Description<override>:message = ManagedEntitlementInfo.Item5000Coins.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.Item5000Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_5000_coins_Icon
+        EntitlementType<override>:concrete_subtype(entitlement) = coins_5000_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.item_5000_coins_price)
+    item_10000_coins_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.Item10000Coins.Name
+        var Description<override>:message = ManagedEntitlementInfo.Item10000Coins.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.Item10000Coins.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.item_10000_coins_Icon
+        EntitlementType<override>:concrete_subtype(entitlement) = coins_10000_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.item_10000_coins_price)
+    durable_entitlement_offer<public> := class(entitlement_offer):
+        var Name<override>:message = ManagedEntitlementInfo.DurableEntitlement.Name
+        var Description<override>:message = ManagedEntitlementInfo.DurableEntitlement.Description
+        var ShortDescription<override>:message = ManagedEntitlementInfo.DurableEntitlement.ShortDescription
+        var Icon<override>:texture = EntitlementIcons.UTM_PlaceholderIcon
+        EntitlementType<override>:concrete_subtype(entitlement) = durable_entitlement_entitlement
+        Price<override>:price_dimension = MakePriceVBucks(ManagedTransactionPrices.durable_entitlement_price)
+# Generated editable metadata for the UEFN Details panel.
+UEM_DebugCategory<localizes>:message = "DEBUG"
+UEM_EnableDebugLogging_ToolTip<localizes>:message = "Enable additional Transaction Manager runtime diagnostics in the Verse log."
+UEM_EntitlementsCategory<localizes>:message = "ENTITLEMENTS"
+UEM_SeekerPass_Category<localizes>:message = "🔦 Seeker Pass"
+UEM_PurchaseTriggersCategory<localizes>:message = "Purchase Triggers"
+UEM_SeekerPass_purchaseTriggersToolTip<localizes>:message = "Activating an assigned Trigger device opens Epic's purchase interface for 🔦 Seeker Pass. Use it only with a deliberate player purchase interaction."
+UEM_SuccessTriggersCategory<localizes>:message = "Success Triggers"
+UEM_SeekerPass_successTriggersToolTip<localizes>:message = "Activating an assigned Trigger device fires once after an authoritative successful Granted event for 🔦 Seeker Pass. The event quantity is available through the awaitable Verse API."
+UEM_DurableEntitlement_Category<localizes>:message = "Durable Entitlement"
+UEM_DurableEntitlement_purchaseTriggersToolTip<localizes>:message = "Activating an assigned Trigger device opens Epic's purchase interface for Durable Entitlement. Use it only with a deliberate player purchase interaction."
+UEM_DurableEntitlement_successTriggersToolTip<localizes>:message = "Activating an assigned Trigger device fires once after an authoritative successful Granted event for Durable Entitlement. The event quantity is available through the awaitable Verse API."
+
+# A UTM callback handle, independent of native event.Subscribe (UEFN 43.00).
+managed_transactions_device_event_subscription<public> := class:
+    var IsCancelled:logic = false
+    CancelSignal:event() = event(){}
+    Cancel<public>():void =
+        if (not IsCancelled?):
+            set IsCancelled = true
+            CancelSignal.Signal()
+
+managed_transactions_device := class(creative_device):
+
+    # Runtime Diagnostics
+    @editable:
+        ToolTip := UEM_EnableDebugLogging_ToolTip
+        Categories := array{UEM_DebugCategory}
+    EnableDebugLogging:logic = false
+
+    # Entitlement Purchase Bindings
+    @editable:
+        ToolTip := UEM_SeekerPass_purchaseTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_SeekerPass_Category, UEM_PurchaseTriggersCategory}
+    SeekerPass_PurchaseTriggers : []trigger_device = array{}
+
+    @editable:
+        ToolTip := UEM_SeekerPass_successTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_SeekerPass_Category, UEM_SuccessTriggersCategory}
+    SeekerPass_SuccessTriggers : []trigger_device = array{}
+
+    @editable:
+        ToolTip := UEM_DurableEntitlement_purchaseTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_DurableEntitlement_Category, UEM_PurchaseTriggersCategory}
+    DurableEntitlement_PurchaseTriggers : []trigger_device = array{}
+
+    @editable:
+        ToolTip := UEM_DurableEntitlement_successTriggersToolTip
+        Categories := array{UEM_EntitlementsCategory, UEM_DurableEntitlement_Category, UEM_SuccessTriggersCategory}
+    DurableEntitlement_SuccessTriggers : []trigger_device = array{}
+
+    var EntitlementChangeSubscriptions:[player]?cancelable = map{}
+    var PlayerJoinSubscription:?cancelable = false
+    var PlayerLeftSubscription:?cancelable = false
+    var DeviceSubscriptions:[]cancelable = array{}
+    var MarketplaceUIInFlight:[player]logic = map{}
+    var TransactionCallbacksEnded:logic = false
+    TransactionCallbacksEndSignal:event() = event(){}
+    UEMLogger:log = log{Channel := UEMLogChannel}
+
+    # Registration starts eagerly; callbacks must not suspend. Late subscribers receive future notifications only.
+    SubscribeTransactionEvent(Source:event(tuple(player, int)), Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription =
+        Subscription := managed_transactions_device_event_subscription{}
+        if (TransactionCallbacksEnded?):
+            Subscription.Cancel()
+        else:
+            spawn{AwaitTransactionCallback(Source, Callback, Subscription)}
+        Subscription
+
+    AwaitTransactionCallback(Source:event(tuple(player, int)), Callback(:tuple(player, int)):void, Subscription:managed_transactions_device_event_subscription)<suspends>:void =
+        if (Subscription.IsCancelled? or TransactionCallbacksEnded?):
+            return
+        race:
+            loop:
+                Payload := Source.Await()
+                if (not Subscription.IsCancelled? and not TransactionCallbacksEnded?):
+                    Callback(Payload)
+            Subscription.CancelSignal.Await()
+            TransactionCallbacksEndSignal.Await()
+
+    LogDebug(Message:string):void =
+        if (EnableDebugLogging?):
+            UEMLogger.Print("[UEM][Debug] " + Message, ?Level := log_level.Debug)
+
+    LogWarning(Message:string):void =
+        UEMLogger.Print("[UEM][Warning] " + Message, ?Level := log_level.Warning)
+
+    LogError(Message:string):void =
+        UEMLogger.Print("[UEM][Error] " + Message, ?Level := log_level.Error)
+
+    PremiumPowerPass_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    PremiumPowerPass_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    PremiumPowerPass_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitPremiumPowerPassGrantedEvent<public>()<suspends>:tuple(player, int) = PremiumPowerPass_GrantedSignal.Await()
+    AwaitPremiumPowerPassRemovedEvent<public>()<suspends>:tuple(player, int) = PremiumPowerPass_RemovedSignal.Await()
+    AwaitPremiumPowerPassReconciledEvent<public>()<suspends>:tuple(player, int) = PremiumPowerPass_ReconciledSignal.Await()
+    SubscribePremiumPowerPassGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(PremiumPowerPass_GrantedSignal, Callback)
+    SubscribePremiumPowerPassRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(PremiumPowerPass_RemovedSignal, Callback)
+    SubscribePremiumPowerPassReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(PremiumPowerPass_ReconciledSignal, Callback)
+    SeekerPass_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    SeekerPass_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    SeekerPass_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitSeekerPassGrantedEvent<public>()<suspends>:tuple(player, int) = SeekerPass_GrantedSignal.Await()
+    AwaitSeekerPassRemovedEvent<public>()<suspends>:tuple(player, int) = SeekerPass_RemovedSignal.Await()
+    AwaitSeekerPassReconciledEvent<public>()<suspends>:tuple(player, int) = SeekerPass_ReconciledSignal.Await()
+    SubscribeSeekerPassGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(SeekerPass_GrantedSignal, Callback)
+    SubscribeSeekerPassRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(SeekerPass_RemovedSignal, Callback)
+    SubscribeSeekerPassReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(SeekerPass_ReconciledSignal, Callback)
+    Item100Coins_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item100Coins_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item100Coins_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem100CoinsGrantedEvent<public>()<suspends>:tuple(player, int) = Item100Coins_GrantedSignal.Await()
+    AwaitItem100CoinsRemovedEvent<public>()<suspends>:tuple(player, int) = Item100Coins_RemovedSignal.Await()
+    AwaitItem100CoinsReconciledEvent<public>()<suspends>:tuple(player, int) = Item100Coins_ReconciledSignal.Await()
+    SubscribeItem100CoinsGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item100Coins_GrantedSignal, Callback)
+    SubscribeItem100CoinsRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item100Coins_RemovedSignal, Callback)
+    SubscribeItem100CoinsReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item100Coins_ReconciledSignal, Callback)
+    Item100Coins_ConsumedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem100CoinsConsumedEvent<public>()<suspends>:tuple(player, int) = Item100Coins_ConsumedSignal.Await()
+    SubscribeItem100CoinsConsumedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item100Coins_ConsumedSignal, Callback)
+    # Each request stores (id, authoritative quantity still expected, native success, matched quantity awaiting success).
+    var Item100Coins_PendingConsumeIntents:[player][]tuple(int, int, logic, int) = map{}
+    var Item100Coins_NextConsumeRequestIds:[player]int = map{}
+    Item500Coins_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item500Coins_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item500Coins_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem500CoinsGrantedEvent<public>()<suspends>:tuple(player, int) = Item500Coins_GrantedSignal.Await()
+    AwaitItem500CoinsRemovedEvent<public>()<suspends>:tuple(player, int) = Item500Coins_RemovedSignal.Await()
+    AwaitItem500CoinsReconciledEvent<public>()<suspends>:tuple(player, int) = Item500Coins_ReconciledSignal.Await()
+    SubscribeItem500CoinsGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item500Coins_GrantedSignal, Callback)
+    SubscribeItem500CoinsRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item500Coins_RemovedSignal, Callback)
+    SubscribeItem500CoinsReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item500Coins_ReconciledSignal, Callback)
+    Item500Coins_ConsumedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem500CoinsConsumedEvent<public>()<suspends>:tuple(player, int) = Item500Coins_ConsumedSignal.Await()
+    SubscribeItem500CoinsConsumedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item500Coins_ConsumedSignal, Callback)
+    # Each request stores (id, authoritative quantity still expected, native success, matched quantity awaiting success).
+    var Item500Coins_PendingConsumeIntents:[player][]tuple(int, int, logic, int) = map{}
+    var Item500Coins_NextConsumeRequestIds:[player]int = map{}
+    Item1000Coins_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item1000Coins_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item1000Coins_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem1000CoinsGrantedEvent<public>()<suspends>:tuple(player, int) = Item1000Coins_GrantedSignal.Await()
+    AwaitItem1000CoinsRemovedEvent<public>()<suspends>:tuple(player, int) = Item1000Coins_RemovedSignal.Await()
+    AwaitItem1000CoinsReconciledEvent<public>()<suspends>:tuple(player, int) = Item1000Coins_ReconciledSignal.Await()
+    SubscribeItem1000CoinsGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item1000Coins_GrantedSignal, Callback)
+    SubscribeItem1000CoinsRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item1000Coins_RemovedSignal, Callback)
+    SubscribeItem1000CoinsReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item1000Coins_ReconciledSignal, Callback)
+    Item1000Coins_ConsumedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem1000CoinsConsumedEvent<public>()<suspends>:tuple(player, int) = Item1000Coins_ConsumedSignal.Await()
+    SubscribeItem1000CoinsConsumedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item1000Coins_ConsumedSignal, Callback)
+    # Each request stores (id, authoritative quantity still expected, native success, matched quantity awaiting success).
+    var Item1000Coins_PendingConsumeIntents:[player][]tuple(int, int, logic, int) = map{}
+    var Item1000Coins_NextConsumeRequestIds:[player]int = map{}
+    Item5000Coins_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item5000Coins_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item5000Coins_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem5000CoinsGrantedEvent<public>()<suspends>:tuple(player, int) = Item5000Coins_GrantedSignal.Await()
+    AwaitItem5000CoinsRemovedEvent<public>()<suspends>:tuple(player, int) = Item5000Coins_RemovedSignal.Await()
+    AwaitItem5000CoinsReconciledEvent<public>()<suspends>:tuple(player, int) = Item5000Coins_ReconciledSignal.Await()
+    SubscribeItem5000CoinsGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item5000Coins_GrantedSignal, Callback)
+    SubscribeItem5000CoinsRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item5000Coins_RemovedSignal, Callback)
+    SubscribeItem5000CoinsReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item5000Coins_ReconciledSignal, Callback)
+    Item5000Coins_ConsumedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem5000CoinsConsumedEvent<public>()<suspends>:tuple(player, int) = Item5000Coins_ConsumedSignal.Await()
+    SubscribeItem5000CoinsConsumedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item5000Coins_ConsumedSignal, Callback)
+    # Each request stores (id, authoritative quantity still expected, native success, matched quantity awaiting success).
+    var Item5000Coins_PendingConsumeIntents:[player][]tuple(int, int, logic, int) = map{}
+    var Item5000Coins_NextConsumeRequestIds:[player]int = map{}
+    Item10000Coins_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item10000Coins_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    Item10000Coins_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem10000CoinsGrantedEvent<public>()<suspends>:tuple(player, int) = Item10000Coins_GrantedSignal.Await()
+    AwaitItem10000CoinsRemovedEvent<public>()<suspends>:tuple(player, int) = Item10000Coins_RemovedSignal.Await()
+    AwaitItem10000CoinsReconciledEvent<public>()<suspends>:tuple(player, int) = Item10000Coins_ReconciledSignal.Await()
+    SubscribeItem10000CoinsGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item10000Coins_GrantedSignal, Callback)
+    SubscribeItem10000CoinsRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item10000Coins_RemovedSignal, Callback)
+    SubscribeItem10000CoinsReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item10000Coins_ReconciledSignal, Callback)
+    Item10000Coins_ConsumedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitItem10000CoinsConsumedEvent<public>()<suspends>:tuple(player, int) = Item10000Coins_ConsumedSignal.Await()
+    SubscribeItem10000CoinsConsumedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(Item10000Coins_ConsumedSignal, Callback)
+    # Each request stores (id, authoritative quantity still expected, native success, matched quantity awaiting success).
+    var Item10000Coins_PendingConsumeIntents:[player][]tuple(int, int, logic, int) = map{}
+    var Item10000Coins_NextConsumeRequestIds:[player]int = map{}
+    DurableEntitlement_GrantedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    DurableEntitlement_RemovedSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    DurableEntitlement_ReconciledSignal:event(tuple(player, int)) = event(tuple(player, int)){}
+    AwaitDurableEntitlementGrantedEvent<public>()<suspends>:tuple(player, int) = DurableEntitlement_GrantedSignal.Await()
+    AwaitDurableEntitlementRemovedEvent<public>()<suspends>:tuple(player, int) = DurableEntitlement_RemovedSignal.Await()
+    AwaitDurableEntitlementReconciledEvent<public>()<suspends>:tuple(player, int) = DurableEntitlement_ReconciledSignal.Await()
+    SubscribeDurableEntitlementGrantedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(DurableEntitlement_GrantedSignal, Callback)
+    SubscribeDurableEntitlementRemovedEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(DurableEntitlement_RemovedSignal, Callback)
+    SubscribeDurableEntitlementReconciledEvent<public>(Callback(:tuple(player, int)):void):managed_transactions_device_event_subscription = SubscribeTransactionEvent(DurableEntitlement_ReconciledSignal, Callback)
+
+    OnBegin<override>()<suspends>:void =
+        LogDebug("Device lifecycle started.")
+        JoinSubscription := GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
+        set PlayerJoinSubscription = option{JoinSubscription}
+        LeftSubscription := GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+        set PlayerLeftSubscription = option{LeftSubscription}
+        for (Player : GetPlayspace().GetPlayers()):
+            OnPlayerAdded(Player)
+        for (Trigger : SeekerPass_PurchaseTriggers):
+            Subscription := Trigger.TriggeredEvent.Subscribe(OnSeekerPassTriggerActivated)
+            set DeviceSubscriptions += array{Subscription}
+        for (Trigger : DurableEntitlement_PurchaseTriggers):
+            Subscription := Trigger.TriggeredEvent.Subscribe(OnDurableEntitlementTriggerActivated)
+            set DeviceSubscriptions += array{Subscription}
+
+    OnEnd<override>():void =
+        set TransactionCallbacksEnded = true
+        TransactionCallbacksEndSignal.Signal()
+        LogDebug("Device lifecycle ended.")
+        if (Subscription := PlayerJoinSubscription?):
+            Subscription.Cancel()
+        if (Subscription := PlayerLeftSubscription?):
+            Subscription.Cancel()
+        for (PlayerKey -> MaybeSubscription : EntitlementChangeSubscriptions):
+            if (Subscription := MaybeSubscription?):
+                Subscription.Cancel()
+        for (Subscription : DeviceSubscriptions):
+            Subscription.Cancel()
+
+    OnPlayerAdded(Player:player):void =
+        LogDebug("Player added; reconciling entitlements.")
+        RemovePlayerSubscription(Player)
+        Subscription := GetEntitlementsChangedEvent(Player, Entitlements.basic_entitlement).Subscribe(OnEntitlementsChanged)
+        if (set EntitlementChangeSubscriptions[Player] = option{Subscription}):
+            LogDebug("Entitlement listener registered.")
+        spawn{ReconcilePlayerEntitlements(Player)}
+
+    OnPlayerRemoved(Player:player):void =
+        LogDebug("Player removed; releasing runtime state.")
+        RemovePlayerSubscription(Player)
+        ReleaseMarketplaceUI(Player)
+        ClearItem100CoinsConsumeIntents(Player)
+        ClearItem500CoinsConsumeIntents(Player)
+        ClearItem1000CoinsConsumeIntents(Player)
+        ClearItem5000CoinsConsumeIntents(Player)
+        ClearItem10000CoinsConsumeIntents(Player)
+
+    RemovePlayerSubscription(Player:player):void =
+        if (Subscription := EntitlementChangeSubscriptions[Player]?):
+            Subscription.Cancel()
+        var RemainingSubscriptions:[player]?cancelable = map{}
+        for (Key -> Value : EntitlementChangeSubscriptions, Key <> Player):
+            set RemainingSubscriptions = ConcatenateMaps(RemainingSubscriptions, map{Key => Value})
+        set EntitlementChangeSubscriptions = RemainingSubscriptions
+
+    TryAcquireMarketplaceUI(Player:player):logic =
+        if (Active := MarketplaceUIInFlight[Player], Active?):
+            LogDebug("Marketplace UI request already active for this player.")
+            return false
+        if (set MarketplaceUIInFlight[Player] = true):
+            return true
+        LogError("Unable to start Marketplace UI; in-flight state could not be recorded.")
+        false
+
+    ReleaseMarketplaceUI(Player:player):void =
+        var RemainingMarketplaceUI:[player]logic = map{}
+        for (Key -> Value : MarketplaceUIInFlight, Key <> Player):
+            set RemainingMarketplaceUI = ConcatenateMaps(RemainingMarketplaceUI, map{Key => Value})
+        set MarketplaceUIInFlight = RemainingMarketplaceUI
+
+    OnEntitlementsChanged(Player:player, Changes:[]entitlement_change(entitlement)):void =
+        for (EntitlementChange : Changes, ChangedEntitlement := EntitlementChange.Entitlement):
+            if (EntitlementChange.Change > 0):
+                if (Entitlements.power_pass_entitlement[ChangedEntitlement]):
+                    ProcessPremiumPowerPassGrant(Player, EntitlementChange.Change)
+                if (Entitlements.seeker_pass_entitlement[ChangedEntitlement]):
+                    ProcessSeekerPassGrant(Player, EntitlementChange.Change)
+                if (Entitlements.coins_100_entitlement[ChangedEntitlement]):
+                    ProcessItem100CoinsGrant(Player, EntitlementChange.Change)
+                if (Entitlements.coins_500_entitlement[ChangedEntitlement]):
+                    ProcessItem500CoinsGrant(Player, EntitlementChange.Change)
+                if (Entitlements.coins_1000_entitlement[ChangedEntitlement]):
+                    ProcessItem1000CoinsGrant(Player, EntitlementChange.Change)
+                if (Entitlements.coins_5000_entitlement[ChangedEntitlement]):
+                    ProcessItem5000CoinsGrant(Player, EntitlementChange.Change)
+                if (Entitlements.coins_10000_entitlement[ChangedEntitlement]):
+                    ProcessItem10000CoinsGrant(Player, EntitlementChange.Change)
+                if (Entitlements.durable_entitlement_entitlement[ChangedEntitlement]):
+                    ProcessDurableEntitlementGrant(Player, EntitlementChange.Change)
+            else if (EntitlementChange.Change < 0):
+                if (Entitlements.power_pass_entitlement[ChangedEntitlement]):
+                    ProcessPremiumPowerPassRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.seeker_pass_entitlement[ChangedEntitlement]):
+                    ProcessSeekerPassRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_100_entitlement[ChangedEntitlement]):
+                    ProcessItem100CoinsRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_500_entitlement[ChangedEntitlement]):
+                    ProcessItem500CoinsRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_1000_entitlement[ChangedEntitlement]):
+                    ProcessItem1000CoinsRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_5000_entitlement[ChangedEntitlement]):
+                    ProcessItem5000CoinsRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_10000_entitlement[ChangedEntitlement]):
+                    ProcessItem10000CoinsRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.durable_entitlement_entitlement[ChangedEntitlement]):
+                    ProcessDurableEntitlementRemoval(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_100_entitlement[ChangedEntitlement]):
+                    RecordItem100CoinsConsumeDelta(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_500_entitlement[ChangedEntitlement]):
+                    RecordItem500CoinsConsumeDelta(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_1000_entitlement[ChangedEntitlement]):
+                    RecordItem1000CoinsConsumeDelta(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_5000_entitlement[ChangedEntitlement]):
+                    RecordItem5000CoinsConsumeDelta(Player, 0 - EntitlementChange.Change)
+                if (Entitlements.coins_10000_entitlement[ChangedEntitlement]):
+                    RecordItem10000CoinsConsumeDelta(Player, 0 - EntitlementChange.Change)
+
+    # Managed implementation. Await the generated entitlement delta notifications from your own Verse to apply gameplay effects.
+    # Do not edit these handlers; regeneration may replace the managed implementation.
+
+    # Grant and Consume return the native Marketplace operation result; true does not mean gameplay state has already been processed.
+    # Direct grants bypass offer disclosures and the purchase flow. Use them only for deliberate free grants.
+    # Inventory-bearing items may use Granted/Removed or current-state helpers. Immediate-use consumables must use the Consumed event.
+    # Consumed is correlated to a pending generated consume intent and emitted only after native success and a matching authoritative negative entitlement delta.
+    # A native entitlement removal can have causes other than this helper; unmatched decreases remain Removed only.
+
+    EmitPremiumPowerPassGranted(Player:player, Quantity:int):void =
+        PremiumPowerPass_GrantedSignal.Signal((Player, Quantity))
+
+    ProcessPremiumPowerPassGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted ⭐ Premium Power Pass x{Quantity}.")
+        EmitPremiumPowerPassGranted(Player, Quantity)
+
+    ProcessPremiumPowerPassRemoval(Player:player, Quantity:int):void =
+        LogDebug("Ownership removed for ⭐ Premium Power Pass x{Quantity}; reconcile saved state.")
+        PremiumPowerPass_RemovedSignal.Signal((Player, Quantity))
+
+    GrantPremiumPowerPass<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.power_pass_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantPremiumPowerPass returned false for ⭐ Premium Power Pass.")
+            return Result
+        LogWarning("GrantPremiumPowerPass called with a non-positive quantity.")
+        return false
+
+    EmitSeekerPassGranted(Player:player, Quantity:int):void =
+        SeekerPass_GrantedSignal.Signal((Player, Quantity))
+        for (Trigger : SeekerPass_SuccessTriggers):
+            Trigger.Trigger(Player)
+
+    ProcessSeekerPassGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted 🔦 Seeker Pass x{Quantity}.")
+        EmitSeekerPassGranted(Player, Quantity)
+
+    ProcessSeekerPassRemoval(Player:player, Quantity:int):void =
+        LogDebug("Ownership removed for 🔦 Seeker Pass x{Quantity}; reconcile saved state.")
+        SeekerPass_RemovedSignal.Signal((Player, Quantity))
+
+    GrantSeekerPass<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.seeker_pass_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantSeekerPass returned false for 🔦 Seeker Pass.")
+            return Result
+        LogWarning("GrantSeekerPass called with a non-positive quantity.")
+        return false
+
+    EmitItem100CoinsGranted(Player:player, Quantity:int):void =
+        Item100Coins_GrantedSignal.Signal((Player, Quantity))
+
+    ProcessItem100CoinsGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted 💰 100 Coins x{Quantity}.")
+        LogDebug("[AUTO-CONSUME] grant observed key=coins_100 quantity={Quantity}.")
+        EmitItem100CoinsGranted(Player, Quantity)
+        spawn{AutoConsumeItem100Coins(Player, Quantity)}
+
+    ProcessItem100CoinsRemoval(Player:player, Quantity:int):void =
+        LogDebug("Inventory decreased for 💰 100 Coins x{Quantity}; reconcile saved state.")
+        Item100Coins_RemovedSignal.Signal((Player, Quantity))
+
+    QueueItem100CoinsConsumeIntent(Player:player, Quantity:int):int =
+        var NextId:int = 1
+        if (CurrentId := Item100Coins_NextConsumeRequestIds[Player]):
+            set NextId = CurrentId + 1
+        if (set Item100Coins_NextConsumeRequestIds[Player] = NextId) {}
+        var Pending:[]tuple(int, int, logic, int) = array{}
+        if (Current := Item100Coins_PendingConsumeIntents[Player]):
+            set Pending = Current
+        set Pending += array{(NextId, Quantity, false, 0)}
+        if (set Item100Coins_PendingConsumeIntents[Player] = Pending) {}
+        NextId
+
+    RemoveItem100CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item100Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending, Request(0) <> RequestId):
+                set Updated += array{Request}
+            if (set Item100Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    RecordItem100CoinsConsumeDelta(Player:player, Quantity:int):void =
+        var Remaining:int = Quantity
+        LogDebug("[AUTO-CONSUME] negative delta observed key=coins_100 quantity={Quantity}.")
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item100Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                RequestId := Request(0)
+                var RequestedRemaining:int = Request(1)
+                OperationSucceeded := Request(2)
+                var BufferedMatched:int = Request(3)
+                if (Remaining > 0):
+                    MatchedNow := if (RequestedRemaining < Remaining) then RequestedRemaining else Remaining
+                    set Remaining -= MatchedNow
+                    set RequestedRemaining -= MatchedNow
+                    set BufferedMatched += MatchedNow
+                if (OperationSucceeded?, BufferedMatched > 0):
+                    EmitItem100CoinsConsumed(Player, BufferedMatched, RequestId)
+                    set BufferedMatched = 0
+                if (RequestedRemaining > 0 or BufferedMatched > 0 or not OperationSucceeded?):
+                    set Updated += array{(RequestId, RequestedRemaining, OperationSucceeded, BufferedMatched)}
+            if (set Item100Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ConfirmItem100CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item100Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                if (Request(0) = RequestId):
+                    RequestedRemaining := Request(1)
+                    var BufferedMatched:int = Request(3)
+                    if (BufferedMatched > 0):
+                        EmitItem100CoinsConsumed(Player, BufferedMatched, RequestId)
+                    if (RequestedRemaining > 0):
+                        set Updated += array{(RequestId, RequestedRemaining, true, 0)}
+                else:
+                    set Updated += array{Request}
+            if (set Item100Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ClearItem100CoinsConsumeIntents(Player:player):void =
+        if (set Item100Coins_PendingConsumeIntents[Player] = array{}) {}
+        if (set Item100Coins_NextConsumeRequestIds[Player] = 0) {}
+
+    ExpireItem100CoinsConsumeIntent(Player:player, RequestId:int)<suspends>:void =
+        Sleep(30.0)
+        RemoveItem100CoinsConsumeIntent(Player, RequestId)
+
+    ConsumeItem100Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            RequestId := QueueItem100CoinsConsumeIntent(Player, Quantity)
+            spawn{ExpireItem100CoinsConsumeIntent(Player, RequestId)}
+            LogDebug("[AUTO-CONSUME] consume requested key=coins_100 quantity={Quantity} request={RequestId}.")
+            Result := ConsumeEntitlement(Player, Entitlements.coins_100_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogDebug("[AUTO-CONSUME] native consume result=false key=coins_100 request={RequestId}.")
+                RemoveItem100CoinsConsumeIntent(Player, RequestId)
+                LogError("ConsumeItem100Coins returned false for 💰 100 Coins; no Consumed event will be emitted.")
+            else:
+                LogDebug("[AUTO-CONSUME] native consume result=true key=coins_100 request={RequestId}.")
+                ConfirmItem100CoinsConsumeIntent(Player, RequestId)
+            return Result
+        LogWarning("ConsumeItem100Coins called with a non-positive quantity.")
+        return false
+
+    # Yield one scheduler turn so the authoritative grant callback can finish before native consumption observes inventory state.
+    AutoConsumeItem100Coins(Player:player, Quantity:int)<suspends>:void =
+        Sleep(0.0)
+        ConsumeItem100Coins(Player, Quantity)
+
+    EmitItem100CoinsConsumed(Player:player, Quantity:int, RequestId:int):void =
+        LogDebug("[AUTO-CONSUME] consumed outcome emitted key=coins_100 quantity={Quantity} request={RequestId}.")
+        Item100Coins_ConsumedSignal.Signal((Player, Quantity))
+
+    GrantItem100Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.coins_100_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantItem100Coins returned false for 💰 100 Coins.")
+            return Result
+        LogWarning("GrantItem100Coins called with a non-positive quantity.")
+        return false
+
+    EmitItem500CoinsGranted(Player:player, Quantity:int):void =
+        Item500Coins_GrantedSignal.Signal((Player, Quantity))
+
+    ProcessItem500CoinsGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted 💰 500 Coins x{Quantity}.")
+        LogDebug("[AUTO-CONSUME] grant observed key=coins_500 quantity={Quantity}.")
+        EmitItem500CoinsGranted(Player, Quantity)
+        spawn{AutoConsumeItem500Coins(Player, Quantity)}
+
+    ProcessItem500CoinsRemoval(Player:player, Quantity:int):void =
+        LogDebug("Inventory decreased for 💰 500 Coins x{Quantity}; reconcile saved state.")
+        Item500Coins_RemovedSignal.Signal((Player, Quantity))
+
+    QueueItem500CoinsConsumeIntent(Player:player, Quantity:int):int =
+        var NextId:int = 1
+        if (CurrentId := Item500Coins_NextConsumeRequestIds[Player]):
+            set NextId = CurrentId + 1
+        if (set Item500Coins_NextConsumeRequestIds[Player] = NextId) {}
+        var Pending:[]tuple(int, int, logic, int) = array{}
+        if (Current := Item500Coins_PendingConsumeIntents[Player]):
+            set Pending = Current
+        set Pending += array{(NextId, Quantity, false, 0)}
+        if (set Item500Coins_PendingConsumeIntents[Player] = Pending) {}
+        NextId
+
+    RemoveItem500CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item500Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending, Request(0) <> RequestId):
+                set Updated += array{Request}
+            if (set Item500Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    RecordItem500CoinsConsumeDelta(Player:player, Quantity:int):void =
+        var Remaining:int = Quantity
+        LogDebug("[AUTO-CONSUME] negative delta observed key=coins_500 quantity={Quantity}.")
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item500Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                RequestId := Request(0)
+                var RequestedRemaining:int = Request(1)
+                OperationSucceeded := Request(2)
+                var BufferedMatched:int = Request(3)
+                if (Remaining > 0):
+                    MatchedNow := if (RequestedRemaining < Remaining) then RequestedRemaining else Remaining
+                    set Remaining -= MatchedNow
+                    set RequestedRemaining -= MatchedNow
+                    set BufferedMatched += MatchedNow
+                if (OperationSucceeded?, BufferedMatched > 0):
+                    EmitItem500CoinsConsumed(Player, BufferedMatched, RequestId)
+                    set BufferedMatched = 0
+                if (RequestedRemaining > 0 or BufferedMatched > 0 or not OperationSucceeded?):
+                    set Updated += array{(RequestId, RequestedRemaining, OperationSucceeded, BufferedMatched)}
+            if (set Item500Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ConfirmItem500CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item500Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                if (Request(0) = RequestId):
+                    RequestedRemaining := Request(1)
+                    var BufferedMatched:int = Request(3)
+                    if (BufferedMatched > 0):
+                        EmitItem500CoinsConsumed(Player, BufferedMatched, RequestId)
+                    if (RequestedRemaining > 0):
+                        set Updated += array{(RequestId, RequestedRemaining, true, 0)}
+                else:
+                    set Updated += array{Request}
+            if (set Item500Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ClearItem500CoinsConsumeIntents(Player:player):void =
+        if (set Item500Coins_PendingConsumeIntents[Player] = array{}) {}
+        if (set Item500Coins_NextConsumeRequestIds[Player] = 0) {}
+
+    ExpireItem500CoinsConsumeIntent(Player:player, RequestId:int)<suspends>:void =
+        Sleep(30.0)
+        RemoveItem500CoinsConsumeIntent(Player, RequestId)
+
+    ConsumeItem500Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            RequestId := QueueItem500CoinsConsumeIntent(Player, Quantity)
+            spawn{ExpireItem500CoinsConsumeIntent(Player, RequestId)}
+            LogDebug("[AUTO-CONSUME] consume requested key=coins_500 quantity={Quantity} request={RequestId}.")
+            Result := ConsumeEntitlement(Player, Entitlements.coins_500_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogDebug("[AUTO-CONSUME] native consume result=false key=coins_500 request={RequestId}.")
+                RemoveItem500CoinsConsumeIntent(Player, RequestId)
+                LogError("ConsumeItem500Coins returned false for 💰 500 Coins; no Consumed event will be emitted.")
+            else:
+                LogDebug("[AUTO-CONSUME] native consume result=true key=coins_500 request={RequestId}.")
+                ConfirmItem500CoinsConsumeIntent(Player, RequestId)
+            return Result
+        LogWarning("ConsumeItem500Coins called with a non-positive quantity.")
+        return false
+
+    # Yield one scheduler turn so the authoritative grant callback can finish before native consumption observes inventory state.
+    AutoConsumeItem500Coins(Player:player, Quantity:int)<suspends>:void =
+        Sleep(0.0)
+        ConsumeItem500Coins(Player, Quantity)
+
+    EmitItem500CoinsConsumed(Player:player, Quantity:int, RequestId:int):void =
+        LogDebug("[AUTO-CONSUME] consumed outcome emitted key=coins_500 quantity={Quantity} request={RequestId}.")
+        Item500Coins_ConsumedSignal.Signal((Player, Quantity))
+
+    GrantItem500Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.coins_500_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantItem500Coins returned false for 💰 500 Coins.")
+            return Result
+        LogWarning("GrantItem500Coins called with a non-positive quantity.")
+        return false
+
+    EmitItem1000CoinsGranted(Player:player, Quantity:int):void =
+        Item1000Coins_GrantedSignal.Signal((Player, Quantity))
+
+    ProcessItem1000CoinsGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted 💰 1000 Coins x{Quantity}.")
+        LogDebug("[AUTO-CONSUME] grant observed key=coins_1000 quantity={Quantity}.")
+        EmitItem1000CoinsGranted(Player, Quantity)
+        spawn{AutoConsumeItem1000Coins(Player, Quantity)}
+
+    ProcessItem1000CoinsRemoval(Player:player, Quantity:int):void =
+        LogDebug("Inventory decreased for 💰 1000 Coins x{Quantity}; reconcile saved state.")
+        Item1000Coins_RemovedSignal.Signal((Player, Quantity))
+
+    QueueItem1000CoinsConsumeIntent(Player:player, Quantity:int):int =
+        var NextId:int = 1
+        if (CurrentId := Item1000Coins_NextConsumeRequestIds[Player]):
+            set NextId = CurrentId + 1
+        if (set Item1000Coins_NextConsumeRequestIds[Player] = NextId) {}
+        var Pending:[]tuple(int, int, logic, int) = array{}
+        if (Current := Item1000Coins_PendingConsumeIntents[Player]):
+            set Pending = Current
+        set Pending += array{(NextId, Quantity, false, 0)}
+        if (set Item1000Coins_PendingConsumeIntents[Player] = Pending) {}
+        NextId
+
+    RemoveItem1000CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item1000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending, Request(0) <> RequestId):
+                set Updated += array{Request}
+            if (set Item1000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    RecordItem1000CoinsConsumeDelta(Player:player, Quantity:int):void =
+        var Remaining:int = Quantity
+        LogDebug("[AUTO-CONSUME] negative delta observed key=coins_1000 quantity={Quantity}.")
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item1000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                RequestId := Request(0)
+                var RequestedRemaining:int = Request(1)
+                OperationSucceeded := Request(2)
+                var BufferedMatched:int = Request(3)
+                if (Remaining > 0):
+                    MatchedNow := if (RequestedRemaining < Remaining) then RequestedRemaining else Remaining
+                    set Remaining -= MatchedNow
+                    set RequestedRemaining -= MatchedNow
+                    set BufferedMatched += MatchedNow
+                if (OperationSucceeded?, BufferedMatched > 0):
+                    EmitItem1000CoinsConsumed(Player, BufferedMatched, RequestId)
+                    set BufferedMatched = 0
+                if (RequestedRemaining > 0 or BufferedMatched > 0 or not OperationSucceeded?):
+                    set Updated += array{(RequestId, RequestedRemaining, OperationSucceeded, BufferedMatched)}
+            if (set Item1000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ConfirmItem1000CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item1000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                if (Request(0) = RequestId):
+                    RequestedRemaining := Request(1)
+                    var BufferedMatched:int = Request(3)
+                    if (BufferedMatched > 0):
+                        EmitItem1000CoinsConsumed(Player, BufferedMatched, RequestId)
+                    if (RequestedRemaining > 0):
+                        set Updated += array{(RequestId, RequestedRemaining, true, 0)}
+                else:
+                    set Updated += array{Request}
+            if (set Item1000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ClearItem1000CoinsConsumeIntents(Player:player):void =
+        if (set Item1000Coins_PendingConsumeIntents[Player] = array{}) {}
+        if (set Item1000Coins_NextConsumeRequestIds[Player] = 0) {}
+
+    ExpireItem1000CoinsConsumeIntent(Player:player, RequestId:int)<suspends>:void =
+        Sleep(30.0)
+        RemoveItem1000CoinsConsumeIntent(Player, RequestId)
+
+    ConsumeItem1000Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            RequestId := QueueItem1000CoinsConsumeIntent(Player, Quantity)
+            spawn{ExpireItem1000CoinsConsumeIntent(Player, RequestId)}
+            LogDebug("[AUTO-CONSUME] consume requested key=coins_1000 quantity={Quantity} request={RequestId}.")
+            Result := ConsumeEntitlement(Player, Entitlements.coins_1000_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogDebug("[AUTO-CONSUME] native consume result=false key=coins_1000 request={RequestId}.")
+                RemoveItem1000CoinsConsumeIntent(Player, RequestId)
+                LogError("ConsumeItem1000Coins returned false for 💰 1000 Coins; no Consumed event will be emitted.")
+            else:
+                LogDebug("[AUTO-CONSUME] native consume result=true key=coins_1000 request={RequestId}.")
+                ConfirmItem1000CoinsConsumeIntent(Player, RequestId)
+            return Result
+        LogWarning("ConsumeItem1000Coins called with a non-positive quantity.")
+        return false
+
+    # Yield one scheduler turn so the authoritative grant callback can finish before native consumption observes inventory state.
+    AutoConsumeItem1000Coins(Player:player, Quantity:int)<suspends>:void =
+        Sleep(0.0)
+        ConsumeItem1000Coins(Player, Quantity)
+
+    EmitItem1000CoinsConsumed(Player:player, Quantity:int, RequestId:int):void =
+        LogDebug("[AUTO-CONSUME] consumed outcome emitted key=coins_1000 quantity={Quantity} request={RequestId}.")
+        Item1000Coins_ConsumedSignal.Signal((Player, Quantity))
+
+    GrantItem1000Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.coins_1000_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantItem1000Coins returned false for 💰 1000 Coins.")
+            return Result
+        LogWarning("GrantItem1000Coins called with a non-positive quantity.")
+        return false
+
+    EmitItem5000CoinsGranted(Player:player, Quantity:int):void =
+        Item5000Coins_GrantedSignal.Signal((Player, Quantity))
+
+    ProcessItem5000CoinsGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted 🤑 5000 Coins x{Quantity}.")
+        LogDebug("[AUTO-CONSUME] grant observed key=coins_5000 quantity={Quantity}.")
+        EmitItem5000CoinsGranted(Player, Quantity)
+        spawn{AutoConsumeItem5000Coins(Player, Quantity)}
+
+    ProcessItem5000CoinsRemoval(Player:player, Quantity:int):void =
+        LogDebug("Inventory decreased for 🤑 5000 Coins x{Quantity}; reconcile saved state.")
+        Item5000Coins_RemovedSignal.Signal((Player, Quantity))
+
+    QueueItem5000CoinsConsumeIntent(Player:player, Quantity:int):int =
+        var NextId:int = 1
+        if (CurrentId := Item5000Coins_NextConsumeRequestIds[Player]):
+            set NextId = CurrentId + 1
+        if (set Item5000Coins_NextConsumeRequestIds[Player] = NextId) {}
+        var Pending:[]tuple(int, int, logic, int) = array{}
+        if (Current := Item5000Coins_PendingConsumeIntents[Player]):
+            set Pending = Current
+        set Pending += array{(NextId, Quantity, false, 0)}
+        if (set Item5000Coins_PendingConsumeIntents[Player] = Pending) {}
+        NextId
+
+    RemoveItem5000CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item5000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending, Request(0) <> RequestId):
+                set Updated += array{Request}
+            if (set Item5000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    RecordItem5000CoinsConsumeDelta(Player:player, Quantity:int):void =
+        var Remaining:int = Quantity
+        LogDebug("[AUTO-CONSUME] negative delta observed key=coins_5000 quantity={Quantity}.")
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item5000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                RequestId := Request(0)
+                var RequestedRemaining:int = Request(1)
+                OperationSucceeded := Request(2)
+                var BufferedMatched:int = Request(3)
+                if (Remaining > 0):
+                    MatchedNow := if (RequestedRemaining < Remaining) then RequestedRemaining else Remaining
+                    set Remaining -= MatchedNow
+                    set RequestedRemaining -= MatchedNow
+                    set BufferedMatched += MatchedNow
+                if (OperationSucceeded?, BufferedMatched > 0):
+                    EmitItem5000CoinsConsumed(Player, BufferedMatched, RequestId)
+                    set BufferedMatched = 0
+                if (RequestedRemaining > 0 or BufferedMatched > 0 or not OperationSucceeded?):
+                    set Updated += array{(RequestId, RequestedRemaining, OperationSucceeded, BufferedMatched)}
+            if (set Item5000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ConfirmItem5000CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item5000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                if (Request(0) = RequestId):
+                    RequestedRemaining := Request(1)
+                    var BufferedMatched:int = Request(3)
+                    if (BufferedMatched > 0):
+                        EmitItem5000CoinsConsumed(Player, BufferedMatched, RequestId)
+                    if (RequestedRemaining > 0):
+                        set Updated += array{(RequestId, RequestedRemaining, true, 0)}
+                else:
+                    set Updated += array{Request}
+            if (set Item5000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ClearItem5000CoinsConsumeIntents(Player:player):void =
+        if (set Item5000Coins_PendingConsumeIntents[Player] = array{}) {}
+        if (set Item5000Coins_NextConsumeRequestIds[Player] = 0) {}
+
+    ExpireItem5000CoinsConsumeIntent(Player:player, RequestId:int)<suspends>:void =
+        Sleep(30.0)
+        RemoveItem5000CoinsConsumeIntent(Player, RequestId)
+
+    ConsumeItem5000Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            RequestId := QueueItem5000CoinsConsumeIntent(Player, Quantity)
+            spawn{ExpireItem5000CoinsConsumeIntent(Player, RequestId)}
+            LogDebug("[AUTO-CONSUME] consume requested key=coins_5000 quantity={Quantity} request={RequestId}.")
+            Result := ConsumeEntitlement(Player, Entitlements.coins_5000_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogDebug("[AUTO-CONSUME] native consume result=false key=coins_5000 request={RequestId}.")
+                RemoveItem5000CoinsConsumeIntent(Player, RequestId)
+                LogError("ConsumeItem5000Coins returned false for 🤑 5000 Coins; no Consumed event will be emitted.")
+            else:
+                LogDebug("[AUTO-CONSUME] native consume result=true key=coins_5000 request={RequestId}.")
+                ConfirmItem5000CoinsConsumeIntent(Player, RequestId)
+            return Result
+        LogWarning("ConsumeItem5000Coins called with a non-positive quantity.")
+        return false
+
+    # Yield one scheduler turn so the authoritative grant callback can finish before native consumption observes inventory state.
+    AutoConsumeItem5000Coins(Player:player, Quantity:int)<suspends>:void =
+        Sleep(0.0)
+        ConsumeItem5000Coins(Player, Quantity)
+
+    EmitItem5000CoinsConsumed(Player:player, Quantity:int, RequestId:int):void =
+        LogDebug("[AUTO-CONSUME] consumed outcome emitted key=coins_5000 quantity={Quantity} request={RequestId}.")
+        Item5000Coins_ConsumedSignal.Signal((Player, Quantity))
+
+    GrantItem5000Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.coins_5000_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantItem5000Coins returned false for 🤑 5000 Coins.")
+            return Result
+        LogWarning("GrantItem5000Coins called with a non-positive quantity.")
+        return false
+
+    EmitItem10000CoinsGranted(Player:player, Quantity:int):void =
+        Item10000Coins_GrantedSignal.Signal((Player, Quantity))
+
+    ProcessItem10000CoinsGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted 🤑 10000 Coins x{Quantity}.")
+        LogDebug("[AUTO-CONSUME] grant observed key=coins_10000 quantity={Quantity}.")
+        EmitItem10000CoinsGranted(Player, Quantity)
+        spawn{AutoConsumeItem10000Coins(Player, Quantity)}
+
+    ProcessItem10000CoinsRemoval(Player:player, Quantity:int):void =
+        LogDebug("Inventory decreased for 🤑 10000 Coins x{Quantity}; reconcile saved state.")
+        Item10000Coins_RemovedSignal.Signal((Player, Quantity))
+
+    QueueItem10000CoinsConsumeIntent(Player:player, Quantity:int):int =
+        var NextId:int = 1
+        if (CurrentId := Item10000Coins_NextConsumeRequestIds[Player]):
+            set NextId = CurrentId + 1
+        if (set Item10000Coins_NextConsumeRequestIds[Player] = NextId) {}
+        var Pending:[]tuple(int, int, logic, int) = array{}
+        if (Current := Item10000Coins_PendingConsumeIntents[Player]):
+            set Pending = Current
+        set Pending += array{(NextId, Quantity, false, 0)}
+        if (set Item10000Coins_PendingConsumeIntents[Player] = Pending) {}
+        NextId
+
+    RemoveItem10000CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item10000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending, Request(0) <> RequestId):
+                set Updated += array{Request}
+            if (set Item10000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    RecordItem10000CoinsConsumeDelta(Player:player, Quantity:int):void =
+        var Remaining:int = Quantity
+        LogDebug("[AUTO-CONSUME] negative delta observed key=coins_10000 quantity={Quantity}.")
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item10000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                RequestId := Request(0)
+                var RequestedRemaining:int = Request(1)
+                OperationSucceeded := Request(2)
+                var BufferedMatched:int = Request(3)
+                if (Remaining > 0):
+                    MatchedNow := if (RequestedRemaining < Remaining) then RequestedRemaining else Remaining
+                    set Remaining -= MatchedNow
+                    set RequestedRemaining -= MatchedNow
+                    set BufferedMatched += MatchedNow
+                if (OperationSucceeded?, BufferedMatched > 0):
+                    EmitItem10000CoinsConsumed(Player, BufferedMatched, RequestId)
+                    set BufferedMatched = 0
+                if (RequestedRemaining > 0 or BufferedMatched > 0 or not OperationSucceeded?):
+                    set Updated += array{(RequestId, RequestedRemaining, OperationSucceeded, BufferedMatched)}
+            if (set Item10000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ConfirmItem10000CoinsConsumeIntent(Player:player, RequestId:int):void =
+        var Updated:[]tuple(int, int, logic, int) = array{}
+        if (Pending := Item10000Coins_PendingConsumeIntents[Player]):
+            for (Request : Pending):
+                if (Request(0) = RequestId):
+                    RequestedRemaining := Request(1)
+                    var BufferedMatched:int = Request(3)
+                    if (BufferedMatched > 0):
+                        EmitItem10000CoinsConsumed(Player, BufferedMatched, RequestId)
+                    if (RequestedRemaining > 0):
+                        set Updated += array{(RequestId, RequestedRemaining, true, 0)}
+                else:
+                    set Updated += array{Request}
+            if (set Item10000Coins_PendingConsumeIntents[Player] = Updated) {}
+
+    ClearItem10000CoinsConsumeIntents(Player:player):void =
+        if (set Item10000Coins_PendingConsumeIntents[Player] = array{}) {}
+        if (set Item10000Coins_NextConsumeRequestIds[Player] = 0) {}
+
+    ExpireItem10000CoinsConsumeIntent(Player:player, RequestId:int)<suspends>:void =
+        Sleep(30.0)
+        RemoveItem10000CoinsConsumeIntent(Player, RequestId)
+
+    ConsumeItem10000Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            RequestId := QueueItem10000CoinsConsumeIntent(Player, Quantity)
+            spawn{ExpireItem10000CoinsConsumeIntent(Player, RequestId)}
+            LogDebug("[AUTO-CONSUME] consume requested key=coins_10000 quantity={Quantity} request={RequestId}.")
+            Result := ConsumeEntitlement(Player, Entitlements.coins_10000_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogDebug("[AUTO-CONSUME] native consume result=false key=coins_10000 request={RequestId}.")
+                RemoveItem10000CoinsConsumeIntent(Player, RequestId)
+                LogError("ConsumeItem10000Coins returned false for 🤑 10000 Coins; no Consumed event will be emitted.")
+            else:
+                LogDebug("[AUTO-CONSUME] native consume result=true key=coins_10000 request={RequestId}.")
+                ConfirmItem10000CoinsConsumeIntent(Player, RequestId)
+            return Result
+        LogWarning("ConsumeItem10000Coins called with a non-positive quantity.")
+        return false
+
+    # Yield one scheduler turn so the authoritative grant callback can finish before native consumption observes inventory state.
+    AutoConsumeItem10000Coins(Player:player, Quantity:int)<suspends>:void =
+        Sleep(0.0)
+        ConsumeItem10000Coins(Player, Quantity)
+
+    EmitItem10000CoinsConsumed(Player:player, Quantity:int, RequestId:int):void =
+        LogDebug("[AUTO-CONSUME] consumed outcome emitted key=coins_10000 quantity={Quantity} request={RequestId}.")
+        Item10000Coins_ConsumedSignal.Signal((Player, Quantity))
+
+    GrantItem10000Coins<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.coins_10000_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantItem10000Coins returned false for 🤑 10000 Coins.")
+            return Result
+        LogWarning("GrantItem10000Coins called with a non-positive quantity.")
+        return false
+
+    EmitDurableEntitlementGranted(Player:player, Quantity:int):void =
+        DurableEntitlement_GrantedSignal.Signal((Player, Quantity))
+        for (Trigger : DurableEntitlement_SuccessTriggers):
+            Trigger.Trigger(Player)
+
+    ProcessDurableEntitlementGrant(Player:player, Quantity:int):void =
+        LogDebug("Granted Durable Entitlement x{Quantity}.")
+        EmitDurableEntitlementGranted(Player, Quantity)
+
+    ProcessDurableEntitlementRemoval(Player:player, Quantity:int):void =
+        LogDebug("Ownership removed for Durable Entitlement x{Quantity}; reconcile saved state.")
+        DurableEntitlement_RemovedSignal.Signal((Player, Quantity))
+
+    GrantDurableEntitlement<public>(Player:player, Quantity:int)<suspends>:logic =
+        if (Quantity > 0):
+            Result := GrantEntitlement(Player, Entitlements.durable_entitlement_entitlement, ?Count := Quantity)
+            if (not Result?):
+                LogError("GrantDurableEntitlement returned false for Durable Entitlement.")
+            return Result
+        LogWarning("GrantDurableEntitlement called with a non-positive quantity.")
+        return false
+
+    GetPremiumPowerPassCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.power_pass_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasPremiumPowerPass<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetPremiumPowerPassCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetSeekerPassCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.seeker_pass_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasSeekerPass<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetSeekerPassCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetItem100CoinsCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.coins_100_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasItem100Coins<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetItem100CoinsCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetItem500CoinsCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.coins_500_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasItem500Coins<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetItem500CoinsCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetItem1000CoinsCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.coins_1000_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasItem1000Coins<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetItem1000CoinsCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetItem5000CoinsCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.coins_5000_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasItem5000Coins<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetItem5000CoinsCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetItem10000CoinsCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.coins_10000_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasItem10000Coins<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetItem10000CoinsCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    GetDurableEntitlementCount<public>(Player:player)<suspends>:int =
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.durable_entitlement_entitlement)
+        if (Purchase := Purchases[0]):
+            return Purchase(1)
+        0
+
+    HasDurableEntitlement<public>(Player:player)<suspends>:logic =
+        OwnedCount := GetDurableEntitlementCount(Player)
+        if (OwnedCount > 0):
+            return true
+        false
+
+    ExecutePurchase(Player:player, OfferToBuy:offer, OfferLabel:string)<suspends>:void =
+        LogDebug("Opening purchase for {OfferLabel}.")
+        LogDebug("[UTM-PROMPT-TRACE] P6 generated purchase entered product={OfferLabel}.")
+        LogDebug("[UTM-PROMPT-TRACE] P7 Marketplace invoked product={OfferLabel}.")
+        WasPurchased := BuyOffer(Player, OfferToBuy)
+        if (WasPurchased?):
+            LogDebug("[UTM-PROMPT-TRACE] P8 returned/accepted product={OfferLabel}.")
+        else:
+            LogDebug("[UTM-PROMPT-TRACE] P8 returned/rejected product={OfferLabel}.")
+            LogDebug("Purchase was not completed for {OfferLabel}.")
+        ReleaseMarketplaceUI(Player)
+
+    ExecuteStorefront(Player:player, OffersToShow:[]offer, Title:message)<suspends>:void =
+        LogDebug("Opening storefront.")
+        ShowOffersDialog(Player, OffersToShow, ?Title := Title)
+        LogDebug("Storefront closed.")
+        ReleaseMarketplaceUI(Player)
+
+    OpenPremiumPowerPassPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=power_pass product=⭐ Premium Power Pass.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=power_pass product=⭐ Premium Power Pass.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.premium_power_pass_offer{}, "⭐ Premium Power Pass")}
+
+    OnSeekerPassTriggerActivated(MaybeAgent:?agent):void =
+        LogDebug("SeekerPass purchase trigger callback received.")
+        if (Agent := MaybeAgent?):
+            if (Player := player[Agent]):
+                OpenSeekerPassPurchase(Player)
+            else:
+                LogDebug("SeekerPass purchase trigger did not resolve to a player.")
+        else:
+            LogDebug("SeekerPass purchase trigger had no agent.")
+
+    OpenSeekerPassPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=seeker_pass product=🔦 Seeker Pass.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=seeker_pass product=🔦 Seeker Pass.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.seeker_pass_offer{}, "🔦 Seeker Pass")}
+
+    OpenItem100CoinsPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=coins_100 product=💰 100 Coins.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=coins_100 product=💰 100 Coins.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.item_100_coins_offer{}, "💰 100 Coins")}
+
+    OpenItem500CoinsPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=coins_500 product=💰 500 Coins.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=coins_500 product=💰 500 Coins.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.item_500_coins_offer{}, "💰 500 Coins")}
+
+    OpenItem1000CoinsPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=coins_1000 product=💰 1000 Coins.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=coins_1000 product=💰 1000 Coins.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.item_1000_coins_offer{}, "💰 1000 Coins")}
+
+    OpenItem5000CoinsPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=coins_5000 product=🤑 5000 Coins.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=coins_5000 product=🤑 5000 Coins.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.item_5000_coins_offer{}, "🤑 5000 Coins")}
+
+    OpenItem10000CoinsPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=coins_10000 product=🤑 10000 Coins.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=coins_10000 product=🤑 10000 Coins.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.item_10000_coins_offer{}, "🤑 10000 Coins")}
+
+    OnDurableEntitlementTriggerActivated(MaybeAgent:?agent):void =
+        LogDebug("DurableEntitlement purchase trigger callback received.")
+        if (Agent := MaybeAgent?):
+            if (Player := player[Agent]):
+                OpenDurableEntitlementPurchase(Player)
+            else:
+                LogDebug("DurableEntitlement purchase trigger did not resolve to a player.")
+        else:
+            LogDebug("DurableEntitlement purchase trigger had no agent.")
+
+    OpenDurableEntitlementPurchase<public>(Player:player):void =
+        LogDebug("[UTM-PROMPT-TRACE] P4 managed device received key=durable_entitlement product=Durable Entitlement.")
+        LogDebug("[UTM-PROMPT-TRACE] P5 key/product resolved key=durable_entitlement product=Durable Entitlement.")
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ExecutePurchase(Player, ManagedOffers.durable_entitlement_offer{}, "Durable Entitlement")}
+
+    AllOffersStoreTitle<localizes>:message = "All Offers"
+
+    ShowAllOffers(Player:player)<suspends>:void =
+        ExecuteStorefront(Player, array{ManagedOffers.premium_power_pass_offer{}, ManagedOffers.seeker_pass_offer{}, ManagedOffers.item_100_coins_offer{}, ManagedOffers.item_500_coins_offer{}, ManagedOffers.item_1000_coins_offer{}, ManagedOffers.item_5000_coins_offer{}, ManagedOffers.item_10000_coins_offer{}, ManagedOffers.durable_entitlement_offer{}}, AllOffersStoreTitle)
+
+    OpenAllOffersStore<public>(Player:player):void =
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ShowAllOffers(Player)}
+
+    CoinShopTitle<localizes>:message = "Coin Shop"
+
+    ShowCoinShopOffers(Player:player)<suspends>:void =
+        ExecuteStorefront(Player, array{ManagedOffers.item_100_coins_offer{}, ManagedOffers.item_500_coins_offer{}, ManagedOffers.item_1000_coins_offer{}, ManagedOffers.item_5000_coins_offer{}, ManagedOffers.item_10000_coins_offer{}}, CoinShopTitle)
+
+    OpenCoinShop<public>(Player:player):void =
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ShowCoinShopOffers(Player)}
+
+    NotEnoughCurrencyTitle<localizes>:message = "Not Enough Currency"
+
+    ShowNotEnoughCurrencyOffers(Player:player)<suspends>:void =
+        ExecuteStorefront(Player, array{ManagedOffers.item_100_coins_offer{}, ManagedOffers.item_500_coins_offer{}, ManagedOffers.item_1000_coins_offer{}, ManagedOffers.item_5000_coins_offer{}, ManagedOffers.item_10000_coins_offer{}, ManagedOffers.premium_power_pass_offer{}}, NotEnoughCurrencyTitle)
+
+    OpenNotEnoughCurrency<public>(Player:player):void =
+        Acquired := TryAcquireMarketplaceUI(Player)
+        if (Acquired?):
+            spawn{ShowNotEnoughCurrencyOffers(Player)}
+
+    # Batch reconciliation uses the Transaction Manager-owned derived base so one Marketplace query covers every managed type.
+    # Each concrete subtype is classified locally; missing types remain at zero and still signal their event.
+    ReconcilePlayerEntitlements(Player:player)<suspends>:void =
+        LogDebug("Reconciliation started for player.")
+        var PremiumPowerPassOwnedCount:int = 0
+        var SeekerPassOwnedCount:int = 0
+        var Item100CoinsOwnedCount:int = 0
+        var Item500CoinsOwnedCount:int = 0
+        var Item1000CoinsOwnedCount:int = 0
+        var Item5000CoinsOwnedCount:int = 0
+        var Item10000CoinsOwnedCount:int = 0
+        var DurableEntitlementOwnedCount:int = 0
+        Purchases := GetPurchasedEntitlements(Player, Entitlements.basic_entitlement)
+        for (Purchase : Purchases):
+            if (Entitlements.power_pass_entitlement[Purchase(0)]):
+                set PremiumPowerPassOwnedCount = PremiumPowerPassOwnedCount + Purchase(1)
+            if (Entitlements.seeker_pass_entitlement[Purchase(0)]):
+                set SeekerPassOwnedCount = SeekerPassOwnedCount + Purchase(1)
+            if (Entitlements.coins_100_entitlement[Purchase(0)]):
+                set Item100CoinsOwnedCount = Item100CoinsOwnedCount + Purchase(1)
+            if (Entitlements.coins_500_entitlement[Purchase(0)]):
+                set Item500CoinsOwnedCount = Item500CoinsOwnedCount + Purchase(1)
+            if (Entitlements.coins_1000_entitlement[Purchase(0)]):
+                set Item1000CoinsOwnedCount = Item1000CoinsOwnedCount + Purchase(1)
+            if (Entitlements.coins_5000_entitlement[Purchase(0)]):
+                set Item5000CoinsOwnedCount = Item5000CoinsOwnedCount + Purchase(1)
+            if (Entitlements.coins_10000_entitlement[Purchase(0)]):
+                set Item10000CoinsOwnedCount = Item10000CoinsOwnedCount + Purchase(1)
+            if (Entitlements.durable_entitlement_entitlement[Purchase(0)]):
+                set DurableEntitlementOwnedCount = DurableEntitlementOwnedCount + Purchase(1)
+        PremiumPowerPass_ReconciledSignal.Signal((Player, PremiumPowerPassOwnedCount))
+        SeekerPass_ReconciledSignal.Signal((Player, SeekerPassOwnedCount))
+        Item100Coins_ReconciledSignal.Signal((Player, Item100CoinsOwnedCount))
+        Item500Coins_ReconciledSignal.Signal((Player, Item500CoinsOwnedCount))
+        Item1000Coins_ReconciledSignal.Signal((Player, Item1000CoinsOwnedCount))
+        Item5000Coins_ReconciledSignal.Signal((Player, Item5000CoinsOwnedCount))
+        Item10000Coins_ReconciledSignal.Signal((Player, Item10000CoinsOwnedCount))
+        DurableEntitlement_ReconciledSignal.Signal((Player, DurableEntitlementOwnedCount))
+        LogDebug("Reconciliation completed for player.")
