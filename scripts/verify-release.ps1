@@ -181,8 +181,11 @@ try {
     Write-Host "Verified packaged Agent Skill durable lifecycle contract: reconciliation plus persistent same-session Granted propagation." -ForegroundColor Green
 
     $forbiddenNames = @("WebView2Loader.dll", "msedgewebview2.exe", "hostfxr.dll", "hostpolicy.dll", "coreclr.dll", "node.exe")
+    $approvedNativeLoader = Join-Path $packageRoot "native/WebView2Loader.dll"
     $forbidden = @(Get-ChildItem -LiteralPath $packageRoot -Recurse -File | Where-Object {
-        $forbiddenNames -contains $_.Name -or $_.Name -like "*.runtimeconfig.json" -or $_.FullName -match "[\\/]WebView2Runtime[\\/]" -or $_.FullName -match "[\\/]\.runtime[\\/]"
+        $pinnedBridgeLoader = $expectedVersion -eq "4.7.0" -and $_.FullName -eq $approvedNativeLoader -and
+            (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash -eq "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+        (-not $pinnedBridgeLoader) -and ($forbiddenNames -contains $_.Name -or $_.Name -like "*.runtimeconfig.json" -or $_.FullName -match "[\\/]WebView2Runtime[\\/]" -or $_.FullName -match "[\\/]\.runtime[\\/]")
     })
     if ($forbidden) { throw "The Electron release contains obsolete WebView2, .NET, or standalone Node runtime files: $($forbidden.FullName -join ', ')" }
 
