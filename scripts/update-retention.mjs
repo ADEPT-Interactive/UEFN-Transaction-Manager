@@ -52,6 +52,7 @@ export function planRetention(objects, { prefix, version }) {
 }
 
 export function readUpdatePair(version, feeds) {
+  if (!versionPattern.test(version)) throw new Error('Update pair requires a stable major.minor.patch version.');
   const name = `UEFN-Transaction-Manager-Setup-${version}.exe`;
   const zip = `UEFN-Transaction-Manager-${version}-Portable.zip`;
   const installed = load(feeds['latest.yml']?.toString('utf8') ?? '');

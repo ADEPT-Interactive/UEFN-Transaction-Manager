@@ -39,6 +39,33 @@ jobs:
           if ($tags -contains $env:GITHUB_REF_NAME) { throw "A public release already exists for $env:GITHUB_REF_NAME." }
       - run: npm ci
       - run: npm run install:electron-runtime
+      - name: Verify historical and current updater SDK recovery with inert loopback bytes
+        shell: pwsh
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          if ($version -eq "4.7.0") {
+            # Keep the original test's exact 4.6.1 dependency lock and implementation.
+            # Fetch the already-reviewed public v5.0.0 source; no test pin is weakened.
+            $baseline = "e9f83791288eafa34786f6b9e458a1bffa82f933"
+            git fetch --depth 1 origin refs/tags/v5.0.0
+            if ($LASTEXITCODE -ne 0) { throw "Cannot fetch exact historical updater source." }
+            $dir = Join-Path $env:RUNNER_TEMP ("utm-legacy-baseline-" + [guid]::NewGuid().ToString("N"))
+            git worktree add --detach $dir $baseline
+            if ($LASTEXITCODE -ne 0) { throw "Cannot prepare historical SDK." }
+            Push-Location $dir
+            try {
+              if ((git rev-parse HEAD) -ne $baseline) { throw "Historical SDK revision differs." }
+              npm ci --ignore-scripts
+              if ($LASTEXITCODE -ne 0) { throw "Historical dependency install failed." }
+              python -B scripts/utm5-release/updater_probe.py
+              if ($LASTEXITCODE -ne 0) { throw "Historical exact updater probe failed." }
+            } finally { Pop-Location }
+            python -B scripts/utm5-release/public_updater_probe.py
+            if ($LASTEXITCODE -ne 0) { throw "Public compatibility updater probe failed." }
+          } else {
+            python -B scripts/utm5-release/updater_probe.py
+            if ($LASTEXITCODE -ne 0) { throw "Legacy updater probe failed." }
+          }
       - name: Check compatibility bridge inputs and retained update policy
         run: |
           python -B -m unittest discover -s scripts/utm5-release -p test_public_bridge_input.py
