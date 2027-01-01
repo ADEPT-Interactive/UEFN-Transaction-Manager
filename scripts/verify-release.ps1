@@ -104,6 +104,33 @@ try {
     $desktopFileName = "UEFN Transaction Manager.exe"
     $desktop = Join-Path $packageRoot $desktopFileName
     $appRoot = Join-Path $packageRoot "resources\app"
+    if ($expectedVersion -eq "4.7.0") {
+        $route = Join-Path $toolRoot "next/bridge/public_route.cjs"
+        $seven = Get-Command 7z.exe -ErrorAction SilentlyContinue
+        $sevenPath = if ($seven) { $seven.Source } else { Join-Path $env:ProgramFiles "7-Zip/7z.exe" }
+        if (-not (Test-Path -LiteralPath $sevenPath -PathType Leaf)) { throw "7-Zip is required for compatibility installer readback." }
+        $installedRoot = Join-Path $extractRoot "installed-readback"
+        & $sevenPath x $installer "-o$installedRoot" -y | Out-Null
+        if ($LASTEXITCODE -notin @(0,1)) { throw "Could not inspect the compatibility installer." }
+        $installedExe = Join-Path $installedRoot "UEFN Transaction Manager.exe"
+        $installedVersion = Get-Content -Raw -LiteralPath (Join-Path $installedRoot "resources/app/version.json") | ConvertFrom-Json
+        if ($installedVersion.version -ne $expectedVersion -or $installedVersion.sourceRevision -ne $expectedSourceRevision -or (Test-Path -LiteralPath (Join-Path $installedRoot "portable.json"))) {
+            throw "Installer version, source or distribution changed."
+        }
+        $installedProvider = Get-Content -Raw -LiteralPath (Join-Path $installedRoot "resources/app-update.yml")
+        if ($installedProvider -ne $updaterText) { throw "Installer and portable updater configuration differ." }
+        foreach ($root in @($packageRoot,$installedRoot)) {
+            foreach ($module in @("entry","host","payload","review","resume","transition","export","authorization","public_route")) {
+                $source = Join-Path $toolRoot "next/bridge/$module.cjs"
+                $deliverable = Join-Path $root "resources/app/dist-electron/utm5-migration/$module.cjs"
+                if ((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $deliverable).Hash) { throw "Changed compatibility module: $module" }
+            }
+            if (-not (Test-Path -LiteralPath (Join-Path $root "resources/utm5-attribution/LICENSE"))) { throw "Missing native attribution." }
+        }
+        & node -e "const check=require(process.argv[1]).checkedPayload;if(!check(process.argv[2],'installed')||!check(process.argv[3],'portable'))throw Error('Native bridge payload mismatch');" $route $installedExe $desktop
+        if ($LASTEXITCODE -ne 0) { throw "Final compatibility artifact readback failed." }
+        Write-Host "Verified final installer and portable native migration inputs, retained modules and production updater configuration."
+    }
     $server = Join-Path $appRoot "dist\server.cjs"
     $required = @(
         $desktop,

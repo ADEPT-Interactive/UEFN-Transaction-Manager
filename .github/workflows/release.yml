@@ -39,7 +39,26 @@ jobs:
           if ($tags -contains $env:GITHUB_REF_NAME) { throw "A public release already exists for $env:GITHUB_REF_NAME." }
       - run: npm ci
       - run: npm run install:electron-runtime
-      - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1
+      - name: Check compatibility bridge inputs and retained update policy
+        run: |
+          python -B -m unittest discover -s scripts/utm5-release -p test_public_bridge_input.py
+          node --test scripts/utm5-release/test-public-route.cjs tests/update-retention.test.mjs tests/legacy-release-guard.test.mjs
+      - name: Build the exact legacy package, including the public bridge only when pinned
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          $arguments = @()
+          if ($version -eq "4.7.0") {
+            $dir = Join-Path $env:RUNNER_TEMP ("utm5-public-" + [guid]::NewGuid().ToString("N"))
+            New-Item -ItemType Directory -Path $dir | Out-Null
+            gh release download v5.0.0 --repo ADEPT-Interactive/UEFN-Transaction-Manager --pattern UEFN-Transaction-Manager-5.0.0-Windows-x64.zip --dir $dir
+            if ($LASTEXITCODE -ne 0) { throw "Cannot retrieve pinned UTM 5 release." }
+            $arguments += @("-PublicBridgeArchive", (Join-Path $dir "UEFN-Transaction-Manager-5.0.0-Windows-x64.zip"))
+          }
+          & powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1 @arguments
+          if ($LASTEXITCODE -ne 0) { throw "Release package failed." }
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1
       - name: Stage and verify immutable R2 update objects
         shell: pwsh
