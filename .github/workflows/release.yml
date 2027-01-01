@@ -87,6 +87,29 @@ jobs:
           & powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1 @arguments
           if ($LASTEXITCODE -ne 0) { throw "Release package failed." }
       - run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-release.ps1
+      - name: Verify genuine installed 4.6.1 upgrade on disposable Windows runner
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content version.json -Raw | ConvertFrom-Json).version
+          if ($version -eq "4.7.0") {
+            if ($env:GITHUB_ACTIONS -ne "true" -or $env:RUNNER_ENVIRONMENT -ne "github-hosted") {
+              throw "The registered upgrade test requires a disposable GitHub-hosted runner."
+            }
+            $dir = Join-Path $env:RUNNER_TEMP ("utm-installed-upgrade-" + [guid]::NewGuid().ToString("N"))
+            New-Item -ItemType Directory -Path $dir | Out-Null
+            gh release download v4.6.1 --repo ADEPT-Interactive/UEFN-Transaction-Manager --pattern UEFN-Transaction-Manager-Installer.exe --dir $dir
+            if ($LASTEXITCODE -ne 0) { throw "Cannot retrieve published 4.6.1 baseline." }
+            $baseline = Join-Path $dir "UEFN-Transaction-Manager-Installer.exe"
+            if ((Get-Item -LiteralPath $baseline).Length -ne 111248329 -or
+                (Get-FileHash -LiteralPath $baseline -Algorithm SHA256).Hash -ne "4cf993b12f060151782b61673b44be3d52c5363cf64af91a7ad8eb73913a66aa") {
+              throw "Published baseline does not match the reviewed release."
+            }
+            $candidate = (Resolve-Path -LiteralPath "release/UEFN-Transaction-Manager-Setup-4.7.0.exe").Path
+            & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/verify-installer-upgrade.ps1 -BaselineInstaller $baseline -CandidateInstaller $candidate -BaselineVersion 4.6.1 -IsolationRoot (Join-Path $dir "test-root") -NaturalPath
+            if ($LASTEXITCODE -ne 0) { throw "Registered upgrade acceptance failed." }
+          }
       - name: Stage and verify immutable R2 update objects
         shell: pwsh
         env:
