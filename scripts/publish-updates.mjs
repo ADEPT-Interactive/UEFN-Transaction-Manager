@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { S3Client, GetObjectCommand, PutObjectCommand, CopyObjectCommand, DeleteObjectsCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
-import { checkPromotionOrigin, pruneUpdates, readUpdatePair, releaseObjectNames } from './update-retention.mjs';
+import { checkPromotionOrigin, pruneUpdates, readUpdatePair, releaseObjectNames, bridgeFullDownload, assertBridgeBlockmapAbsent } from './update-retention.mjs';
 import { assertLegacyVersion } from './legacy-release-guard.mjs';
 
 const DEFAULT_BUCKET = 'adept-software-updates';
@@ -81,14 +81,14 @@ async function releaseFiles(args) {
     { local: path.join(root, portableName), name: portableName, type: 'application/zip', cache: 'public, max-age=31536000, immutable' },
     { local: path.join(root, 'portable-latest.json'), name: `manifests/${portableManifestName}`, type: 'application/json; charset=utf-8', cache: 'public, max-age=31536000, immutable' },
   ];
-  for (const entry of entries) entry.body = await fs.readFile(entry.local);
-  return entries;
+  const allowed = new Set(releaseObjectNames(args.version));
+  const selected = entries.filter(entry => allowed.has(entry.name));
+  for (const entry of selected) entry.body = await fs.readFile(entry.local);
+  return selected;
 }
 
 async function remoteVersionedFiles(args) {
-  const installerName = `UEFN-Transaction-Manager-Setup-${args.version}.exe`;
-  const portableName = `UEFN-Transaction-Manager-${args.version}-Portable.zip`;
-  const names = [installerName, `${installerName}.blockmap`, `manifests/${args.version}.yml`, portableName, `manifests/portable-${args.version}.json`];
+  const names = releaseObjectNames(args.version);
   const entries = [];
   for (const name of names) {
     const response = await fetch(publicObjectUrl(args.publicUrl, objectKey(args.prefix, name)));
@@ -107,9 +107,12 @@ export function validateVersioned(args, entries) {
   const names = releaseObjectNames(args.version);
   const byName = new Map(entries.map(entry => [entry.name, entry.body]));
   if (entries.length !== names.length || names.some(name => !Buffer.isBuffer(byName.get(name)) || !byName.get(name).length)) {
-    throw new Error('Expected exactly five non-empty versioned UTM artifacts.');
+    throw new Error(`Expected exactly ${bridgeFullDownload(args.version) ? 'four' : 'five'} non-empty versioned UTM artifacts.`);
   }
-  const [installer, , yml, archive, json] = names.map(name => byName.get(name));
+  const installer = byName.get(`UEFN-Transaction-Manager-Setup-${args.version}.exe`);
+  const yml = byName.get(`manifests/${args.version}.yml`);
+  const archive = byName.get(`UEFN-Transaction-Manager-${args.version}-Portable.zip`);
+  const json = byName.get(`manifests/portable-${args.version}.json`);
   const feeds = { 'latest.yml': yml, 'portable-latest.json': json };
   const { installed, portable } = readUpdatePair(args.version, feeds);
   const digest = crypto.createHash('sha512').update(installer).digest('base64');
@@ -157,6 +160,7 @@ async function alreadyStaged(s3, args, entry) {
 export async function putVersioned(s3, args, entries, {log=console.log} = {}) {
   validateVersioned(args, entries);
   s3 ??= client();
+  await assertBridgeBlockmapAbsent(s3, args);
   const pending = [];
   for (const entry of entries) {
     if (!(await alreadyStaged(s3, args, entry))) pending.push(entry);
@@ -210,6 +214,11 @@ async function verifyVersioned(args, entries) {
     await verifyPublicObject(url, entry.body, entry.name, { range: entry.name.endsWith('.exe') });
   }
   await verifyUnknown(args.publicUrl, args.prefix);
+  if (bridgeFullDownload(args.version)) {
+    const blockmap = `UEFN-Transaction-Manager-Setup-${args.version}.exe.blockmap`;
+    const response = await fetch(publicObjectUrl(args.publicUrl, objectKey(args.prefix, blockmap)), { method: 'HEAD', redirect: 'manual', cache: 'no-store' });
+    if (response.status !== 404) throw new Error('Compatibility bridge requires a missing differential blockmap before promotion.');
+  }
   return feeds;
 }
 

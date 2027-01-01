@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { planRetention, pruneUpdates, releaseObjectNames } from '../scripts/update-retention.mjs';
+import { planRetention, pruneUpdates, releaseObjectNames, assertBridgeBlockmapAbsent } from '../scripts/update-retention.mjs';
 import { deletePrefix, promote, putVersioned, validateVersioned } from '../scripts/publish-updates.mjs';
 import { Readable } from 'node:stream';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
@@ -362,3 +362,37 @@ test('promotion prunes only after both mutable feeds pass public verification', 
     console.log = savedLog;
   }
 });
+
+test('4.7.0 bridge requires full verified download and retains pre-bridge fallback', async () => {
+  const bridge = {...args, version:'4.7.0', sourceRevision}
+  const names = releaseObjectNames(bridge.version)
+  assert.equal(names.length,4)
+  assert.ok(!names.some(n=>n.endsWith('.blockmap')))
+  const installedName=names.find(n=>n.endsWith('.exe'))
+  const portableName=names.find(n=>n.endsWith('.zip'))
+  const input = [
+    {name:installedName,body:exe},
+    {name:names.find(n=>n.endsWith('.yml')),body:Buffer.from(`version: 4.7.0
+files:
+  - url: ${installedName}
+    sha512: ${sha512}
+    size: ${exe.length}
+path: ${installedName}
+sha512: ${sha512}
+`)},
+    {name:portableName,body:zip},
+    {name:names.find(n=>n.endsWith('.json')),body:Buffer.from(JSON.stringify({version:'4.7.0',filename:portableName,path:portableName,sourceRevision,size:zip.length,sha256:crypto.createHash('sha256').update(zip).digest('hex')}))}
+  ]
+  assert.ok(validateVersioned(bridge,input))
+  assert.throws(()=>validateVersioned(bridge,[...input,{name:installedName+'.blockmap',body:Buffer.from('not allowed')}]), /four/)
+  const fallback=releaseObjectNames('4.6.1').map(name=>object(name))
+  const bridgeObjects=names.map(name=>object(name))
+  assert.deepEqual(planRetention([...fallback,...bridgeObjects],bridge),[])
+  assert.deepEqual(planRetention([...fallback,...bridgeObjects],{...bridge,version:'4.7.1'}),[])
+  const probes=[]
+  const absent={async send(cmd){probes.push(cmd.input.Key);throw Object.assign(Error('not found'),{name:'NotFound',$metadata:{httpStatusCode:404}})}}
+  await assertBridgeBlockmapAbsent(absent,bridge)
+  assert.deepEqual(probes,[`uem/stable/${installedName}.blockmap`])
+  await assert.rejects(assertBridgeBlockmapAbsent({async send(){return {}}},bridge),/already exists/)
+  await assert.rejects(assertBridgeBlockmapAbsent({async send(){throw Object.assign(Error('denied'),{name:'AccessDenied',$metadata:{httpStatusCode:403}})}},bridge),/denied/)
+})

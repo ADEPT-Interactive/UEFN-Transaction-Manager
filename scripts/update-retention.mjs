@@ -23,10 +23,14 @@ function isOlder(version, current) {
   return false;
 }
 
+// The compatibility bridge has been designed for verified full downloads;
+// previous legacy releases and their existing blockmap contracts are unchanged.
+export function bridgeFullDownload(version) { return version === '4.7.0'; }
+
 export function releaseObjectNames(version) {
   if (!versionPattern.test(version)) throw new Error('Retention requires a stable major.minor.patch version.');
   const installer = `UEFN-Transaction-Manager-Setup-${version}.exe`;
-  return [installer, `${installer}.blockmap`, `manifests/${version}.yml`,
+  return [installer, ...(bridgeFullDownload(version) ? [] : [`${installer}.blockmap`]), `manifests/${version}.yml`,
     `UEFN-Transaction-Manager-${version}-Portable.zip`, `manifests/portable-${version}.json`];
 }
 
@@ -38,12 +42,18 @@ export function planRetention(objects, { prefix, version }) {
     if (!object.Key?.startsWith(boundary)) return false;
     const name = object.Key.slice(boundary.length);
     const match = managedPatterns.map(pattern => name.match(pattern)).find(Boolean);
-    return match && isOlder(match[1], version);
+    if (!match || !isOlder(match[1], version)) return false;
+    // Retain the last pre-bridge release and all bridge-era releases indefinitely.
+    // They are separately verified fallbacks for existing clients.
+    if (!isOlder(version, '4.7.0') &&
+        (match[1] === '4.6.1' || !isOlder(match[1], '4.7.0'))) return false;
+    return true;
   });
 }
 
 export function readUpdatePair(version, feeds) {
-  const [name, , , zip] = releaseObjectNames(version);
+  const name = `UEFN-Transaction-Manager-Setup-${version}.exe`;
+  const zip = `UEFN-Transaction-Manager-${version}-Portable.zip`;
   const installed = load(feeds['latest.yml']?.toString('utf8') ?? '');
   const portable = JSON.parse(feeds['portable-latest.json']?.toString('utf8') ?? 'null');
   if (installed?.version !== version || installed.path !== name ||
@@ -60,10 +70,23 @@ async function originBytes(s3, args, name) {
   return Buffer.from(await result.Body.transformToByteArray());
 }
 
+export async function assertBridgeBlockmapAbsent(s3, args) {
+  if (!bridgeFullDownload(args.version)) return;
+  const name = `UEFN-Transaction-Manager-Setup-${args.version}.exe.blockmap`;
+  try {
+    await s3.send(new HeadObjectCommand({ Bucket: args.bucket, Key: `${args.prefix}/${name}` }));
+  } catch (error) {
+    if (error?.$metadata?.httpStatusCode === 404 && ['NotFound', 'NoSuchKey'].includes(error.name)) return;
+    throw error;
+  }
+  throw new Error('Production compatibility bridge differential blockmap already exists; stop without publishing.');
+}
+
 // A cached manifest and a versioned GitHub alias can both be valid while the
 // source of the copy has changed or a later release is already live.
 export async function checkPromotionOrigin(s3, args, feeds) {
   assertLegacyVersion(args.version);
+  await assertBridgeBlockmapAbsent(s3, args);
   for (const [name, source, parse] of [
     ['latest.yml', `manifests/${args.version}.yml`, load],
     ['portable-latest.json', `manifests/portable-${args.version}.json`, JSON.parse],
