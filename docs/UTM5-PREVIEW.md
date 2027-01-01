@@ -1,6 +1,6 @@
 # Set up UTM 5 on Windows or Linux
 
-Choose your desktop archive on the [UTM 5.0.0 release page](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0). That page lists both archive and offline manifest checksums. Existing 4.x clients can use the [Windows compatibility update](UPGRADING-UTM.md) once published, or keep [4.6.1 for Windows](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1). These direct native downloads still run in a separate folder and leave the 4.x updater in place.
+Choose your desktop archive on the [UTM 5.0.0 release page](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0). That page lists both archive and offline manifest checksums. Existing 4.x clients can use the [Windows compatibility update](UPGRADING-UTM.md) now, or keep [4.6.1 for Windows](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1). These direct native downloads still run in a separate folder and leave the 4.x updater in place.
 
 Choose **Explore Summit Isles** on the home screen or use the example commands below to open it directly. Pick a bundle in **Store preview**, give the sample player one of its items, and compare what they can buy. In **Test bench**, try canceling a purchase, then check the player's inventory. The sample runs locally without UEFN. No payment is made.
 

@@ -1,6 +1,6 @@
 # Updating UEFN Transaction Manager on Windows
 
-**Existing Windows clients can update through the [UTM 4.7.0 compatibility release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0) once published.** After updating, choose a project and review the UTM 5 migration offer. The original 4.x updater and recovery path stay available. Until publication, the [4.6.1 stable release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) remains the previous fallback. You can also [download UTM 5.0.0 separately](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0).
+**Existing Windows clients can update through the [UTM 4.7.0 compatibility release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0).** After updating, choose a project and review the UTM 5 migration offer. The original 4.x updater and recovery path stay available. The [4.6.1 release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) remains the previous fallback. You can also [download UTM 5.0.0 separately](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0).
 
 ## Choose your 4.x update
 

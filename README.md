@@ -26,7 +26,7 @@
 
 **Start with UTM 5.** Extract the download into a new folder and open **Explore Summit Isles**. Try selling the same pass to a new player and a returning owner, then compare a price change without touching your island.
 
-**Using 4.x?** The [4.7.0 compatibility update](#start-with-470) keeps your existing Windows updater and lets you review a project in UTM 5 before switching. You can stay in 4.x or return using the retained host. Until the 4.7.0 release is published, [4.6.1 remains the stable fallback](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1). [Back up your island before switching](docs/UPGRADING-UTM.md).
+**Using 4.x?** The [4.7.0 compatibility update](#start-with-470) keeps your existing Windows updater and lets you review a project in UTM 5 before switching. You can stay in 4.x or return using the retained host. Both existing Windows update channels now offer 4.7.0. [4.6.1 remains available as a fallback](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1). [Back up your island before switching](docs/UPGRADING-UTM.md).
 
 [![Store preview in UTM 5. The example player owns zero of one Expedition Pass. The 750 V-Buck listing is selected in Summit Isles.](docs/assets/utm5/storefront.png)](docs/assets/utm5/storefront.png)
 

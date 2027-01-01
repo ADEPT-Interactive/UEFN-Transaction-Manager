@@ -4,7 +4,7 @@ Transaction Manager 4.7.0 separates human downloads from machine updates and kee
 
 The cross-project Cloudflare inventory is maintained in the private [ADEPT-Interactive/infrastructure](https://github.com/ADEPT-Interactive/infrastructure) repository. This public document remains limited to the UTM update contract and intentionally contains no account credentials or secret values.
 
-Current supported public release upon publication of this source: `v4.7.0`. Until then the stable pointers remain on 4.6.1.
+The current native public release is `v5.0.0`. Both Windows 4.x stable update pointers now offer `v4.7.0`, the UTM 5 compatibility bridge.
 
 ## Current supported release
 
@@ -18,9 +18,9 @@ The 4.x publisher accepts only stable 4.x tags matching the root application and
 
 Preserve both human aliases and the existing machine channels when another major version is introduced. A native archive cannot be offered to a 4.x installed or portable client. Before changing the GitHub latest release, resolve every site link to a versioned asset and check the fallback links with both download types. Never publish a private compatibility rehearsal, a test feed or a private source fixture revision.
 
-GitHub Releases is the manual distribution surface. The [4.7.0 release page](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0) and both tagged links above provide the compatible Windows installer and portable package once published. The earlier [4.6.1 release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) remains separately available. Third-party links that still use the floating latest download depend on those filenames continuing to exist. Keep 4.6.1 as GitHub's latest until the 4.7.0 bridge passes its exact release and alias checks. Never point those aliases at a standalone native ZIP.
+GitHub Releases is the manual distribution surface. The [4.7.0 release page](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0) and both tagged links above provide the compatible Windows installer and portable package. The earlier [4.6.1 release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) remains separately available. Third-party links that still use the floating latest download depend on those filenames continuing to exist. The compatibility bridge has passed and both machine pointers have been promoted. Keep both compatibility filenames available on GitHub Latest even when selecting the native v5 release as Latest; those aliases must be byte-identical copies of the separately tagged compatibility release and explicitly identified as such in the notes. Never point those aliases at a standalone native ZIP.
 
-The custom GitHub assets for the current release are only those two unversioned aliases. Versioned installers, blockmaps, `latest.yml`, portable metadata, checksums, and inventories are internal release artifacts or machine-update objects, not release-page clutter.
+The compatibility release contains those two unversioned aliases; the native release separately contains small platform-specific archives. Versioned installers, blockmaps, `latest.yml`, portable metadata, checksums, and inventories are internal release artifacts or machine-update objects, not release-page clutter.
 
 ## Machine updates
 
