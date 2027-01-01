@@ -36,3 +36,19 @@ test('Installed and portable pins differ; invalid paths or arbitrary manifests c
     fs.rmdirSync(dir)
   }
 })
+
+test('Public path retains updater activation and gates review/update concurrency', () => {
+  const main = fs.readFileSync(path.join(__dirname,'../../electron/main.ts'),'utf8')
+  const build = fs.readFileSync(path.join(__dirname,'../build-release.ps1'),'utf8')
+  const config = JSON.parse(fs.readFileSync(path.join(__dirname,'../../electron-builder.json'),'utf8'))
+  assert.match(main,/updateManager = new UpdateManager/)
+  assert.match(main,/updateManager.initialize\(\)/)
+  assert.match(main,/updateManager.check\(false\)/)
+  assert.match(main,/nativeMigrationReviewActive.*return/)
+  assert.match(main,/stillCurrent: canTransfer/)
+  assert.match(build,/publicBridge -and \(-not \$PublicBridgeArchive/)
+  assert.match(build,/windows-portable\/native\/native.json/)
+  assert.match(build,/Read back both production native migration lanes/)
+  assert.equal(config.appId,'AD3PTInteractive.UEFNEntitlementManager')
+  assert.equal(config.publish[0].url,'https://updates.adeptinteractive.net/uem/stable/')
+})

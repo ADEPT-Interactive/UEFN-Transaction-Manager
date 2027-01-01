@@ -535,9 +535,15 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     if (!catalogReady) return;
-    return FileService.subscribeCatalog(next => {
+    // This conveys readiness only; main independently validates the project and payload.
+    document.documentElement.dataset.utmCatalogReady = 'loaded';
+    const unsubscribe = FileService.subscribeCatalog(next => {
       applyCatalogSnapshot(next);
     });
+    return () => {
+      delete document.documentElement.dataset.utmCatalogReady;
+      unsubscribe();
+    };
   }, [catalogReady]);
 
   useEffect(() => {
