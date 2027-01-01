@@ -7,7 +7,7 @@
   <p>Design what players can buy on your island, decide what they receive and generate the Verse that connects it all.</p>
   <p>
     <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0"><img alt="UTM 5.0.0 manual downloads" src="https://img.shields.io/badge/UTM-5.0.0-24c7dd?style=flat-square"></a>
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1"><img alt="4.x updater · Version 4.6.1" src="https://img.shields.io/badge/4.x%20updater%20version-4.6.1-405770?style=flat-square"></a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0"><img alt="4.x updater · Version 4.7.0" src="https://img.shields.io/badge/4.x%20updater%20version-4.7.0-405770?style=flat-square"></a>
     <a href="https://discord.gg/playadept"><img alt="ADEPT Discord" src="https://img.shields.io/discord/790712680482603038?label=Discord&logo=discord&logoColor=white&color=5865F2&style=flat-square"></a>
   </p>
   <p>
@@ -16,21 +16,21 @@
     <a href="docs/UTM5-PREVIEW.md">Setup and checksums</a>
   </p>
   <p>
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Installer.exe">4.6.1 Windows installer</a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.7.0/UEFN-Transaction-Manager-Installer.exe">4.7.0 Windows installer</a>
     &nbsp; · &nbsp;
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Portable.zip">4.6.1 portable ZIP</a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.7.0/UEFN-Transaction-Manager-Portable.zip">4.7.0 portable ZIP</a>
     &nbsp; · &nbsp;
-    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1">4.6.1 release notes</a>
+    <a href="https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0">4.7.0 release notes</a>
   </p>
 </div>
 
 **Start with UTM 5.** Extract the download into a new folder and open **Explore Summit Isles**. Try selling the same pass to a new player and a returning owner, then compare a price change without touching your island.
 
-**Using 4.x?** Keep your current copy. UTM 5 runs alongside it as a manual download. [UTM 4.6.1](#start-with-461) remains the Windows installer and automatic update for existing clients. [Back up your island before switching](docs/UPGRADING-UTM.md).
+**Using 4.x?** The [4.7.0 compatibility update](#start-with-470) keeps your existing Windows updater and lets you review a project in UTM 5 before switching. You can stay in 4.x or return using the retained host. Until the 4.7.0 release is published, [4.6.1 remains the stable fallback](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1). [Back up your island before switching](docs/UPGRADING-UTM.md).
 
 [![Store preview in UTM 5. The example player owns zero of one Expedition Pass. The 750 V-Buck listing is selected in Summit Isles.](docs/assets/utm5/storefront.png)](docs/assets/utm5/storefront.png)
 
-[Explore UTM 5](#explore-utm-5) · [Connect an agent](#connect-an-agent) · [Protect an existing island](#protect-an-existing-island) · [Start with 4.6.1](#start-with-461) · [Documentation](#documentation)
+[Explore UTM 5](#explore-utm-5) · [Connect an agent](#connect-an-agent) · [Protect an existing island](#protect-an-existing-island) · [Start with 4.7.0](#start-with-470) · [Documentation](#documentation)
 
 ## Explore UTM 5
 
@@ -68,7 +68,7 @@ The example simulates player state and transaction outcomes locally. Real eligib
 
 Use **UTM MCP** for the catalog and **Unreal MCP** for supported editor operations. Keep both pointed at the same project.
 
-- In **4.6.1**, open **Agent Integration** and follow the [client setup guide](docs/AGENT_INTEGRATION.md).
+- In **4.7.0**, open **Agent Integration** and follow the [client setup guide](docs/AGENT_INTEGRATION.md).
 - In **UTM 5**, enable the local project endpoint in **Agent access**. Copy the scoped configuration. Ask the client to call `describe_operation_contract` and `get_project_context` before proposing changes. A shared draft edit needs an active operation, a current revision and a matching preflight. Saving requires separate approval.
 
 Try a read-only request first.
@@ -83,26 +83,26 @@ After you authorize an edit, open **Changes → Activity** to see what the agent
 
 ## Protect an existing island
 
-Back up the project and choose **Tools → Export JSON preset** in 4.6.1 before changing an established catalog. Preserve published `verseKey` values, module names, retired keys and entitlement identities. For hand-written Marketplace code, follow the [adoption guide](docs/AGENT_INTEGRATION.md#existing-project-migration).
+Back up the project and choose **Tools → Export JSON preset** in 4.7.0 before changing an established catalog. Preserve published `verseKey` values, module names, retired keys and entitlement identities. For hand-written Marketplace code, follow the [adoption guide](docs/AGENT_INTEGRATION.md#existing-project-migration).
 
 Keep the full portable folder when you update. Never extract UTM 5 over an installed or portable 4.x client. Check the selected managed Verse filename each time you switch versions. Restoring an app cannot undo a project write.
 
 [Update and recovery guide](docs/UPGRADING-UTM.md) · [Review a copy](docs/UTM5-PREVIEW.md#keep-a-way-back) · [Stable generated identifiers](docs/STABLE_GENERATED_IDENTIFIERS.md)
 
-## Start with 4.6.1
+## Start with 4.7.0
 
 1. **Choose the island.** Install UTM for your Windows user or extract the entire portable ZIP into its own folder. Open the island in UEFN and select the same `.uefnproject` in UTM. Enable **Project → Project Settings → Beta Access → Python Editor Scripting** for editor operations.
 2. **Define what the player receives.** Use a durable entitlement for an access pass or a consumable for a supply crate. Set the description, price, icon, ownership limit and availability. An alternate offer can sell the same entitlement under different conditions.
 3. **Arrange your store.** Add listings to All Offers or a focused storefront. Combine items into bundles and choose fixed, fill-to-max or runtime quantities where supported.
 4. **Connect your gameplay.** Resolve validation issues, generate and compile `managed_transactions.verse`, then place and wire the generated device. Keep rewards, progression and eligibility in your own Verse. Test the island before publishing.
 
-[Illustrated 4.6.1 guide](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#quick-start) · [Generated Verse API](docs/GENERATED_VERSE_REFERENCE.md) · [Troubleshooting](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#troubleshooting-and-limits)
+[Illustrated 4.x guide](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#quick-start) · [Generated Verse API](docs/GENERATED_VERSE_REFERENCE.md) · [Troubleshooting](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/blob/v4.6.1/README.md#troubleshooting-and-limits)
 
 **Paid random items.** Transaction Manager's odds field is optional. For a paid random item, show players the accurate numerical odds of every possible outcome before purchase. If you leave the field blank, provide that disclosure elsewhere in the island and clearly direct players to it. See [Epic’s in-island monetization guidelines](https://dev.epicgames.com/documentation/en-us/fortnite/guidelines-for-in-island-monetization-in-fortnite).
 
 ## Documentation
 
-- [Product page](https://adeptinteractive.net/tools/uefn-transaction-manager) · [4.6.1 release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) · [Community](https://discord.gg/playadept)
+- [Product page](https://adeptinteractive.net/tools/uefn-transaction-manager) · [4.7.0 release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0) · [Community](https://discord.gg/playadept)
 - [Build from source](next/README.md) · [Windows checks](next/WINDOWS-BUILD.md) · [Linux requirements](next/LINUX-RUN.md)
 - [Report a bug](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/issues) · [Report a security issue](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Contributor agreement](CLA-ACCEPTANCE.md)
 

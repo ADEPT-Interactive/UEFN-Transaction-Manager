@@ -1,19 +1,19 @@
 # Updating UEFN Transaction Manager on Windows
 
-**Existing Windows clients update to [UTM 4.6.1](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1).** If you want the new desktop, [download UTM 5.0.0 separately](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0). You can keep working in 4.x without converting your catalog.
+**Existing Windows clients can update through the [UTM 4.7.0 compatibility release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.7.0) once published.** After updating, choose a project and review the UTM 5 migration offer. The original 4.x updater and recovery path stay available. Until publication, the [4.6.1 stable release](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1) remains the previous fallback. You can also [download UTM 5.0.0 separately](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v5.0.0).
 
 ## Choose your 4.x update
 
 | How you use UTM | What to keep | How to update |
 | --- | --- | --- |
-| You ran the Windows installer | Your installation, shortcuts and settings | Start the installed app and choose **Tools → Check for Updates**. For a manual update, use the [Windows installer](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Installer.exe) under the same Windows user. |
-| You extracted a ZIP | The entire folder, including `portable.json` and `resources` | Open that copy and choose **Tools → Check for Updates**. For a manual update, extract the entire [portable ZIP](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.6.1/UEFN-Transaction-Manager-Portable.zip) into a new folder. Keep the previous folder until you have checked your island. |
+| You ran the Windows installer | Your installation, shortcuts and settings | Start the installed app and choose **Tools → Check for Updates**. For a manual update, use the [Windows installer](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.7.0/UEFN-Transaction-Manager-Installer.exe) under the same Windows user. |
+| You extracted a ZIP | The entire folder, including `portable.json` and `resources` | Open that copy and choose **Tools → Check for Updates**. For a manual update, extract the entire [portable ZIP](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/download/v4.7.0/UEFN-Transaction-Manager-Portable.zip) into a new folder. Keep the previous folder until you have checked your island. |
 
 If you have both copies, check which executable you opened. A portable update replaces files in its own folder. It won't update a shortcut to the installed copy.
 
 ### If a portable download cannot be verified
 
-Keep the working folder intact. If you opened UTM 4.3.2 through 4.6.0 from PowerShell 7, the extractor can pick up an incompatible archive module. Save or export your work, close UTM and start it from File Explorer. Try **Tools → Check for Updates** again. If verification still fails, download the separate 4.6.1 ZIP above.
+Keep the working folder intact. If you opened UTM 4.3.2 through 4.6.0 from PowerShell 7, the extractor can pick up an incompatible archive module. Save or export your work, close UTM and start it from File Explorer. Try **Tools → Check for Updates** again. If verification still fails, download the separate compatibility ZIP above.
 
 In the folder containing the download, run this PowerShell command before extracting.
 
@@ -21,13 +21,17 @@ In the folder containing the download, run this PowerShell command before extrac
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\UEFN-Transaction-Manager-Portable.zip'
 ```
 
-For the [4.6.1 portable ZIP](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1), the hash is `18c7823eaee9b8ac68b077b3eaf6838a307fd59b5bbc9b6b3af69d7af46d83dc`. Uppercase and lowercase letters are equivalent. Discard the download if any digit or letter differs.
+Compare the 4.7.0 archive to the hash listed on its own release page. For the historical [4.6.1 portable ZIP](https://github.com/ADEPT-Interactive/UEFN-Transaction-Manager/releases/tag/v4.6.1), the hash is `18c7823eaee9b8ac68b077b3eaf6838a307fd59b5bbc9b6b3af69d7af46d83dc`. Uppercase and lowercase letters are equivalent. Discard the download if any digit or letter differs.
 
 ## Before you restart
 
 1. **Keep the work in the window.** Choose **Tools → Export JSON preset**. If you see **Discard changes and install**, cancel and finish saving the changes you want to keep.
 2. **Keep the files on disk.** Back up the project, including the descriptor, custom Verse, assets and your generated file. Make a note of the target filename and project settings. A preset alone can't restore those files.
 3. **Check the result.** After reopening, select the same project and filename. Compare offers, bundle contents and storefronts. Check the module name, published `verseKey` values and retired keys before writing new Verse. If anything is missing, stop before syncing.
+
+## Review the native migration after a 4.x update
+
+Open the original project normally in the compatibility host. Review the read-only native preview and generated Verse. If anything differs unexpectedly, choose to stay in 4.x. Approve only the reviewed catalog; the host retains recovery files and separate per-project approval. If an update check or download is active, finish or cancel it first and reopen the project.
 
 ## Open a project copy in UTM 5
 
