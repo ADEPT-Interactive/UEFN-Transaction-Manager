@@ -109,9 +109,19 @@ try {
         $seven = Get-Command 7z.exe -ErrorAction SilentlyContinue
         $sevenPath = if ($seven) { $seven.Source } else { Join-Path $env:ProgramFiles "7-Zip/7z.exe" }
         if (-not (Test-Path -LiteralPath $sevenPath -PathType Leaf)) { throw "7-Zip is required for compatibility installer readback." }
+        # NSIS wraps its signed/unsigned app payload in an inner 7z member.
+        # Read the exact expected container rather than treating the outer
+        # NSIS bootstrap library files as the installed application.
+        $outerRoot = Join-Path $extractRoot "installer-container"
         $installedRoot = Join-Path $extractRoot "installed-readback"
-        & $sevenPath x $installer "-o$installedRoot" -y | Out-Null
+        & $sevenPath x $installer "-o$outerRoot" -y | Out-Null
         if ($LASTEXITCODE -notin @(0,1)) { throw "Could not inspect the compatibility installer." }
+        $inner = Join-Path $outerRoot '$PLUGINSDIR/app-64.7z'
+        if (-not (Test-Path -LiteralPath $inner -PathType Leaf)) { throw "Missing canonical NSIS x64 application archive." }
+        & $sevenPath t $inner | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Invalid NSIS application archive." }
+        & $sevenPath x $inner "-o$installedRoot" -y | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Could not extract verified NSIS application payload." }
         $installedExe = Join-Path $installedRoot "UEFN Transaction Manager.exe"
         $installedVersion = Get-Content -Raw -LiteralPath (Join-Path $installedRoot "resources/app/version.json") | ConvertFrom-Json
         if ($installedVersion.version -ne $expectedVersion -or $installedVersion.sourceRevision -ne $expectedSourceRevision -or (Test-Path -LiteralPath (Join-Path $installedRoot "portable.json"))) {
