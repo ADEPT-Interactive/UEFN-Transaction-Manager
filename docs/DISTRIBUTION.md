@@ -4,7 +4,7 @@ Transaction Manager 4.7.0 separates human downloads from machine updates and kee
 
 The cross-project Cloudflare inventory is maintained in the private [ADEPT-Interactive/infrastructure](https://github.com/ADEPT-Interactive/infrastructure) repository. This public document remains limited to the UTM update contract and intentionally contains no account credentials or secret values.
 
-The current native public release is `v5.0.0`. Both Windows 4.x stable update pointers now offer `v4.7.0`, the UTM 5 compatibility bridge.
+Current supported public release for the Windows 4.x compatibility channel: `v4.7.0`. Both stable update pointers offer this version. The current native public release is `v5.0.0`.
 
 ## Current supported release
 
